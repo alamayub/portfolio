@@ -3,8 +3,22 @@ import { Hero } from '../components/Hero';
 import { Testimonials } from '../components/Testimonials';
 import { Section, SectionHeader, GlassCard, Image } from '../components/ui';
 import { TechBadge } from '../components/TechBadge';
-import { PROJECTS, TECH_STACK, ABOUT_ME, PERSONAL_INFO, Skill } from '../constants/portfolio';
-import { ArrowRight, Layers, Briefcase, GraduationCap, CheckCircle2, ShieldCheck } from 'lucide-react';
+import {
+  PROJECTS,
+  TECH_STACK,
+  ABOUT_ME,
+  PERSONAL_INFO,
+  Skill,
+} from '../constants/portfolio';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Layers,
+  Briefcase,
+  GraduationCap,
+  CheckCircle2,
+  ShieldCheck,
+} from 'lucide-react';
 import { SEO } from '../components/SEO';
 
 export function HomePage() {
@@ -12,241 +26,283 @@ export function HomePage() {
   const featuredSkills = TECH_STACK;
 
   return (
-    <div className="space-y-12">
-      <SEO 
+    <div>
+      <SEO
         title="Senior Full-Stack Software Engineer"
         description="Senior Full-Stack Engineer specializing in Flutter, React 19, Tauri, Node.js, and distributed systems. 5+ years shipping scalable mobile and web products."
         keywords={[
-          "Ayub Alam",
-          "Senior Software Engineer",
-          "Full-Stack Developer",
-          "Flutter Developer",
-          "React 19",
-          "Tauri",
-          "Node.js",
-          "SQLite",
-          "Distributed Systems",
-          "Bengaluru Software Engineer"
+          'Ayub Alam',
+          'Senior Software Engineer',
+          'Full-Stack Developer',
+          'Flutter Developer',
+          'React 19',
+          'Tauri',
+          'Node.js',
+          'SQLite',
+          'Distributed Systems',
+          'Bengaluru Software Engineer',
         ]}
         structuredData={{
-          "@context": "https://schema.org",
-          "@type": "ProfilePage",
-          "name": "Ayub Alam - Senior Full-Stack Software Engineer Portfolio",
-          "url": "https://ayub.pages.dev/",
-          "mainEntity": {
-            "@type": "Person",
-            "name": "Ayub Alam",
-            "jobTitle": "Senior Full-Stack Software Engineer",
-            "url": "https://ayub.pages.dev/",
-            "email": "mailto:alamayub85@gmail.com",
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Bengaluru",
-              "addressCountry": "India"
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          name: 'Ayub Alam - Senior Full-Stack Software Engineer Portfolio',
+          url: 'https://ayub.pages.dev/',
+          mainEntity: {
+            '@type': 'Person',
+            name: 'Ayub Alam',
+            jobTitle: 'Senior Full-Stack Software Engineer',
+            url: 'https://ayub.pages.dev/',
+            email: 'mailto:alamayub85@gmail.com',
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: 'Bengaluru',
+              addressCountry: 'India',
             },
-            "alumniOf": {
-              "@type": "EducationalOrganization",
-              "name": "Lovely Professional University"
+            alumniOf: {
+              '@type': 'EducationalOrganization',
+              name: 'Lovely Professional University',
             },
-            "knowsAbout": [
-              "Flutter",
-              "React 19",
-              "Tauri",
-              "Node.js",
-              "TypeScript",
-              "SQLite",
-              "Distributed Systems",
-              "WebSockets"
-            ]
-          }
+            knowsAbout: [
+              'Flutter',
+              'React 19',
+              'Tauri',
+              'Node.js',
+              'TypeScript',
+              'SQLite',
+              'Distributed Systems',
+              'WebSockets',
+            ],
+          },
         }}
       />
-      {/* Hero Section */}
+
+      {/* Executive Split Hero */}
       <Hero />
 
-      {/* Production Impact Stats Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 -mt-6 sm:-mt-8 mb-6 sm:mb-8 relative z-20">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+      {/* Impact Metrics Strip */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-12 pb-6 sm:pb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 bg-white dark:bg-zinc-900/80 border border-zinc-200/85 dark:border-zinc-800/85 rounded-2xl divide-y sm:divide-y-0 sm:divide-x divide-zinc-200/80 dark:divide-zinc-800/80">
           {PERSONAL_INFO.stats.map((stat, idx) => (
-            <GlassCard key={idx} className="p-3.5 sm:p-4 text-center border-indigo-500/10 hover:border-indigo-500/30 rounded-xl sm:rounded-2xl">
-              <p className="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-indigo-600 dark:text-indigo-400 mb-0.5">{stat.value}</p>
-              <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">{stat.label}</p>
-            </GlassCard>
+            <div key={idx} className="px-5 py-5 sm:py-6 text-center md:text-left">
+              <p className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-zinc-900 dark:text-white tracking-tight">
+                {stat.value}
+              </p>
+              <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-1">
+                {stat.label}
+              </p>
+            </div>
           ))}
         </div>
       </div>
 
-      {/* Quick About Teaser */}
-      <Section id="overview" className="pt-4 pb-12 sm:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      {/* Overview / At a Glance */}
+      <Section id="overview">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-7">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 mb-2 block">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400 mb-2.5">
               At a Glance
-            </span>
-            <h2 
-              className="text-2xl sm:text-4xl font-extrabold tracking-tight text-neutral-900 dark:text-white mb-4 leading-tight"
+            </p>
+            <h2
+              className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-zinc-900 dark:text-white mb-4 leading-[1.15]"
               style={{ textWrap: 'balance' }}
             >
-              Engineering High-Impact Systems Across <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-500">Mobile, Desktop & Web</span>.
+              Bridging rigorous architecture with{' '}
+              <span className="text-indigo-600 dark:text-indigo-400">
+                fluid product craft
+              </span>
+              .
             </h2>
-            <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 font-medium leading-relaxed mb-6">
+            <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
               {ABOUT_ME.content.split('\n\n')[0]}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
               {ABOUT_ME.focus.slice(0, 6).map((item, idx) => (
-                <div key={idx} className="flex items-center gap-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                  <CheckCircle2 size={15} className="text-indigo-500 shrink-0" />
+                <div
+                  key={idx}
+                  className="flex items-center gap-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-300"
+                >
+                  <CheckCircle2
+                    size={16}
+                    className="text-indigo-600 dark:text-indigo-400 shrink-0"
+                  />
                   <span>{item}</span>
                 </div>
               ))}
             </div>
             <Link
               to="/about"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-indigo-600 dark:hover:bg-indigo-500 dark:hover:text-white transition-all duration-300 shadow-xs group"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-xl font-semibold text-sm hover:bg-indigo-600 dark:hover:bg-indigo-500 dark:hover:text-white transition-colors"
             >
-              Read Full Bio & Principles
-              <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+              <span>Read Full Bio & Principles</span>
+              <ArrowRight
+                size={15}
+                className="group-hover:translate-x-0.5 transition-transform"
+              />
             </Link>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-            <GlassCard className="p-3.5 sm:p-4 border-indigo-500/10 hover:border-indigo-500/30 rounded-xl sm:rounded-2xl">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 shrink-0">
-                  <Briefcase size={20} />
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+            {[
+              {
+                icon: Briefcase,
+                title: '5+ Years Leadership',
+                desc: 'Production software delivery & engineering squad ownership',
+              },
+              {
+                icon: Layers,
+                title: 'Multi-Platform Systems',
+                desc: 'Flutter, React 19, Node.js, Tauri & embedded SQLite',
+              },
+              {
+                icon: ShieldCheck,
+                title: 'Offline-First Reliability',
+                desc: 'Deterministic state, ACID local persistence & sync queues',
+              },
+              {
+                icon: GraduationCap,
+                title: 'B.Tech Computer Science',
+                desc: 'Honors graduate with deep distributed systems grounding',
+              },
+            ].map((item, idx) => (
+              <GlassCard key={idx} className="p-4 sm:p-4.5">
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0">
+                    <item.icon size={18} />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-base font-bold text-zinc-900 dark:text-white leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+                      {item.desc}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="text-base sm:text-lg font-bold font-mono tabular-nums text-neutral-900 dark:text-white leading-tight">5+ Years</h4>
-                  <p className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">Production Software Leadership</p>
-                </div>
-              </div>
-            </GlassCard>
-
-            <GlassCard className="p-3.5 sm:p-4 border-indigo-500/10 hover:border-indigo-500/30 rounded-xl sm:rounded-2xl">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 shrink-0">
-                  <Layers size={20} />
-                </div>
-                <div>
-                  <h4 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white leading-tight">Multi-Platform</h4>
-                  <p className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">Flutter, React, Node.js, Tauri & SQLite</p>
-                </div>
-              </div>
-            </GlassCard>
-
-            <GlassCard className="p-3.5 sm:p-4 border-indigo-500/10 hover:border-indigo-500/30 rounded-xl sm:rounded-2xl">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 shrink-0">
-                  <ShieldCheck size={20} />
-                </div>
-                <div>
-                  <h4 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white leading-tight">Offline-First</h4>
-                  <p className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">Deterministic State & High Availability</p>
-                </div>
-              </div>
-            </GlassCard>
-
-            <GlassCard className="p-3.5 sm:p-4 border-indigo-500/10 hover:border-indigo-500/30 rounded-xl sm:rounded-2xl">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 shrink-0">
-                  <GraduationCap size={20} />
-                </div>
-                <div>
-                  <h4 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white leading-tight">B.Tech CS</h4>
-                  <p className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">Computer Science Honors Graduate</p>
-                </div>
-              </div>
-            </GlassCard>
+              </GlassCard>
+            ))}
           </div>
         </div>
       </Section>
 
-      {/* Featured Projects Highlight */}
-      <Section id="featured-projects" className="py-10 sm:py-14 bg-neutral-100/50 dark:bg-neutral-900/30">
-        <div className="flex justify-between items-end mb-8 sm:mb-10 flex-wrap gap-4">
+      {/* Featured Systems & Applications */}
+      <Section
+        id="featured-projects"
+        className="bg-zinc-100/70 dark:bg-zinc-900/35 border-y border-zinc-200/70 dark:border-zinc-800/70"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 mb-1.5 block">
-              Flagship Portfolio
-            </span>
-            <h2 
-              className="text-2xl sm:text-4xl font-extrabold tracking-tight text-neutral-900 dark:text-white"
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400 mb-2">
+              Selected Works
+            </p>
+            <h2
+              className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-zinc-900 dark:text-white"
               style={{ textWrap: 'balance' }}
             >
               Featured Systems & Applications
             </h2>
-            <p className="text-neutral-500 dark:text-neutral-400 mt-1 font-medium text-xs sm:text-sm">
-              Production desktop software, high-scale EdTech systems, real-time media, and AI integrations.
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mt-2 max-w-2xl">
+              Production news platforms, high-scale EdTech systems, offline-first
+              desktop engines, and real-time distributed software.
             </p>
           </div>
           <Link
             to="/projects"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 text-white rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-indigo-700 transition-all shadow-md glow-indigo group"
+            className="group inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm transition-colors shrink-0 self-start md:self-auto"
           >
-            Explore All Projects ({PROJECTS.length})
-            <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+            <span>Explore All Projects ({PROJECTS.length})</span>
+            <ArrowRight
+              size={15}
+              className="group-hover:translate-x-0.5 transition-transform"
+            />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {featuredProjects.map((project) => (
-            <GlassCard 
-              key={project.id} 
-              className="p-0 overflow-hidden border-transparent hover:border-indigo-500/40 transition-all duration-300 flex flex-col justify-between group rounded-2xl h-full"
+            <GlassCard
+              key={project.id}
+              className="p-0 overflow-hidden flex flex-col justify-between group h-full"
             >
               <div>
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image 
-                    src={project.image} 
+                <Link
+                  to={`/projects?project=${project.id}`}
+                  className="block relative aspect-[16/9] overflow-hidden border-b border-zinc-100 dark:border-zinc-800"
+                >
+                  <Image
+                    src={project.image}
                     alt={project.title}
-                    className={project.imageContain ? "w-full h-full bg-white dark:bg-neutral-900 p-2.5 sm:p-3" : "w-full h-full"}
-                    imgClassName={project.imageContain ? "object-contain" : undefined}
+                    className={
+                      project.imageContain
+                        ? 'w-full h-full bg-white dark:bg-zinc-950 p-6 sm:p-8'
+                        : 'w-full h-full'
+                    }
+                    imgClassName={
+                      project.imageContain
+                        ? 'object-contain group-hover:scale-[1.03] transition-transform duration-300'
+                        : 'group-hover:scale-[1.03] transition-transform duration-300'
+                    }
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-80" />
-                  <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
-                    {project.tech.slice(0, 2).map((t, i) => (
-                      <TechBadge 
-                        key={`${project.id}-${t}-${i}`} 
+                </Link>
+
+                <div className="p-5 sm:p-6">
+                  <div className="flex items-center justify-between gap-2 text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
+                    <span className="uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400 font-semibold">
+                      {project.category}
+                    </span>
+                    {project.live && project.live !== '#' && (
+                      <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                        Live Production
+                      </span>
+                    )}
+                  </div>
+
+                  <Link to={`/projects?project=${project.id}`}>
+                    <h3 className="font-display text-xl font-bold text-zinc-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors tracking-tight">
+                      {project.title}
+                    </h3>
+                  </Link>
+
+                  <p className="text-zinc-600 dark:text-zinc-400 text-sm line-clamp-2 leading-relaxed mb-4">
+                    {project.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tech.slice(0, 4).map((t, i) => (
+                      <TechBadge
+                        key={`home-${project.id}-${t}-${i}`}
                         tech={t}
                         size="xs"
                       />
                     ))}
-                  </div>
-                </div>
-                <div className="p-3.5 sm:p-4">
-                  <h3 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white mb-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors tracking-tight">
-                    {project.title}
-                  </h3>
-                  <p className="text-neutral-500 dark:text-neutral-400 font-medium text-xs line-clamp-3 leading-relaxed mb-3">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-0.5">
-                    {project.tech.slice(0, 3).map((t, i) => (
-                      <TechBadge key={`home-body-${project.id}-${t}-${i}`} tech={t} size="xs" />
-                    ))}
-                    {project.tech.length > 3 && (
-                      <span className="text-[10px] font-semibold text-neutral-400 dark:text-neutral-500 self-center px-1">
-                        +{project.tech.length - 3}
+                    {project.tech.length > 4 && (
+                      <span className="text-[11px] font-medium text-zinc-400 dark:text-zinc-500 self-center px-1.5">
+                        +{project.tech.length - 4}
                       </span>
                     )}
                   </div>
                 </div>
               </div>
 
-              <div className="px-3.5 pb-3.5 sm:px-4 sm:pb-4 pt-0 flex items-center justify-between">
-                <Link 
-                  to="/projects"
-                  className="flex items-center text-indigo-500 font-bold text-xs uppercase tracking-wider gap-1.5 group-hover:translate-x-1 transition-transform"
+              <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between">
+                <Link
+                  to={`/projects?project=${project.id}`}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
                 >
-                  Details <ArrowRight size={13} strokeWidth={2.5} />
+                  <span>View Case Study</span>
+                  <ArrowRight
+                    size={14}
+                    className="group-hover:translate-x-0.5 transition-transform"
+                  />
                 </Link>
-                {project.live && project.live !== "#" && (
-                  <a 
-                    href={project.live} 
-                    target="_blank" 
+                {project.live && project.live !== '#' && (
+                  <a
+                    href={project.live}
+                    target="_blank"
                     rel="noreferrer"
-                    className="text-xs font-bold text-neutral-400 hover:text-indigo-500 transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
                   >
-                    Live Demo
+                    <span>Visit Site</span>
+                    <ArrowUpRight size={13} />
                   </a>
                 )}
               </div>
@@ -256,22 +312,22 @@ export function HomePage() {
       </Section>
 
       {/* Tech Stack Preview */}
-      <Section id="tech-preview" className="py-10 sm:py-14">
-        <SectionHeader 
-          title="Technical Arsenal" 
-          subtitle="Modern frameworks, languages, and distributed infrastructure engineered for scale."
+      <Section id="tech-preview">
+        <SectionHeader
+          kicker="Capabilities"
+          title="Technical Arsenal"
+          subtitle="Modern frameworks, strongly typed languages, and cloud infrastructure engineered for scale."
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-10">
           {featuredSkills.map((cat, idx) => (
-            <GlassCard key={idx} className="p-3.5 sm:p-4 border-indigo-500/10 hover:border-indigo-500/30 rounded-xl sm:rounded-2xl flex flex-col justify-between">
+            <GlassCard key={idx} className="p-4 sm:p-5 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-2.5">
-                  <h4 className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2 tracking-tight">
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <h3 className="font-display text-sm font-bold text-zinc-900 dark:text-white tracking-tight">
                     {cat.category}
-                  </h4>
+                  </h3>
                   {cat.badge && (
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-indigo-500 bg-indigo-500/10 px-1.5 py-0.5 rounded">
+                    <span className="text-[11px] font-medium text-indigo-600 dark:text-indigo-400">
                       {cat.badge}
                     </span>
                   )}
@@ -282,7 +338,7 @@ export function HomePage() {
                     return (
                       <span
                         key={sIdx}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-neutral-100/80 dark:bg-white/5 border border-neutral-200 dark:border-white/10 text-[10px] font-semibold text-neutral-800 dark:text-neutral-200 hover:border-indigo-500/40 hover:bg-white dark:hover:bg-white/10 transition-all cursor-default"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/70 text-xs font-medium text-zinc-700 dark:text-zinc-200"
                       >
                         <SkillIcon size={12} className="shrink-0" />
                         <span>{skill.name}</span>
@@ -297,10 +353,13 @@ export function HomePage() {
         <div className="text-center">
           <Link
             to="/skills"
-            className="inline-flex items-center gap-2 px-6 py-2.5 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-indigo-600 dark:hover:bg-indigo-500 dark:hover:text-white transition-all shadow-sm group"
+            className="group inline-flex items-center gap-2 px-6 py-2.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-xl font-semibold text-sm hover:bg-indigo-600 dark:hover:bg-indigo-500 dark:hover:text-white transition-colors"
           >
-            Explore Complete Tech Stack
-            <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+            <span>Explore Complete Tech Stack</span>
+            <ArrowRight
+              size={15}
+              className="group-hover:translate-x-0.5 transition-transform"
+            />
           </Link>
         </div>
       </Section>
@@ -308,39 +367,39 @@ export function HomePage() {
       {/* Testimonials */}
       <Testimonials />
 
-      {/* Call to action section */}
-      <Section id="cta" className="py-10 sm:py-14">
-        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 text-center border border-indigo-200/80 dark:border-indigo-500/30 bg-gradient-to-br from-indigo-50 via-white to-purple-50/70 dark:from-neutral-950 dark:via-indigo-950/40 dark:to-neutral-900 shadow-xl dark:shadow-2xl dark:shadow-indigo-950/50">
-          <div className="relative z-10 max-w-2xl mx-auto">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-400 mb-2 block">
+      {/* Direct Collaboration Callout */}
+      <Section id="cta">
+        <div className="relative overflow-hidden rounded-3xl p-8 sm:p-12 md:p-14 bg-zinc-900 dark:bg-zinc-900 border border-zinc-800 text-white">
+          <div className="max-w-2xl mx-auto text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400 mb-3">
               Direct Collaboration
-            </span>
-            <h2 
-              className="text-2xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white tracking-tight mb-3"
+            </p>
+            <h2
+              className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-white mb-4"
               style={{ textWrap: 'balance' }}
             >
               Let's Build Something Exceptional Together
             </h2>
-            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 mb-6 leading-relaxed font-medium">
-              Whether you need a high-performance cross-platform application, scalable cloud services, or AI integration, I'm ready to bring your vision to life.
+            <p className="text-sm sm:text-base text-zinc-300 mb-8 leading-relaxed">
+              Whether you need a high-performance cross-platform application,
+              scalable cloud services, or AI integration, I'm ready to ship
+              production software with measurable impact.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 to="/contact"
-                className="w-full sm:w-auto px-6 py-3 bg-indigo-600 text-white rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-600/25 glow-indigo"
+                className="w-full sm:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold text-sm transition-colors"
               >
                 Start a Conversation
               </Link>
               <Link
                 to="/experience"
-                className="w-full sm:w-auto px-6 py-3 bg-neutral-100 hover:bg-neutral-200 dark:bg-white/5 dark:hover:bg-white/10 border border-neutral-300 dark:border-white/10 text-neutral-800 dark:text-white rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider transition-all"
+                className="w-full sm:w-auto px-6 py-3 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white rounded-xl font-semibold text-sm transition-colors"
               >
                 View Career Journey
               </Link>
             </div>
           </div>
-          <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-500/10 dark:bg-indigo-500/20 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-purple-500/10 dark:bg-purple-500/15 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
         </div>
       </Section>
     </div>

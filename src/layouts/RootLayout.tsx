@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
+import { motion, AnimatePresence, useScroll, useSpring, MotionConfig } from "motion/react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { ScrollToTop } from "../components/ScrollToTop";
@@ -23,44 +23,42 @@ export function RootLayout() {
   const location = useLocation();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
+    stiffness: 180,
+    damping: 32,
     restDelta: 0.001,
   });
 
   return (
-    <div className="bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-200 font-sans transition-colors duration-300 selection:bg-indigo-500/30 selection:text-indigo-600 dark:selection:text-indigo-200 min-h-screen flex flex-col">
-      <ScrollToTop />
-      {/* Top Scroll Progress Bar */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-indigo-500 z-[100] origin-left"
-        style={{ scaleX }}
-      />
+    <MotionConfig reducedMotion="user">
+      <div className="bg-[#FAFAFA] dark:bg-[#09090B] text-zinc-900 dark:text-zinc-100 font-sans transition-colors duration-200 min-h-screen flex flex-col">
+        <ScrollToTop />
+        {/* Top Scroll Progress Bar */}
+        <motion.div
+          className="fixed top-0 left-0 right-0 h-[2px] bg-indigo-600 dark:bg-indigo-500 z-[100] origin-left"
+          style={{ scaleX }}
+        />
 
-      <Navbar />
+        <Navbar />
 
-      <main className="flex-1 pt-20">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full"
-          >
-            <Suspense fallback={<PageLoader />}>
-              <Outlet />
-            </Suspense>
-          </motion.div>
-        </AnimatePresence>
-      </main>
+        <main className="flex-1 pt-16 sm:pt-20">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={location.pathname}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full"
+            >
+              <Suspense fallback={<PageLoader />}>
+                <Outlet />
+              </Suspense>
+            </motion.div>
+          </AnimatePresence>
+        </main>
 
-      <Footer />
-
-      {/* Decorative Blobs */}
-      <div className="fixed bottom-0 right-0 w-[50vw] h-[50vw] bg-indigo-600/5 rounded-full blur-[120px] -z-10 pointer-events-none" />
-      <div className="fixed top-0 left-0 w-[50vw] h-[50vw] bg-purple-600/5 rounded-full blur-[120px] -z-10 pointer-events-none" />
-    </div>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

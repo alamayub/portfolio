@@ -14,7 +14,7 @@ interface SEOProps {
 const DEFAULT_TITLE = "Ayub Alam | Senior Full-Stack Software Engineer";
 const DEFAULT_DESC = "Official portfolio of Ayub Alam, Senior Full-Stack Software Engineer specializing in Flutter, React, Tauri, Node.js, and distributed systems. 5+ years shipping scalable apps.";
 const CANONICAL_BASE = "https://ayub.pages.dev";
-const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=800";
+const DEFAULT_IMAGE = "https://ayub.pages.dev/favicon.svg";
 
 export function SEO({
   title,
@@ -70,8 +70,8 @@ export function SEO({
     setMeta('name', 'twitter:title', fullTitle);
     setMeta('name', 'twitter:description', description);
     setMeta('name', 'twitter:image', image);
-    setMeta('name', 'twitter:site', '@imayubalam');
-    setMeta('name', 'twitter:creator', '@imayubalam');
+    setMeta('name', 'twitter:site', '@alamayub85');
+    setMeta('name', 'twitter:creator', '@alamayub85');
     setMeta('property', 'twitter:title', fullTitle);
     setMeta('property', 'twitter:description', description);
     setMeta('property', 'twitter:url', canonicalUrl);

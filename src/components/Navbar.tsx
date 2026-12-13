@@ -1,10 +1,9 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, Sun, Moon } from 'lucide-react';
+import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../constants/portfolio';
 import { cn } from '../lib/utils';
-
 import { ResumeModal } from './ResumeModal';
 
 export function Navbar() {
@@ -20,15 +19,12 @@ export function Navbar() {
     return false;
   });
 
-  const [scrollProgress, setScrollProgress] = useState(0);
-
   useEffect(() => {
     const handleScroll = () => {
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const currentScroll = window.scrollY;
-      setScrollProgress(totalScroll > 0 ? (currentScroll / totalScroll) * 100 : 0);
-      setIsScrolled(window.scrollY > 50);
+      const scrolled = window.scrollY > 24;
+      setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -47,48 +43,47 @@ export function Navbar() {
   const toggleTheme = () => setIsDark(!isDark);
 
   const navLinks = [
-    { label: "About", path: "/about" },
-    { label: "Projects", path: "/projects" },
-    { label: "Experience", path: "/experience" },
-    { label: "Skills", path: "/skills" },
-    { label: "Contact", path: "/contact" }
+    { label: 'About', path: '/about' },
+    { label: 'Projects', path: '/projects' },
+    { label: 'Experience', path: '/experience' },
+    { label: 'Skills', path: '/skills' },
+    { label: 'Contact', path: '/contact' },
   ];
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
+      <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4",
-          isScrolled 
-            ? "bg-white/90 dark:bg-neutral-950/90 backdrop-blur-xl border-b border-neutral-200 dark:border-white/10" 
-            : "bg-transparent"
+          'fixed top-0 left-0 right-0 z-50 transition-colors duration-200 px-4 sm:px-6 lg:px-10',
+          isScrolled
+            ? 'bg-white/92 dark:bg-zinc-950/92 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80 py-3'
+            : 'bg-transparent py-4'
         )}
       >
-        {/* Scroll Progress Indicator */}
-        <div 
-          className="absolute top-0 left-0 h-[2px] bg-indigo-500 z-[60] transition-all duration-100" 
-          style={{ width: `${scrollProgress}%` }} 
-        />
-
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Link to="/" className="text-2xl font-extrabold tracking-tighter text-neutral-900 dark:text-white shrink-0">
-            AYUB<span className="text-indigo-500">.</span>
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+          {/* Brand Wordmark */}
+          <Link
+            to="/"
+            className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white shrink-0"
+          >
+            AYUB<span className="text-indigo-600 dark:text-indigo-400">.</span>
           </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
+          {/* Center Navigation Links */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden md:flex items-center gap-6 lg:gap-8"
+          >
             {navLinks.map((link) => (
               <NavLink
                 key={link.label}
                 to={link.path}
                 className={({ isActive }) =>
                   cn(
-                    "text-xs font-bold uppercase tracking-[0.18em] transition-all hover:text-indigo-600 dark:hover:text-white relative py-1 shrink-0",
+                    'text-sm font-medium whitespace-nowrap shrink-0 relative py-1.5 transition-colors',
                     isActive
-                      ? "text-indigo-600 dark:text-indigo-400 font-extrabold"
-                      : "text-neutral-600 dark:text-neutral-400"
+                      ? 'text-zinc-900 dark:text-white font-semibold'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   )
                 }
               >
@@ -96,118 +91,129 @@ export function Navbar() {
                   <>
                     {link.label}
                     {isActive && (
-                      <motion.div
-                        layoutId="activeNavIndicator"
-                        className="absolute -bottom-1 left-0 right-0 h-0.5 bg-indigo-500 rounded-full"
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-indigo-600 dark:bg-indigo-400 rounded-full"
                       />
                     )}
                   </>
                 )}
               </NavLink>
             ))}
-            
+
             <button
               onClick={() => setIsResumeOpen(true)}
-              className="text-xs font-bold uppercase tracking-[0.18em] text-neutral-600 dark:text-neutral-400 hover:text-indigo-600 dark:hover:text-white transition-colors shrink-0"
+              className="text-sm font-medium whitespace-nowrap shrink-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors py-1.5 cursor-pointer"
             >
               Resume
             </button>
+          </nav>
 
-            <button 
+          {/* Right Action Cluster */}
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+            <button
               onClick={toggleTheme}
-              className="p-2.5 rounded-xl bg-neutral-100 dark:bg-white/5 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-white/10 hover:border-indigo-500/40 transition-colors flex items-center justify-center shrink-0"
-              aria-label="Toggle Theme"
+              className="p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition-colors cursor-pointer"
+              aria-label="Toggle color theme"
             >
-              {isDark ? <Sun size={17} strokeWidth={2} /> : <Moon size={17} strokeWidth={2} />}
+              {isDark ? <Sun size={18} strokeWidth={1.8} /> : <Moon size={18} strokeWidth={1.8} />}
             </button>
 
             <Link
               to="/contact"
-              className="px-5 py-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-indigo-600 dark:hover:bg-indigo-500 dark:hover:text-white transition-all shadow-md shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-xl text-sm font-semibold whitespace-nowrap hover:bg-indigo-600 dark:hover:bg-indigo-500 dark:hover:text-white transition-colors shrink-0"
             >
-              Get In Touch
+              <span>Get in Touch</span>
+              <ArrowUpRight size={15} />
             </Link>
           </div>
 
-        {/* Mobile Toggle */}
-        <div className="flex items-center space-x-2 md:hidden">
-          <button 
-            onClick={toggleTheme}
-            className="p-2.5 rounded-xl bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 active:opacity-75 transition-all"
-            aria-label="Toggle Theme"
-          >
-            {isDark ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
-          <button 
-            className="p-2.5 text-neutral-900 dark:text-white"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Navigation Menu"
-          >
-            {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
+          {/* Mobile Controls */}
+          <div className="flex items-center gap-2 md:hidden">
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-lg text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+              aria-label="Toggle color theme"
+            >
+              {isDark ? <Sun size={19} /> : <Moon size={19} />}
+            </button>
+            <button
+              className="p-2 rounded-lg text-zinc-900 dark:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden mt-4 glass rounded-2xl overflow-hidden border border-neutral-200 dark:border-white/10"
-          >
-            <div className="flex flex-col p-6 space-y-4">
-              {navLinks.map((link) => (
-                <NavLink
-                  key={link.label}
-                  to={link.path}
-                  end={link.path === '/'}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={({ isActive }) =>
-                    cn(
-                      "text-base font-bold uppercase tracking-wider transition-colors",
-                      isActive
-                        ? "text-indigo-600 dark:text-indigo-400 font-extrabold"
-                        : "text-neutral-700 dark:text-neutral-300 hover:text-indigo-600 dark:hover:text-white"
-                    )
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              ))}
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setIsResumeOpen(true);
-                }}
-                className="text-left text-base font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300 hover:text-indigo-600 dark:hover:text-white transition-colors"
-              >
-                Resume
-              </button>
-              <hr className="border-neutral-200 dark:border-white/10" />
-              <div className="flex space-x-4">
-                {PERSONAL_INFO.socials.map((social, idx) => (
-                  <a 
-                    key={idx} 
-                    href={social.href} 
-                    className="text-neutral-500 dark:text-neutral-400 hover:text-indigo-600 dark:hover:text-white"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={social.label}
+        {/* Mobile Drawer */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.16, ease: 'easeOut' }}
+              className="md:hidden mt-3 bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-lg"
+            >
+              <div className="flex flex-col p-4 space-y-1">
+                {navLinks.map((link) => (
+                  <NavLink
+                    key={link.label}
+                    to={link.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={({ isActive }) =>
+                      cn(
+                        'px-3 py-2.5 rounded-xl text-sm font-medium transition-colors',
+                        isActive
+                          ? 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold'
+                          : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/60'
+                      )
+                    }
                   >
-                    <social.icon size={20} />
-                  </a>
+                    {link.label}
+                  </NavLink>
                 ))}
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setIsResumeOpen(true);
+                  }}
+                  className="text-left px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/60 transition-colors"
+                >
+                  Resume
+                </button>
+                <div className="pt-2 mt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3 px-1">
+                  <div className="flex items-center gap-3">
+                    {PERSONAL_INFO.socials.map((social, idx) => (
+                      <a
+                        key={idx}
+                        href={social.href}
+                        className="p-2 text-zinc-500 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-white transition-colors"
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={social.label}
+                      >
+                        <social.icon size={18} />
+                      </a>
+                    ))}
+                  </div>
+                  <Link
+                    to="/contact"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-semibold hover:bg-indigo-700 transition-colors"
+                  >
+                    Get in Touch
+                  </Link>
+                </div>
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
 
-    <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+      <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
     </>
   );
 }

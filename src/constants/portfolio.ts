@@ -16,6 +16,7 @@ import {
   Monitor,
   Shield,
   BookOpen,
+  Twitter,
 } from "lucide-react";
 
 import {
@@ -104,6 +105,11 @@ export const PERSONAL_INFO: PersonalInfo = {
       icon: Linkedin,
       href: "https://linkedin.com/in/alamayub/",
       label: "LinkedIn",
+    },
+    {
+      icon: Twitter,
+      href: "https://x.com/alamayub85",
+      label: "X",
     },
     {
       icon: Instagram,

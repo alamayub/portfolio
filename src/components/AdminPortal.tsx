@@ -203,15 +203,16 @@ export function AdminPortal() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.14, ease: "easeOut" }}
               onClick={() => setSelectedContact(null)}
-              className="absolute inset-0 bg-neutral-950/90 backdrop-blur-xl"
+              className="absolute inset-0 bg-neutral-950/85"
             />
             <motion.div 
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 16 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-              className="relative w-full max-w-2xl bg-neutral-900 border border-white/10 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl"
+              initial={{ opacity: 0, scale: 0.97, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.98, y: 6 }}
+              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-full max-w-2xl bg-neutral-900 border border-white/10 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl will-change-transform"
             >
               <div className="p-5 sm:p-6 md:p-8 border-b border-white/5">
                 <div className="flex justify-between items-start mb-5">

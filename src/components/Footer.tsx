@@ -2,15 +2,24 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Section, SectionHeader, GlassCard, Badge } from './ui';
-import { 
-  ROADMAP, 
-  SERVICES, 
-  PERSONAL_INFO, 
-  RoadmapItem, 
-  ServiceItem, 
-  SocialLink 
+import {
+  ROADMAP,
+  SERVICES,
+  PERSONAL_INFO,
+  RoadmapItem,
+  ServiceItem,
+  SocialLink,
 } from '../constants/portfolio';
-import { Send, MapPin, Mail, Sparkles, Loader2, CheckCircle, Shield } from 'lucide-react';
+import {
+  Send,
+  MapPin,
+  Mail,
+  Loader2,
+  CheckCircle,
+  Shield,
+  ChevronDown,
+  ArrowUpRight,
+} from 'lucide-react';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '../lib/firebase';
 
@@ -29,11 +38,15 @@ interface FirestoreErrorInfo {
   path: string | null;
 }
 
-function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null) {
+function handleFirestoreError(
+  error: unknown,
+  operationType: OperationType,
+  path: string | null
+) {
   const errInfo: FirestoreErrorInfo = {
     error: error instanceof Error ? error.message : String(error),
     operationType,
-    path
+    path,
   };
   console.error('Firestore Error: ', JSON.stringify(errInfo));
   throw new Error(JSON.stringify(errInfo));
@@ -42,36 +55,49 @@ function handleFirestoreError(error: unknown, operationType: OperationType, path
 export function RoadmapSocial() {
   return (
     <Section id="roadmap">
-      <span className="text-xs font-bold uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-400 mb-2 block text-center">
-        Strategic Outlook & Services
-      </span>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
         {/* Roadmap */}
         <div>
-          <SectionHeader title="The Roadmap" align="left" subtitle="A strategic outlook on my engineering evolution and upcoming technical goals." />
-          <div className="grid grid-cols-1 gap-3 sm:gap-3.5">
+          <SectionHeader
+            kicker="Strategic Outlook"
+            title="The Roadmap"
+            align="left"
+            subtitle="Engineering evolution, active research areas, and upcoming technical milestones."
+            className="mb-8"
+          />
+          <div className="space-y-3">
             {ROADMAP.map((item: RoadmapItem, i: number) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, x: -15 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
+                transition={{ delay: i * 0.04, duration: 0.25 }}
               >
-                <GlassCard className="flex flex-col py-3 px-3.5 sm:py-3.5 sm:px-5 border-transparent hover:border-indigo-500/20 group rounded-xl sm:rounded-2xl" hover={false}>
-                  <div className="flex items-start sm:items-center justify-between gap-2.5 sm:gap-3 mb-1.5 flex-wrap">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-mono font-bold text-xs transition-colors shrink-0">
+                <GlassCard className="p-4 sm:p-5" hover={false}>
+                  <div className="flex items-start justify-between gap-3 mb-1.5">
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400 shrink-0">
                         0{i + 1}
-                      </div>
-                      <span className="text-neutral-800 dark:text-neutral-200 font-bold text-xs sm:text-sm leading-snug">{item.goal}</span>
+                      </span>
+                      <span className="font-display text-zinc-900 dark:text-white font-bold text-sm sm:text-base leading-snug">
+                        {item.goal}
+                      </span>
                     </div>
-                    <Badge variant={item.status === 'Active Focus' || item.status === 'In Progress' ? 'indigo' : 'default'} className="px-2 py-0.5 text-[9px] sm:text-[10px] shrink-0">
+                    <Badge
+                      variant={
+                        item.status === 'Active Focus' ||
+                        item.status === 'In Progress'
+                          ? 'indigo'
+                          : 'default'
+                      }
+                      className="text-[11px] shrink-0"
+                    >
                       {item.status}
                     </Badge>
                   </div>
                   {item.desc && (
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400 font-medium pl-8.5 sm:pl-9.5 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 pl-6 leading-relaxed">
                       {item.desc}
                     </p>
                   )}
@@ -83,23 +109,33 @@ export function RoadmapSocial() {
 
         {/* Services */}
         <div>
-          <SectionHeader title="Expert Services" align="left" subtitle="Turning complex architectural challenges into elegant, production-ready software solutions." />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+          <SectionHeader
+            kicker="Advisory & Delivery"
+            title="Expert Services"
+            align="left"
+            subtitle="Turning complex architectural challenges into elegant, production-ready software systems."
+            className="mb-8"
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {SERVICES.map((service: ServiceItem, i: number) => (
-              <motion.div 
+              <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
+                transition={{ delay: i * 0.04, duration: 0.25 }}
               >
-                <GlassCard className="p-4 sm:p-5 h-full flex flex-col gap-3 sm:gap-4 group border-transparent hover:border-indigo-500/20 rounded-xl sm:rounded-2xl">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300 shadow-xs rotate-2 group-hover:rotate-0 shrink-0">
-                    <service.icon size={20} className="sm:scale-105" />
+                <GlassCard className="p-5 h-full flex flex-col gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                    <service.icon size={18} />
                   </div>
                   <div>
-                    <h4 className="text-neutral-900 dark:text-white font-bold text-sm sm:text-base mb-1 tracking-tight">{service.title}</h4>
-                    <p className="text-neutral-500 dark:text-neutral-400 text-xs leading-relaxed font-medium">{service.desc}</p>
+                    <h4 className="font-display text-zinc-900 dark:text-white font-bold text-sm sm:text-base mb-1 tracking-tight">
+                      {service.title}
+                    </h4>
+                    <p className="text-zinc-500 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed">
+                      {service.desc}
+                    </p>
                   </div>
                 </GlassCard>
               </motion.div>
@@ -116,9 +152,11 @@ export function Contact() {
     name: '',
     email: '',
     projectType: 'Mobile App Development',
-    message: ''
+    message: '',
   });
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>(
+    'idle'
+  );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -129,8 +167,9 @@ export function Contact() {
 
     try {
       if (!isFirebaseConfigured) {
-        // Fallback for development/demo mode when Firebase is not configured
-        const existing = JSON.parse(localStorage.getItem('portfolio_contacts') || '[]');
+        const existing = JSON.parse(
+          localStorage.getItem('portfolio_contacts') || '[]'
+        );
         existing.unshift({
           id: 'local_' + Date.now(),
           ...formData,
@@ -138,7 +177,12 @@ export function Contact() {
         });
         localStorage.setItem('portfolio_contacts', JSON.stringify(existing));
         setStatus('success');
-        setFormData({ name: '', email: '', projectType: 'Mobile App Development', message: '' });
+        setFormData({
+          name: '',
+          email: '',
+          projectType: 'Mobile App Development',
+          message: '',
+        });
         setTimeout(() => setStatus('idle'), 5000);
         return;
       }
@@ -148,7 +192,12 @@ export function Contact() {
         createdAt: serverTimestamp(),
       });
       setStatus('success');
-      setFormData({ name: '', email: '', projectType: 'Mobile App Development', message: '' });
+      setFormData({
+        name: '',
+        email: '',
+        projectType: 'Mobile App Development',
+        message: '',
+      });
       setTimeout(() => setStatus('idle'), 5000);
     } catch (error) {
       setStatus('error');
@@ -157,157 +206,204 @@ export function Contact() {
   };
 
   return (
-    <Section id="contact" className="bg-neutral-100/50 dark:bg-neutral-900/30">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+    <Section
+      id="contact"
+      className="bg-zinc-100/70 dark:bg-zinc-900/35 border-y border-zinc-200/70 dark:border-zinc-800/70"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
         <div>
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 mb-2 block">
-            Direct Inquiries
-          </span>
-          <SectionHeader 
-            title="Let's Build Something Great" 
+          <SectionHeader
+            kicker="Direct Inquiries"
+            title="Let's Build Something Great"
             align="left"
-            subtitle="Ready to discuss your next breakthrough project? My inbox is always open for bold ideas and technical challenges."
+            subtitle="Ready to discuss your next breakthrough project? Reach out directly for engineering leadership, advisory, or product builds."
+            className="mb-8"
           />
-          
-          <div className="space-y-4 sm:space-y-6 mt-4 sm:mt-6">
-            <div className="flex items-center gap-3 sm:gap-4 group">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center transition-colors group-hover:bg-indigo-600 group-hover:text-white shadow-sm shrink-0">
-                <Mail size={22} strokeWidth={1.5} />
+
+          <div className="space-y-5">
+            <div className="flex items-center gap-4">
+              <div className="w-11 h-11 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <Mail size={19} strokeWidth={1.7} />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] text-neutral-500 uppercase font-semibold tracking-wider mb-0.5">Direct Email</p>
-                <a href={`mailto:${PERSONAL_INFO.email}`} className="text-sm sm:text-lg md:text-xl text-neutral-900 dark:text-white font-bold hover:text-indigo-500 transition-colors break-all sm:break-normal block">{PERSONAL_INFO.email}</a>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium mb-0.5">
+                  Direct Email
+                </p>
+                <a
+                  href={`mailto:${PERSONAL_INFO.email}`}
+                  className="font-display text-base sm:text-lg text-zinc-900 dark:text-white font-bold hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors break-all sm:break-normal block"
+                >
+                  {PERSONAL_INFO.email}
+                </a>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 sm:gap-4 group">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center transition-colors group-hover:bg-indigo-600 group-hover:text-white shadow-sm shrink-0">
-                <MapPin size={22} strokeWidth={1.5} />
+            <div className="flex items-center gap-4">
+              <div className="w-11 h-11 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <MapPin size={19} strokeWidth={1.7} />
               </div>
               <div>
-                <p className="text-[11px] text-neutral-500 uppercase font-semibold tracking-wider mb-0.5">Office Location</p>
-                <p className="text-sm sm:text-lg md:text-xl text-neutral-900 dark:text-white font-bold">{PERSONAL_INFO.location}</p>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium mb-0.5">
+                  Location
+                </p>
+                <p className="font-display text-base sm:text-lg text-zinc-900 dark:text-white font-bold">
+                  {PERSONAL_INFO.location}
+                </p>
               </div>
             </div>
 
-            <motion.div 
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="p-4 sm:p-5 md:p-6 glass-card border-indigo-500/30 bg-indigo-500/5 relative overflow-hidden rounded-xl sm:rounded-2xl"
-            >
-              <div className="absolute top-0 right-0 w-28 h-28 bg-indigo-500/20 rounded-full blur-2xl -mr-12 -mt-12" />
-              <div className="flex items-center gap-2.5 text-indigo-600 dark:text-indigo-400 mb-2 sm:mb-2.5">
-                <Sparkles size={18} className="animate-pulse" />
-                <span className="font-semibold uppercase tracking-wider text-xs">Open for Work</span>
-              </div>
-              <p className="text-xs sm:text-sm md:text-base text-neutral-700 dark:text-neutral-300 font-medium leading-relaxed">
-                I am currently open to high-impact freelance opportunities and strategic full-time engineering roles.
+            <GlassCard className="p-5 mt-2" hover={false}>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400 mb-1.5">
+                Availability
               </p>
-            </motion.div>
+              <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                Currently open to high-impact consulting engagements, distributed
+                systems architecture reviews, and strategic engineering leadership
+                roles.
+              </p>
+            </GlassCard>
           </div>
         </div>
 
-        <GlassCard className="p-4 sm:p-6 md:p-8 border-transparent shadow-xl rounded-2xl sm:rounded-3xl" hover={false}>
+        <GlassCard className="p-5 sm:p-8" hover={false}>
           {status === 'success' ? (
-            <motion.div 
-              initial={{ opacity: 0, y: 12 }}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="h-full flex flex-col items-center justify-center text-center space-y-4 py-8"
+              className="flex flex-col items-center justify-center text-center space-y-4 py-10"
             >
-              <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center shadow-md shadow-emerald-500/20">
-                <CheckCircle size={36} strokeWidth={2.5} />
+              <div className="w-14 h-14 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <CheckCircle size={30} strokeWidth={2} />
               </div>
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white mb-1.5 tracking-tight">Message Received!</h3>
-                <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-sm font-medium">
-                  Thanks for reaching out! I've received your request and will get back to you within 24 hours.
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-1.5 tracking-tight">
+                  Message Received
+                </h3>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-sm">
+                  Thanks for reaching out. I've received your message and will
+                  reply within 24 hours.
                 </p>
               </div>
-              <button 
+              <button
                 onClick={() => setStatus('idle')}
-                className="text-indigo-500 font-bold hover:text-indigo-600 transition-colors uppercase tracking-wider text-xs pt-1"
+                className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline text-xs pt-1 cursor-pointer"
               >
-                Send another one
+                Send another message
               </button>
             </motion.div>
           ) : (
-            <form className="space-y-3.5 sm:space-y-4" onSubmit={handleSubmit}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <form className="space-y-4" onSubmit={handleSubmit}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider ml-1">Full Name</label>
-                  <input 
+                  <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">
+                    Full Name
+                  </label>
+                  <input
                     required
-                    type="text" 
+                    type="text"
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full bg-neutral-100/80 dark:bg-white/5 border-2 border-transparent focus:border-indigo-500/50 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-neutral-900 dark:text-white focus:outline-none transition-all font-semibold"
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
+                    className="w-full bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none transition-colors"
                     placeholder="John Doe"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider ml-1">Email Address</label>
-                  <input 
+                  <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">
+                    Email Address
+                  </label>
+                  <input
                     required
-                    type="email" 
+                    type="email"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-neutral-100/80 dark:bg-white/5 border-2 border-transparent focus:border-indigo-500/50 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-neutral-900 dark:text-white focus:outline-none transition-all font-semibold"
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
+                    className="w-full bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none transition-colors"
                     placeholder="john@example.com"
                   />
                 </div>
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider ml-1">Project Category</label>
+                <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">
+                  Project Category
+                </label>
                 <div className="relative">
-                  <select 
+                  <select
                     value={formData.projectType}
-                    onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                    className="w-full bg-neutral-100/80 dark:bg-white/5 border-2 border-transparent focus:border-indigo-500/50 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-neutral-900 dark:text-white focus:outline-none transition-all appearance-none cursor-pointer font-semibold"
+                    onChange={(e) =>
+                      setFormData({ ...formData, projectType: e.target.value })
+                    }
+                    className="w-full bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-sm text-zinc-900 dark:text-white focus:outline-none transition-colors appearance-none cursor-pointer"
                   >
-                    <option value="Mobile App Development" className="bg-white dark:bg-neutral-900">Mobile App Development</option>
-                    <option value="Full-Stack Web App" className="bg-white dark:bg-neutral-900">Full-Stack Web App</option>
-                    <option value="AI Integration" className="bg-white dark:bg-neutral-900">AI Integration</option>
-                    <option value="Consultation" className="bg-white dark:bg-neutral-900">Consultation</option>
+                    <option
+                      value="Mobile App Development"
+                      className="bg-white dark:bg-zinc-900"
+                    >
+                      Mobile App Development
+                    </option>
+                    <option
+                      value="Full-Stack Web App"
+                      className="bg-white dark:bg-zinc-900"
+                    >
+                      Full-Stack Web App
+                    </option>
+                    <option
+                      value="AI Integration"
+                      className="bg-white dark:bg-zinc-900"
+                    >
+                      AI Integration
+                    </option>
+                    <option
+                      value="Consultation"
+                      className="bg-white dark:bg-zinc-900"
+                    >
+                      Architecture Consultation
+                    </option>
                   </select>
-                  <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none opacity-50">
-                    <Sparkles size={16} />
-                  </div>
+                  <ChevronDown
+                    size={16}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-400"
+                  />
                 </div>
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider ml-1">Detailed Message</label>
-                <textarea 
+                <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">
+                  Detailed Message
+                </label>
+                <textarea
                   required
                   rows={4}
                   value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full bg-neutral-100/80 dark:bg-white/5 border-2 border-transparent focus:border-indigo-500/50 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-neutral-900 dark:text-white focus:outline-none transition-all resize-none font-semibold"
+                  onChange={(e) =>
+                    setFormData({ ...formData, message: e.target.value })
+                  }
+                  className="w-full bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none transition-colors resize-none"
                   placeholder="Tell me about your project, goals, and timeline..."
                 />
               </div>
-              <motion.button 
+              <button
                 type="submit"
-                whileHover={{ y: -2 }}
-                whileTap={{ y: 0 }}
                 disabled={status === 'loading'}
-                className="w-full py-3 sm:py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm rounded-xl transition-all duration-300 flex items-center justify-center gap-2.5 group shadow-lg shadow-indigo-600/30 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {status === 'loading' ? (
                   <>
-                    <Loader2 size={18} className="animate-spin" />
-                    Sending message...
+                    <Loader2 size={16} className="animate-spin" />
+                    <span>Sending message...</span>
                   </>
                 ) : (
                   <>
-                    Send Message
-                    <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    <span>Send Message</span>
+                    <Send size={15} />
                   </>
                 )}
-              </motion.button>
+              </button>
               {status === 'error' && (
-                <p className="text-rose-500 text-xs sm:text-sm text-center font-bold">
-                  Unable to send message. Please reach out directly to {PERSONAL_INFO.email}.
+                <p className="text-rose-500 text-xs text-center font-medium">
+                  Unable to send message. Please email directly at{' '}
+                  {PERSONAL_INFO.email}.
                 </p>
               )}
             </form>
@@ -320,64 +416,74 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="py-12 sm:py-16 px-4 sm:px-6 border-t border-neutral-200 dark:border-white/5 bg-neutral-50 dark:bg-neutral-950 transition-colors duration-300">
+    <footer className="py-12 sm:py-14 px-4 sm:px-6 lg:px-12 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-[#FAFAFA] dark:bg-[#09090B] transition-colors duration-200">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8 sm:gap-10 mb-10 sm:mb-12">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-10">
           <div className="text-center md:text-left">
-            <Link to="/" className="text-2xl sm:text-3xl font-extrabold tracking-tighter text-neutral-900 dark:text-white mb-2 sm:mb-3 block">
-              AYUB<span className="text-indigo-500">.</span>
+            <Link
+              to="/"
+              className="font-display text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white mb-2 inline-block"
+            >
+              AYUB<span className="text-indigo-600 dark:text-indigo-400">.</span>
             </Link>
-            <p className="text-neutral-500 dark:text-neutral-400 text-xs sm:text-sm font-medium max-w-sm leading-relaxed mx-auto md:mx-0">
-              Designing and shipping scalable systems across mobile, desktop, and web.
+            <p className="text-zinc-500 dark:text-zinc-400 text-xs sm:text-sm max-w-sm leading-relaxed mx-auto md:mx-0">
+              Designing and shipping scalable systems across mobile, desktop,
+              and web.
             </p>
           </div>
-          
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-neutral-600 dark:text-neutral-400 text-xs font-semibold uppercase tracking-wider">
-            {['About', 'Projects', 'Experience', 'Skills', 'Education', 'Contact'].map(link => (
-              <Link key={link} to={`/${link.toLowerCase()}`} className="hover:text-indigo-600 dark:hover:text-white transition-all hover:-translate-y-0.5">
-                {link}
-              </Link>
-            ))}
-            <a 
-              href={PERSONAL_INFO.resumeUrl} 
-              target="_blank" 
-              rel="noreferrer" 
-              className="hover:text-indigo-600 dark:hover:text-white transition-all hover:-translate-y-0.5"
+
+          <div className="flex flex-wrap justify-center gap-5 sm:gap-7 text-zinc-600 dark:text-zinc-400 text-sm font-medium">
+            {['About', 'Projects', 'Experience', 'Skills', 'Education', 'Contact'].map(
+              (link) => (
+                <Link
+                  key={link}
+                  to={`/${link.toLowerCase()}`}
+                  className="hover:text-zinc-900 dark:hover:text-white transition-colors"
+                >
+                  {link}
+                </Link>
+              )
+            )}
+            <a
+              href={PERSONAL_INFO.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 hover:text-zinc-900 dark:hover:text-white transition-colors"
             >
-              Resume
+              <span>Resume</span>
+              <ArrowUpRight size={13} />
             </a>
           </div>
 
-          <div className="flex gap-2.5 sm:gap-3">
+          <div className="flex gap-2">
             {PERSONAL_INFO.socials.map((social: SocialLink, idx: number) => (
-              <a 
-                key={idx} 
-                href={social.href} 
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white dark:bg-white/5 border border-neutral-200 dark:border-white/10 flex items-center justify-center text-neutral-500 hover:text-indigo-600 dark:hover:text-white transition-all duration-200 hover:-translate-y-0.5"
+              <a
+                key={idx}
+                href={social.href}
+                className="w-9 h-9 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 hover:text-indigo-600 dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
                 target="_blank"
                 rel="noreferrer"
                 aria-label={social.label}
               >
-                <social.icon size={18} />
+                <social.icon size={16} />
               </a>
             ))}
           </div>
         </div>
 
-        <div className="pt-6 border-t border-neutral-200 dark:border-white/5 flex flex-col md:flex-row justify-between items-center gap-3 text-xs font-semibold text-neutral-500">
+        <div className="pt-6 border-t border-zinc-200/70 dark:border-zinc-800/70 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
           <p>
-            &copy; {new Date().getFullYear()} {PERSONAL_INFO.name}. All rights reserved. · Bengaluru, India
+            &copy; {new Date().getFullYear()} {PERSONAL_INFO.name}. All rights
+            reserved. · {PERSONAL_INFO.location}
           </p>
-          <div className="flex items-center gap-4">
-            <Link 
-              to="/admin" 
-              className="flex items-center gap-1.5 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors"
-              title="Admin Portal"
-            >
-              <Shield size={13} className="text-neutral-400" />
-              <span>Admin Portal</span>
-            </Link>
-          </div>
+          <Link
+            to="/admin"
+            className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors"
+            title="Admin Portal"
+          >
+            <Shield size={13} />
+            <span>Admin Portal</span>
+          </Link>
         </div>
       </div>
     </footer>

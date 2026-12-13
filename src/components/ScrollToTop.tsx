@@ -18,11 +18,10 @@ export function ScrollToTop() {
       }
     }
 
-    // Smoothly scroll to top on route change
     window.scrollTo({
       top: 0,
       left: 0,
-      behavior: 'smooth',
+      behavior: 'auto',
     });
   }, [pathname, hash]);
 
@@ -56,9 +55,9 @@ export function ScrollToTop() {
           exit={{ opacity: 0, y: 15 }}
           whileHover={{ y: -3 }}
           whileTap={{ y: 0 }}
-          transition={{ duration: 0.2, ease: "easeOut" }}
+          transition={{ duration: 0.15, ease: "easeOut" }}
           onClick={scrollToTop}
-          className="fixed bottom-8 left-8 z-[35] p-3.5 rounded-2xl bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-200 shadow-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/40 transition-colors group"
+          className="fixed bottom-8 left-8 z-[35] p-3.5 rounded-2xl bg-white/95 dark:bg-neutral-900/95 border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-200 shadow-lg hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/40 transition-colors group"
           aria-label="Scroll back to top"
           title="Scroll to top"
         >
