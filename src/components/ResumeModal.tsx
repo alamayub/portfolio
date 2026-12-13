@@ -169,6 +169,26 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   </a>
                   <span aria-hidden="true">·</span>
                   <a
+                    href="https://ayub.pages.dev/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                  >
+                    <Globe size={13} className="text-indigo-600 dark:text-indigo-400" />
+                    ayub.pages.dev
+                  </a>
+                  <span aria-hidden="true">·</span>
+                  <a
+                    href="https://ayubalam.com.np/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                  >
+                    <Globe size={13} className="text-indigo-600 dark:text-indigo-400" />
+                    ayubalam.com.np
+                  </a>
+                  <span aria-hidden="true">·</span>
+                  <a
                     href="https://x.com/alamayub85"
                     target="_blank"
                     rel="noreferrer"

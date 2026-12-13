@@ -5,4 +5,4 @@ Disallow: /admin
 # Host and Sitemap
 Host: https://ayub.pages.dev
 Sitemap: https://ayub.pages.dev/sitemap.xml
-
+Sitemap: https://ayubalam.com.np/sitemap.xml

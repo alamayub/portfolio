@@ -13,14 +13,14 @@ interface SEOProps {
 
 const DEFAULT_TITLE = "Ayub Alam | Senior Full-Stack Software Engineer";
 const DEFAULT_DESC = "Official portfolio of Ayub Alam, Senior Full-Stack Software Engineer specializing in Flutter, React, Tauri, Node.js, and distributed systems. 5+ years shipping scalable apps.";
-const CANONICAL_BASE = "https://ayub.pages.dev";
-const DEFAULT_IMAGE = "https://ayub.pages.dev/favicon.svg";
+const CANONICAL_ORIGINS = ["https://ayub.pages.dev", "https://ayubalam.com.np"];
+const CANONICAL_BASE = CANONICAL_ORIGINS[0];
 
 export function SEO({
   title,
   description = DEFAULT_DESC,
   keywords,
-  image = DEFAULT_IMAGE,
+  image,
   type = "website",
   noIndex = false,
   structuredData,
@@ -28,11 +28,13 @@ export function SEO({
   const { pathname } = useLocation();
   const fullTitle = title ? `${title} | Ayub Alam` : DEFAULT_TITLE;
 
-  // Resolve dynamic URL: prefer browser origin in client SPA, fallback to canonical domain
-  const origin = typeof window !== 'undefined' && window.location.origin
-    ? window.location.origin
-    : CANONICAL_BASE;
+  // Resolve dynamic URL: prefer active browser origin in client SPA, fallback to canonical domain
+  const origin =
+    typeof window !== 'undefined' && window.location.origin
+      ? window.location.origin
+      : CANONICAL_BASE;
   const canonicalUrl = `${origin}${pathname === '/' ? '' : pathname}`;
+  const resolvedImage = image || `${origin}/favicon.svg`;
 
   useEffect(() => {
     // 1. Title
@@ -61,7 +63,7 @@ export function SEO({
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:url', canonicalUrl);
     setMeta('property', 'og:type', type);
-    setMeta('property', 'og:image', image);
+    setMeta('property', 'og:image', resolvedImage);
     setMeta('property', 'og:site_name', 'Ayub Alam Portfolio');
     setMeta('property', 'og:locale', 'en_US');
 
@@ -69,13 +71,13 @@ export function SEO({
     setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:title', fullTitle);
     setMeta('name', 'twitter:description', description);
-    setMeta('name', 'twitter:image', image);
+    setMeta('name', 'twitter:image', resolvedImage);
     setMeta('name', 'twitter:site', '@alamayub85');
     setMeta('name', 'twitter:creator', '@alamayub85');
     setMeta('property', 'twitter:title', fullTitle);
     setMeta('property', 'twitter:description', description);
     setMeta('property', 'twitter:url', canonicalUrl);
-    setMeta('property', 'twitter:image', image);
+    setMeta('property', 'twitter:image', resolvedImage);
 
     // 5. Canonical Link Tag
     let canonicalLink = document.querySelector('link[rel="canonical"]');
@@ -100,7 +102,7 @@ export function SEO({
     } else if (scriptTag) {
       scriptTag.remove();
     }
-  }, [fullTitle, description, canonicalUrl, keywords, image, type, noIndex, structuredData]);
+  }, [fullTitle, description, canonicalUrl, keywords, resolvedImage, type, noIndex, structuredData]);
 
   return null;
 }
