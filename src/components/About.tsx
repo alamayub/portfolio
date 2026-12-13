@@ -59,6 +59,7 @@ export function About() {
             kicker="Who I Am"
             title={ABOUT_ME.title}
             align="left"
+            as="h1"
             subtitle="Bridging high-level distributed systems architecture with fluid, resilient client applications."
             className="mb-6 sm:mb-8"
           />

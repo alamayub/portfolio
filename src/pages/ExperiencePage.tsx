@@ -6,7 +6,7 @@ export function ExperiencePage() {
     <div className="py-8">
       <SEO 
         title="Professional Experience & Leadership"
-        description="5+ years of engineering leadership across Collective Artists Network, Kidvento Education, and Agram Infotech delivering high-concurrency systems."
+        description="5+ years of software engineering leadership at Collective Artists Network, Kidvento Education, and Agram Infotech shipping scalable apps."
         keywords={[
           "Ayub Alam Experience",
           "Senior Mobile App Developer",

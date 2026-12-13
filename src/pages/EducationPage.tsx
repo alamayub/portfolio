@@ -6,7 +6,7 @@ export function EducationPage() {
     <div className="py-8">
       <SEO 
         title="Education, Degrees & Certifications"
-        description="Academic foundation in Computer Science & Engineering (B.Tech Honors from LPU), Google Cloud certification, and generative AI specializations."
+        description="Computer Science foundation (B.Tech Honors from LPU), Google Cloud certification, and active engineering specializations by Ayub Alam."
         keywords={[
           "Ayub Alam Education",
           "Lovely Professional University",

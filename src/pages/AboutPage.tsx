@@ -4,11 +4,16 @@ import { Section } from '../components/ui';
 import { SEO } from '../components/SEO';
 
 export function AboutPage() {
+  const origin =
+    typeof window !== 'undefined' && window.location.origin
+      ? window.location.origin
+      : 'https://ayub.pages.dev';
+
   return (
     <div className="py-8 space-y-16">
       <SEO 
         title="About Me & Engineering Principles"
-        description="Discover Ayub Alam's engineering philosophy, 5+ years designing distributed systems, team leadership impact, and open-source GitHub activity."
+        description="Learn about Ayub Alam's engineering principles, 5+ years building distributed systems, team leadership impact, and open-source GitHub work."
         keywords={[
           "Ayub Alam About",
           "Software Engineering Principles",
@@ -21,7 +26,7 @@ export function AboutPage() {
           "@context": "https://schema.org",
           "@type": "AboutPage",
           "name": "About Ayub Alam - Engineering Philosophy & Leadership",
-          "url": "https://ayub.pages.dev/about",
+          "url": `${origin}/about`,
           "mainEntity": {
             "@type": "Person",
             "name": "Ayub Alam",

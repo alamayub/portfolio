@@ -12,6 +12,7 @@ export function Experience() {
       <SectionHeader
         kicker="Career Trajectory"
         title="Professional Journey"
+        as="h1"
         subtitle="A proven track record of architecting scalable systems and leading high-performance engineering teams."
       />
 

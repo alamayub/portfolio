@@ -106,6 +106,7 @@ export function Projects() {
       <SectionHeader
         kicker={`Engineered Systems · ${PROJECTS.length} Selected Works`}
         title="Featured Works"
+        as="h1"
         subtitle="Production web platforms, offline-first desktop engines, mobile ecosystems, and AI-powered developer tools."
       />
 

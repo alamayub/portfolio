@@ -25,11 +25,16 @@ export function HomePage() {
   const featuredProjects = PROJECTS.slice(0, 4);
   const featuredSkills = TECH_STACK;
 
+  const siteOrigin =
+    typeof window !== 'undefined' && window.location.origin
+      ? window.location.origin
+      : 'https://ayub.pages.dev';
+
   return (
     <div>
       <SEO
         title="Senior Full-Stack Software Engineer"
-        description="Senior Full-Stack Engineer specializing in Flutter, React 19, Tauri, Node.js, and distributed systems. 5+ years shipping scalable mobile and web products."
+        description="Senior Full-Stack Engineer with 5+ years shipping scalable Flutter, React 19, Tauri, and Node.js systems across mobile, desktop, and web."
         keywords={[
           'Ayub Alam',
           'Senior Software Engineer',
@@ -46,13 +51,21 @@ export function HomePage() {
           '@context': 'https://schema.org',
           '@type': 'ProfilePage',
           name: 'Ayub Alam - Senior Full-Stack Software Engineer Portfolio',
-          url: 'https://ayub.pages.dev/',
+          url: `${siteOrigin}/`,
           mainEntity: {
             '@type': 'Person',
             name: 'Ayub Alam',
             jobTitle: 'Senior Full-Stack Software Engineer',
-            url: 'https://ayub.pages.dev/',
+            url: `${siteOrigin}/`,
             email: 'mailto:alamayub85@gmail.com',
+            sameAs: [
+              'https://ayub.pages.dev/',
+              'https://ayubalam.com.np/',
+              'https://github.com/alamayub/',
+              'https://linkedin.com/in/alamayub/',
+              'https://x.com/alamayub85',
+              'https://instagram.com/imayubalam',
+            ],
             address: {
               '@type': 'PostalAddress',
               addressLocality: 'Bengaluru',

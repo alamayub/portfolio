@@ -6,7 +6,7 @@ export function ProjectsPage() {
     <div className="py-8">
       <SEO 
         title="Featured Projects & Software Architecture"
-        description="Explore production case studies by Ayub Alam, including Pradeshik Khabar, PSC Nepal, Nepal MCQ, StockForge POS, Ulipsu EdTech, Toeato, and real-time distributed platforms."
+        description="Explore production systems by Ayub Alam, including Pradeshik Khabar, PSC Nepal, Nepal MCQ, StockForge POS, Ulipsu EdTech, and Toeato."
         keywords={[
           "Pradeshik Khabar",
           "PSC Nepal",

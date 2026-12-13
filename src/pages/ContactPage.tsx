@@ -2,11 +2,16 @@ import { Contact, RoadmapSocial } from '../components/Footer';
 import { SEO } from '../components/SEO';
 
 export function ContactPage() {
+  const origin =
+    typeof window !== 'undefined' && window.location.origin
+      ? window.location.origin
+      : 'https://ayub.pages.dev';
+
   return (
     <div className="py-8 space-y-12">
       <SEO 
         title="Get In Touch & Consulting Services"
-        description="Get in touch with Ayub Alam for full-stack engineering consulting, high-impact freelance projects, or cross-platform application architecture."
+        description="Contact Ayub Alam for full-stack software engineering, Flutter or React architecture consulting, and strategic product development."
         keywords={[
           "Contact Ayub Alam",
           "Hire Senior Software Engineer",
@@ -19,7 +24,7 @@ export function ContactPage() {
           "@context": "https://schema.org",
           "@type": "ContactPage",
           "name": "Contact Ayub Alam - Engineering Consulting & Inquiries",
-          "url": "https://ayub.pages.dev/contact",
+          "url": `${origin}/contact`,
           "mainEntity": {
             "@type": "Person",
             "name": "Ayub Alam",

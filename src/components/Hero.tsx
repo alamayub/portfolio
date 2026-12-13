@@ -137,7 +137,9 @@ export function Hero() {
               <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3.6] rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800">
                 <img
                   src={PERSONAL_INFO.avatar}
-                  alt={PERSONAL_INFO.name}
+                  alt={`${PERSONAL_INFO.name} — ${PERSONAL_INFO.role}`}
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover object-top"
                 />
               </div>

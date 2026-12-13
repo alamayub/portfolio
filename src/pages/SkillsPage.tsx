@@ -6,7 +6,7 @@ export function SkillsPage() {
     <div className="py-8">
       <SEO 
         title="Technical Arsenal & Skills"
-        description="Explore Ayub Alam's technical skills across AI developer tools (Cursor, Claude, Google AI Studio, Copilot, Antigravity), Flutter, React 19, Tauri, Node.js, WebSockets, and distributed systems."
+        description="Explore Ayub Alam's engineering toolkit across Flutter, React 19, Tauri, Node.js, TypeScript, WebSockets, SQLite, and AI developer workflows."
         keywords={[
           "AI Developer Tools",
           "Cursor AI IDE",

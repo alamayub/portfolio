@@ -11,6 +11,7 @@ export function Education() {
       <SectionHeader
         kicker="Foundation & Credentials"
         title="Academic & Continuous Learning"
+        as="h1"
         subtitle="Bridging formal computer science theory with modern production engineering practices."
       />
 

@@ -33,6 +33,7 @@ export function TechStack() {
       <SectionHeader
         kicker="Engineering Toolkit & Modern Workflow"
         title="Technical Arsenal"
+        as="h1"
         subtitle="Bridging core computer science foundations with AI-augmented developer workflows."
       />
 

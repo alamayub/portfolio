@@ -28,6 +28,7 @@ interface SectionHeaderProps {
   subtitle?: string;
   kicker?: string;
   align?: 'left' | 'center';
+  as?: 'h1' | 'h2';
   className?: string;
 }
 
@@ -36,8 +37,10 @@ export function SectionHeader({
   subtitle,
   kicker,
   align = 'center',
+  as = 'h2',
   className,
 }: SectionHeaderProps) {
+  const HeadingTag = as;
   return (
     <motion.div
       initial={{ opacity: 0, y: 14 }}
@@ -55,12 +58,12 @@ export function SectionHeader({
           {kicker}
         </p>
       )}
-      <h2
+      <HeadingTag
         className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.02em] text-zinc-900 dark:text-white leading-[1.12] mb-3.5"
         style={{ textWrap: 'balance' }}
       >
         {title}
-      </h2>
+      </HeadingTag>
       {subtitle && (
         <p
           className={cn(

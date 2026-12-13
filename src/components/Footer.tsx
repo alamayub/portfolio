@@ -216,6 +216,7 @@ export function Contact() {
             kicker="Direct Inquiries"
             title="Let's Build Something Great"
             align="left"
+            as="h1"
             subtitle="Ready to discuss your next breakthrough project? Reach out directly for engineering leadership, advisory, or product builds."
             className="mb-8"
           />
