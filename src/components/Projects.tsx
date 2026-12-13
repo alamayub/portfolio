@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Section, SectionHeader, GlassCard, Badge, Image } from './ui';
+import { TechBadge } from './TechBadge';
 import { PROJECTS } from '../constants/portfolio';
-import { Github, ExternalLink, ArrowRight, X, Layers, Zap, Info, Search } from 'lucide-react';
+import { Github, ExternalLink, ArrowRight, X, Layers, Zap, Info, Search, Lock } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 export function Projects() {
@@ -43,16 +44,16 @@ export function Projects() {
 
   return (
     <Section id="projects">
-      <div className="flex justify-center mb-6">
-        <Badge variant="indigo">Portfolio ({PROJECTS.length} Projects)</Badge>
-      </div>
+      <span className="text-xs font-bold uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-400 mb-2 block text-center">
+        Engineered Systems · {PROJECTS.length} Selected Works
+      </span>
       <SectionHeader 
         title="Featured Works" 
         subtitle="Exploring the intersections of AI, real-time data, and mobile excellence through high-impact engineering."
       />
 
       {/* Search & Filters */}
-      <div className="flex flex-col gap-6 mb-12">
+      <div className="flex flex-col gap-4 mb-8">
         <div className="relative max-w-md mx-auto w-full">
           <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" />
           <input
@@ -60,7 +61,7 @@ export function Projects() {
             placeholder="Search by keyword, tech, or feature..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-11 pr-10 py-3 bg-white dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-2xl text-sm font-medium text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-indigo-500 transition-colors shadow-sm"
+            className="w-full pl-11 pr-10 py-2.5 sm:py-3 bg-white dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl sm:rounded-2xl text-sm font-medium text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-indigo-500 transition-colors shadow-sm"
           />
           {searchQuery && (
             <button
@@ -71,16 +72,16 @@ export function Projects() {
             </button>
           )}
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400 mr-2">Category:</span>
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+          <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mr-1 sm:mr-2">Category:</span>
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
               className={cn(
-                "px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all",
+                "px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all",
                 activeCategory === cat 
-                  ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/20" 
+                  ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20" 
                   : "bg-white dark:bg-white/5 text-neutral-500 hover:text-indigo-600 border border-neutral-200 dark:border-white/10"
               )}
             >
@@ -89,14 +90,14 @@ export function Projects() {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto">
-          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400 mr-2">Tech Stack:</span>
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-4xl mx-auto">
+          <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mr-1 sm:mr-2">Tech Stack:</span>
           {allTech.map((tech) => (
             <button
               key={tech}
               onClick={() => setActiveTech(tech)}
               className={cn(
-                "px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all",
+                "px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg text-[10px] font-semibold uppercase tracking-wider transition-all",
                 activeTech === tech
                   ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30"
                   : "bg-white dark:bg-white/5 text-neutral-400 hover:text-neutral-600 dark:hover:text-white border border-neutral-200 dark:border-white/10"
@@ -110,59 +111,71 @@ export function Projects() {
 
       <motion.div 
         layout
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6"
       >
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project) => (
             <motion.div
               key={project.id}
               layoutId={`project-${project.id}`}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              whileHover={{ y: -12, scale: 1.02 }}
-              transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 15 }}
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
               onClick={() => setSelectedProject(project)}
               className="cursor-pointer group"
             >
-            <GlassCard className="p-0 overflow-hidden border-transparent hover:border-indigo-500/50 transition-all duration-500 shadow-2xl hover:shadow-indigo-500/20">
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <Image 
-                  src={project.image} 
-                  alt={project.title}
-                  className="w-full h-full group-hover:scale-110 transition-transform duration-1000"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-80" />
-                <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                  {project.tech.slice(0, 3).map((t, i) => (
-                    <Badge 
-                      key={`${project.id}-${t}-${i}`} 
-                      className="text-[9px] bg-neutral-950/50 backdrop-blur-md border-white/10 uppercase tracking-widest text-indigo-400"
-                    >
-                      {t}
-                    </Badge>
-                  ))}
+            <GlassCard className="p-0 overflow-hidden border-transparent hover:border-indigo-500/40 transition-colors duration-200 shadow-lg hover:shadow-xl rounded-2xl flex flex-col justify-between h-full" hover={false}>
+              <div>
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <Image 
+                    src={project.image} 
+                    alt={project.title}
+                    className={project.imageContain ? "w-full h-full bg-white dark:bg-neutral-900 p-2.5 sm:p-3" : "w-full h-full"}
+                    imgClassName={project.imageContain ? "object-contain" : undefined}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-80" />
+                  <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 flex flex-wrap gap-1.5">
+                    {project.tech.slice(0, 3).map((t, i) => (
+                      <TechBadge 
+                        key={`${project.id}-${t}-${i}`} 
+                        tech={t}
+                        size="xs"
+                      />
+                    ))}
+                  </div>
+                </div>
+                <div className="p-4 sm:p-5">
+                  <h3 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white mb-1.5 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors tracking-tight">
+                    {project.title}
+                  </h3>
+                  <p className="text-neutral-500 dark:text-neutral-400 font-medium text-xs sm:text-sm line-clamp-2 mb-3 leading-relaxed">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-0.5">
+                    {project.tech.slice(0, 4).map((t, i) => (
+                      <TechBadge 
+                        key={`body-${project.id}-${t}-${i}`} 
+                        tech={t} 
+                        size="xs" 
+                      />
+                    ))}
+                    {project.tech.length > 4 && (
+                      <span className="text-[10px] font-semibold text-neutral-400 dark:text-neutral-500 self-center px-1">
+                        +{project.tech.length - 4} more
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
-              <div className="p-8">
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-6 h-0.5 bg-indigo-500" />
-                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-500">Case Study</span>
+              <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0 flex items-center justify-between">
+                <div className="flex items-center text-indigo-500 font-semibold text-xs uppercase tracking-wider gap-1.5">
+                  Open Project <ArrowRight size={13} strokeWidth={2.5} className="group-hover:translate-x-1 transition-transform" />
                 </div>
-                <h3 className="text-2xl font-black text-neutral-900 dark:text-white mb-3 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-neutral-500 dark:text-neutral-400 font-medium text-sm line-clamp-2 mb-6 leading-relaxed">
-                  {project.description}
-                </p>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center text-indigo-500 font-black text-xs uppercase tracking-widest gap-2">
-                    Open Project <ArrowRight size={14} strokeWidth={3} className="group-hover:translate-x-1 transition-transform" />
-                  </div>
-                  <div className="flex gap-2">
-                    <Github size={16} className="text-neutral-400 opacity-0 group-hover:opacity-100 transition-all delay-100" />
-                    <ExternalLink size={16} className="text-neutral-400 opacity-0 group-hover:opacity-100 transition-all delay-200" />
-                  </div>
+                <div className="flex gap-2">
+                  <Github size={15} className="text-neutral-400 opacity-0 group-hover:opacity-100 transition-all delay-100" />
+                  <ExternalLink size={15} className="text-neutral-400 opacity-0 group-hover:opacity-100 transition-all delay-200" />
                 </div>
               </div>
             </GlassCard>
@@ -174,7 +187,7 @@ export function Projects() {
       {filteredProjects.length === 0 && (
         <div className="py-16 text-center">
           <GlassCard className="max-w-md mx-auto p-8 border-indigo-500/20">
-            <p className="text-lg font-black text-neutral-900 dark:text-white mb-2">No projects match your filter</p>
+            <p className="text-lg font-bold text-neutral-900 dark:text-white mb-2">No projects match your filter</p>
             <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-6 font-medium">
               Try clearing your search terms or selecting a different category.
             </p>
@@ -184,7 +197,7 @@ export function Projects() {
                 setActiveTech('All');
                 setSearchQuery('');
               }}
-              className="px-6 py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-md"
+              className="px-6 py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-semibold uppercase tracking-wider hover:bg-indigo-700 transition-all shadow-md"
             >
               Reset All Filters
             </button>
@@ -195,7 +208,7 @@ export function Projects() {
       {/* Project Detail Modal */}
       <AnimatePresence>
         {selectedProject && (
-          <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-12 overflow-hidden">
+          <div className="fixed inset-0 z-[80] flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-hidden">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -206,114 +219,137 @@ export function Projects() {
             
             <motion.div
               layoutId={`project-${selectedProject.id}`}
-              className="glass-card w-full max-w-6xl max-h-[90vh] z-10 border-indigo-500/30 rounded-[3rem] shadow-[0_0_100px_rgba(99,102,241,0.2)] overflow-hidden flex flex-col"
+              className="glass-card w-full max-w-5xl max-h-[92vh] z-10 border-indigo-500/30 rounded-2xl sm:rounded-3xl shadow-[0_0_80px_rgba(99,102,241,0.2)] overflow-hidden flex flex-col"
             >
               <div className="flex-1 overflow-y-auto w-full h-full">
-                <div className="relative aspect-video sm:aspect-[21/8]">
+                <div className="relative aspect-[16/10] sm:aspect-[21/8]">
                   <Image 
                     src={selectedProject.image} 
                     alt={selectedProject.title}
-                    className="w-full h-full"
+                    className={selectedProject.imageContain ? "w-full h-full bg-white dark:bg-neutral-900 p-6 sm:p-8" : "w-full h-full"}
+                    imgClassName={selectedProject.imageContain ? "object-contain" : undefined}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/80 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/40 to-transparent" />
                   <motion.button 
-                    whileHover={{ scale: 1.1, rotate: 90 }}
-                    whileTap={{ scale: 0.9 }}
+                    whileHover={{ rotate: 90 }}
+                    whileTap={{ opacity: 0.75 }}
                     onClick={() => setSelectedProject(null)}
-                    className="absolute top-8 right-8 p-3 bg-neutral-950/50 hover:bg-neutral-950 backdrop-blur-md rounded-2xl text-white transition-all duration-300 border border-white/20 z-10"
+                    className="absolute top-3 right-3 sm:top-4 sm:right-4 p-2 sm:p-2.5 bg-neutral-950/60 hover:bg-neutral-950 backdrop-blur-md rounded-xl text-white transition-all duration-300 border border-white/20 z-10"
+                    aria-label="Close modal"
                   >
-                    <X size={24} />
+                    <X size={18} />
                   </motion.button>
 
-                  <div className="absolute bottom-8 left-8 sm:bottom-12 sm:left-12">
-                    <div className="flex items-center gap-3 mb-4">
-                      <Badge variant="indigo" className="px-4 py-1.5 font-black uppercase text-xs tracking-widest">
+                  <div className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 right-3 sm:right-6">
+                    <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
+                      <Badge variant="indigo" className="px-2.5 py-0.5 font-semibold uppercase text-[10px] tracking-wider">
                         Live Project
                       </Badge>
                     </div>
-                    <h2 className="text-4xl sm:text-7xl font-black text-white tracking-tight leading-none mb-4">{selectedProject.title}</h2>
+                    <h2 
+                      className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight mb-1"
+                      style={{ textWrap: 'balance' }}
+                    >
+                      {selectedProject.title}
+                    </h2>
                   </div>
                 </div>
 
-                <div className="p-10 sm:p-16">
-                  <div className="flex flex-col lg:flex-row justify-between items-start gap-12 mb-20">
+                <div className="p-4 sm:p-6 lg:p-8">
+                  <div className="flex flex-col lg:flex-row justify-between items-start gap-4 sm:gap-6 mb-6 sm:mb-8">
                     <div className="lg:max-w-2xl">
-                      <div className="flex items-center gap-3 mb-6">
-                        <div className="w-12 h-0.5 bg-indigo-500" />
-                        <span className="text-xs font-black uppercase tracking-[0.3em] text-neutral-400">Executive Summary</span>
+                      <div className="flex items-center gap-2 mb-2 sm:mb-3">
+                        <div className="w-8 sm:w-10 h-0.5 bg-indigo-500" />
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Executive Summary</span>
                       </div>
-                      <p className="text-2xl sm:text-3xl font-bold text-neutral-800 dark:text-neutral-200 leading-[1.3] italic">
+                      <p className="text-base sm:text-lg lg:text-xl font-bold text-neutral-800 dark:text-neutral-200 leading-[1.35] italic">
                         "{selectedProject.description}"
                       </p>
                     </div>
-                    <div className="flex gap-4 w-full sm:w-auto">
-                      <motion.a 
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        href={selectedProject.github} 
-                        className="flex-1 sm:flex-none flex items-center justify-center gap-3 px-8 py-4 bg-white dark:bg-white/5 hover:bg-neutral-50 dark:hover:bg-white/10 border-2 border-neutral-200 dark:border-white/10 text-neutral-900 dark:text-white transition-all rounded-2xl font-black uppercase tracking-widest text-xs shadow-sm"
-                      >
-                        <Github size={20} />
-                        Source Code
-                      </motion.a>
-                      <motion.a 
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        href={selectedProject.live} 
-                        className="flex-1 sm:flex-none flex items-center justify-center gap-3 px-8 py-4 bg-indigo-600 text-white hover:bg-indigo-700 transition-all rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl glow-indigo"
-                      >
-                        <ExternalLink size={20} />
-                        Live Demo
-                      </motion.a>
+                    <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto shrink-0">
+                      {selectedProject.github ? (
+                        <motion.a 
+                          whileHover={{ y: -2 }}
+                          whileTap={{ y: 0 }}
+                          href={selectedProject.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-white/5 hover:bg-neutral-50 dark:hover:bg-white/10 border border-neutral-300 dark:border-white/10 text-neutral-900 dark:text-white transition-all rounded-xl font-semibold uppercase tracking-wider text-xs shadow-xs"
+                        >
+                          <Github size={15} />
+                          Source Code
+                        </motion.a>
+                      ) : (
+                        <div className="flex items-center gap-2 px-3.5 py-2 bg-neutral-100 dark:bg-white/5 border border-neutral-200 dark:border-white/10 text-neutral-500 rounded-xl text-xs font-semibold">
+                          <Lock size={13} className="text-neutral-400" />
+                          <span>Enterprise Codebase (NDA)</span>
+                        </div>
+                      )}
+                      {selectedProject.live ? (
+                        <motion.a 
+                          whileHover={{ y: -2 }}
+                          whileTap={{ y: 0 }}
+                          href={selectedProject.live} 
+                          target="_blank" 
+                          rel="noreferrer"
+                          className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 text-white hover:bg-indigo-700 transition-all rounded-xl font-semibold uppercase tracking-wider text-xs shadow-md glow-indigo"
+                        >
+                          <ExternalLink size={15} />
+                          Live Demo
+                        </motion.a>
+                      ) : (
+                        <div className="flex items-center gap-2 px-3.5 py-2 bg-neutral-100 dark:bg-white/5 border border-neutral-200 dark:border-white/10 text-neutral-500 rounded-xl text-xs font-semibold">
+                          <span>Internal Platform</span>
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
-                    <div className="lg:col-span-2 space-y-12">
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+                    <div className="lg:col-span-2 space-y-5 sm:space-y-6">
                       <div>
-                        <h4 className="text-xs uppercase tracking-[0.3em] font-black text-indigo-600 dark:text-indigo-400 mb-6 flex items-center gap-3">
-                          <Info size={18} strokeWidth={3} /> The Challenge
+                        <h4 className="text-xs uppercase tracking-wider font-bold text-indigo-600 dark:text-indigo-400 mb-2 sm:mb-3 flex items-center gap-2">
+                          <Info size={16} strokeWidth={2.5} /> The Challenge
                         </h4>
-                        <p className="text-neutral-600 dark:text-neutral-300 leading-relaxed text-xl font-medium opacity-90">
+                        <p className="text-neutral-600 dark:text-neutral-300 leading-relaxed text-sm sm:text-base font-medium opacity-90" style={{ textWrap: 'pretty' }}>
                           {selectedProject.problem}
                         </p>
                       </div>
                       <div>
-                        <h4 className="text-xs uppercase tracking-[0.3em] font-black text-indigo-600 dark:text-indigo-400 mb-6 flex items-center gap-3">
-                          <Layers size={18} strokeWidth={3} /> Architectural Insights
+                        <h4 className="text-xs uppercase tracking-wider font-bold text-indigo-600 dark:text-indigo-400 mb-2 sm:mb-3 flex items-center gap-2">
+                          <Layers size={16} strokeWidth={2.5} /> Architectural Insights
                         </h4>
-                        <div className="glass-card p-8 border-indigo-500/10 bg-indigo-500/5">
-                          <p className="text-neutral-700 dark:text-neutral-400 leading-relaxed font-bold italic">
+                        <div className="glass-card p-4 sm:p-5 border-indigo-500/10 bg-indigo-500/5 rounded-xl sm:rounded-2xl">
+                          <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed font-semibold italic text-xs sm:text-sm">
                             {selectedProject.architecture}
                           </p>
                         </div>
                       </div>
                     </div>
 
-                    <div className="space-y-12">
+                    <div className="space-y-5 sm:space-y-6">
                       <div>
-                        <h4 className="text-xs uppercase tracking-[0.3em] font-black text-indigo-600 dark:text-indigo-400 mb-6 flex items-center gap-3">
-                          <Zap size={18} strokeWidth={3} /> Core Capabilities
+                        <h4 className="text-xs uppercase tracking-wider font-bold text-indigo-600 dark:text-indigo-400 mb-2 sm:mb-3 flex items-center gap-2">
+                          <Zap size={16} strokeWidth={2.5} /> Core Capabilities
                         </h4>
-                        <div className="grid grid-cols-1 gap-3">
+                        <div className="grid grid-cols-1 gap-2">
                           {selectedProject.features.map((f, i) => (
-                            <div key={i} className="flex items-center gap-4 p-4 bg-neutral-50 dark:bg-white/5 border border-neutral-100 dark:border-white/5 rounded-2xl group/feat">
-                              <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full group-hover/feat:scale-150 transition-transform" />
-                              <span className="text-sm font-black text-neutral-800 dark:text-neutral-200 tracking-tight">{f}</span>
+                            <div key={i} className="flex items-center gap-2.5 p-2.5 sm:p-3 bg-neutral-50 dark:bg-white/5 border border-neutral-100 dark:border-white/5 rounded-xl group/feat">
+                              <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full transition-colors shrink-0" />
+                              <span className="text-xs font-semibold text-neutral-800 dark:text-neutral-200 tracking-tight">{f}</span>
                             </div>
                           ))}
                         </div>
                       </div>
                       <div>
-                        <h4 className="text-xs uppercase tracking-[0.3em] font-black text-indigo-500 mb-6">Technologies Integrated</h4>
-                        <div className="flex flex-wrap gap-2.5">
+                        <h4 className="text-xs uppercase tracking-wider font-bold text-indigo-500 mb-2 sm:mb-3">Technologies Integrated</h4>
+                        <div className="flex flex-wrap gap-1.5 sm:gap-2">
                           {selectedProject.tech.map((t, i) => (
-                            <Badge 
-                              key={`tech-${t}-${i}`} 
-                              className="px-4 py-2 bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-400 font-black uppercase text-[10px] tracking-[0.1em]"
-                            >
-                              {t}
-                            </Badge>
+                            <TechBadge 
+                              key={`modal-tech-${selectedProject.id}-${t}-${i}`} 
+                              tech={t}
+                              size="sm"
+                            />
                           ))}
                         </div>
                       </div>

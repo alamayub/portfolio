@@ -80,7 +80,7 @@ export function ContactTable({ contacts, onDelete, onSelect }: ContactTableProps
             className="w-full bg-white/5 border border-white/10 rounded-2xl pl-14 pr-6 py-3 focus:border-indigo-500/50 outline-none transition-all font-medium text-sm"
           />
         </div>
-        <div className="text-sm font-black text-neutral-500 uppercase tracking-widest">
+        <div className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
           Showing {filteredAndSortedContacts.length} results
         </div>
       </div>
@@ -94,7 +94,7 @@ export function ContactTable({ contacts, onDelete, onSelect }: ContactTableProps
                 <th className="px-8 py-6">
                   <button 
                     onClick={() => handleSort('name')}
-                    className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-neutral-500 hover:text-white transition-colors"
+                    className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors"
                   >
                     Sender <SortIcon field="name" />
                   </button>
@@ -102,24 +102,24 @@ export function ContactTable({ contacts, onDelete, onSelect }: ContactTableProps
                 <th className="px-8 py-6">
                   <button 
                     onClick={() => handleSort('projectType')}
-                    className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-neutral-500 hover:text-white transition-colors"
+                    className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors"
                   >
                     Project Type <SortIcon field="projectType" />
                   </button>
                 </th>
                 <th className="px-8 py-6">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-neutral-500">Message Snippet</span>
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">Message Snippet</span>
                 </th>
                 <th className="px-8 py-6">
                   <button 
                     onClick={() => handleSort('createdAt')}
-                    className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-neutral-500 hover:text-white transition-colors"
+                    className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors"
                   >
                     Date <SortIcon field="createdAt" />
                   </button>
                 </th>
                 <th className="px-8 py-6 text-right">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-neutral-500">Actions</span>
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">Actions</span>
                 </th>
               </tr>
             </thead>
@@ -137,12 +137,12 @@ export function ContactTable({ contacts, onDelete, onSelect }: ContactTableProps
                   >
                     <td className="px-8 py-5">
                       <div>
-                        <p className="font-black text-white text-sm uppercase tracking-tight">{contact.name}</p>
+                        <p className="font-bold text-white text-sm tracking-tight">{contact.name}</p>
                         <p className="text-xs text-neutral-500 font-medium group-hover:text-indigo-400/70 transition-colors">{contact.email}</p>
                       </div>
                     </td>
                     <td className="px-8 py-5">
-                      <Badge variant="indigo" className="text-[10px] py-1 px-3 uppercase tracking-tighter">
+                      <Badge variant="indigo" className="text-[10px] py-1 px-3 uppercase tracking-wider">
                         {contact.projectType}
                       </Badge>
                     </td>
@@ -153,10 +153,10 @@ export function ContactTable({ contacts, onDelete, onSelect }: ContactTableProps
                     </td>
                     <td className="px-8 py-5">
                       <div className="flex flex-col">
-                        <span className="text-xs font-black text-neutral-300">
+                        <span className="text-xs font-semibold font-mono tabular-nums text-neutral-300">
                           {contact.createdAt?.toDate().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                         </span>
-                        <span className="text-[10px] text-neutral-600 font-bold">
+                        <span className="text-[10px] text-neutral-500 font-mono tabular-nums">
                           {contact.createdAt?.toDate().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}
                         </span>
                       </div>
@@ -197,7 +197,7 @@ export function ContactTable({ contacts, onDelete, onSelect }: ContactTableProps
             <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-4">
               <Mail className="text-neutral-600" size={32} />
             </div>
-            <p className="text-neutral-500 font-black uppercase tracking-widest text-xs">No matching submissions found</p>
+            <p className="text-neutral-500 font-semibold uppercase tracking-wider text-xs">No matching submissions found</p>
           </div>
         )}
       </div>

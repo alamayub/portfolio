@@ -1,21 +1,21 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion, type HTMLMotionProps } from 'motion/react';
+import { Code2 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
 interface SectionProps {
   id?: string;
   children: React.ReactNode;
   className?: string;
-  containerClassName?: string;
 }
 
-export function Section({ id, children, className, containerClassName }: SectionProps) {
+export function Section({ id, children, className }: SectionProps) {
   return (
     <section 
       id={id} 
-      className={cn("py-24 px-6 md:px-12 lg:px-24 overflow-hidden relative", className)}
+      className={cn("py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-10 lg:px-14 overflow-hidden relative", className)}
     >
-      <div className={cn("max-w-7xl mx-auto", containerClassName)}>
+      <div className="max-w-7xl mx-auto">
         {children}
       </div>
     </section>
@@ -25,34 +25,39 @@ export function Section({ id, children, className, containerClassName }: Section
 export function SectionHeader({ title, subtitle, align = 'center' }: { title: string; subtitle?: string; align?: 'left' | 'center' }) {
   return (
     <motion.div 
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
+      transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
       className={cn(
-        "mb-16",
+        "mb-8 sm:mb-10 md:mb-12",
         align === 'center' ? "text-center" : "text-left"
       )}
     >
-      <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 text-neutral-900 dark:text-white leading-[1.1]">
+      <h2 
+        className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-3 sm:mb-4 text-neutral-900 dark:text-white leading-[1.15]"
+        style={{ textWrap: 'balance' }}
+      >
         {title}
       </h2>
       {subtitle && (
         <p className={cn(
-          "text-lg md:text-xl max-w-3xl font-medium",
+          "text-sm sm:text-base md:text-lg max-w-3xl font-medium",
           align === 'center' ? "mx-auto" : "ml-0",
           "text-neutral-500 dark:text-neutral-400 leading-relaxed"
-        )}>
+        )}
+        style={{ textWrap: 'pretty' }}
+        >
           {subtitle}
         </p>
       )}
       <motion.div 
         initial={{ width: 0 }}
-        whileInView={{ width: 80 }}
+        whileInView={{ width: 64 }}
         viewport={{ once: true }}
-        transition={{ delay: 0.5, duration: 0.8 }}
+        transition={{ delay: 0.3, duration: 0.6 }}
         className={cn(
-          "h-1.5 bg-indigo-500 mt-8 rounded-full shadow-[0_0_15px_-3px_rgba(99,102,241,0.5)]",
+          "h-1 bg-indigo-500 mt-4 sm:mt-5 rounded-full shadow-[0_0_12px_rgba(99,102,241,0.5)]",
           align === 'center' ? "mx-auto" : "ml-0"
         )} 
       />
@@ -81,21 +86,24 @@ export function Badge({ children, className, variant = 'default', ...props }: { 
   );
 }
 
-interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
+interface GlassCardProps extends HTMLMotionProps<'div'> {
   children: React.ReactNode;
   className?: string;
   hover?: boolean;
-  [key: string]: any;
 }
 
 export function GlassCard({ children, className, hover = true, ...props }: GlassCardProps) {
+  const hasCustomPadding = /\b(?:[a-z0-9-]+:)?p(?:[xytrblse])?-/.test(className || '');
+
   return (
     <motion.div
-      {...props as any}
-      whileHover={hover ? { y: -5, scale: 1.02 } : {}}
+      {...props}
+      whileHover={hover ? { y: -3 } : {}}
+      transition={{ duration: 0.2, ease: "easeOut" }}
       className={cn(
-        "glass-card p-6 transition-all duration-300",
-        hover && "hover:bg-neutral-100/50 dark:hover:bg-white/10",
+        "glass-card transition-colors duration-200",
+        !hasCustomPadding && "p-4 sm:p-5 md:p-6",
+        hover && "hover:border-indigo-500/40 hover:bg-neutral-100/50 dark:hover:bg-white/10",
         className
       )}
     >
@@ -110,7 +118,7 @@ export function Skeleton({ className }: { className?: string }) {
   );
 }
 
-export function Image({ src, alt, className, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) {
+export function Image({ src, alt, className, imgClassName, ...props }: React.ImgHTMLAttributes<HTMLImageElement> & { imgClassName?: string }) {
   const [isLoaded, setIsLoaded] = React.useState(false);
   const [isError, setIsError] = React.useState(false);
 
@@ -120,17 +128,23 @@ export function Image({ src, alt, className, ...props }: React.ImgHTMLAttributes
         <Skeleton className="absolute inset-0 z-10 w-full h-full rounded-none" />
       )}
       {isError ? (
-        <div className="absolute inset-0 flex items-center justify-center text-neutral-500 bg-neutral-100 dark:bg-neutral-900 font-bold text-xs uppercase tracking-widest text-center px-4">
-          Failed to load image
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-neutral-900 via-neutral-950 to-indigo-950/60 p-6 text-center select-none border border-white/5">
+          <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mb-3 shadow-inner">
+            <Code2 size={24} />
+          </div>
+          <span className="text-xs font-bold text-neutral-300 tracking-tight line-clamp-1">{alt || 'Engineering Architecture'}</span>
+          <span className="text-[10px] font-semibold text-neutral-500 uppercase tracking-widest mt-1">Production System</span>
         </div>
       ) : (
         <img
           src={src}
           alt={alt}
           loading="lazy"
+          referrerPolicy="no-referrer"
           className={cn(
-            "w-full h-full object-cover transition-all duration-700",
-            isLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"
+            "w-full h-full object-cover transition-opacity duration-300",
+            imgClassName,
+            isLoaded ? "opacity-100" : "opacity-0"
           )}
           onLoad={() => setIsLoaded(true)}
           onError={() => setIsError(true)}

@@ -1,14 +1,10 @@
-import { Suspense, lazy } from "react";
-import { Outlet } from "react-router-dom";
-import { motion, useScroll, useSpring } from "motion/react";
+import { Suspense } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { ScrollToTop } from "../components/ScrollToTop";
 import { Skeleton } from "../components/ui";
-
-const ChatBot = lazy(() =>
-  import("../components/ChatBot").then((m) => ({ default: m.ChatBot })),
-);
 
 function PageLoader() {
   return (
@@ -24,6 +20,7 @@ function PageLoader() {
 }
 
 export function RootLayout() {
+  const location = useLocation();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -43,16 +40,23 @@ export function RootLayout() {
       <Navbar />
 
       <main className="flex-1 pt-20">
-        <Suspense fallback={<PageLoader />}>
-          <Outlet />
-        </Suspense>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full"
+          >
+            <Suspense fallback={<PageLoader />}>
+              <Outlet />
+            </Suspense>
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <Footer />
-
-      <Suspense fallback={null}>
-        <ChatBot />
-      </Suspense>
 
       {/* Decorative Blobs */}
       <div className="fixed bottom-0 right-0 w-[50vw] h-[50vw] bg-indigo-600/5 rounded-full blur-[120px] -z-10 pointer-events-none" />

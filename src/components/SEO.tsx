@@ -8,11 +8,12 @@ interface SEOProps {
   image?: string;
   type?: string;
   noIndex?: boolean;
+  structuredData?: Record<string, any>;
 }
 
 const DEFAULT_TITLE = "Ayub Alam | Senior Full-Stack Software Engineer";
-const DEFAULT_DESC = "Official portfolio of Ayub Alam, Senior Full-Stack Software Engineer specializing in Flutter, React, Tauri, Node.js, and AI-powered distributed systems. 5+ years of shipping scalable products.";
-const BASE_URL = "https://ayub.pages.dev";
+const DEFAULT_DESC = "Official portfolio of Ayub Alam, Senior Full-Stack Software Engineer specializing in Flutter, React, Tauri, Node.js, and distributed systems. 5+ years shipping scalable apps.";
+const CANONICAL_BASE = "https://ayub.pages.dev";
 const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=800";
 
 export function SEO({
@@ -22,13 +23,19 @@ export function SEO({
   image = DEFAULT_IMAGE,
   type = "website",
   noIndex = false,
+  structuredData,
 }: SEOProps) {
   const { pathname } = useLocation();
   const fullTitle = title ? `${title} | Ayub Alam` : DEFAULT_TITLE;
-  const canonicalUrl = `${BASE_URL}${pathname === '/' ? '' : pathname}`;
+
+  // Resolve dynamic URL: prefer browser origin in client SPA, fallback to canonical domain
+  const origin = typeof window !== 'undefined' && window.location.origin
+    ? window.location.origin
+    : CANONICAL_BASE;
+  const canonicalUrl = `${origin}${pathname === '/' ? '' : pathname}`;
 
   useEffect(() => {
-    // 1. Update Title
+    // 1. Title
     document.title = fullTitle;
 
     // Helper to set or update meta tag
@@ -42,28 +49,35 @@ export function SEO({
       element.setAttribute('content', content);
     };
 
-    // 2. Standard Meta
+    // 2. Standard Search Meta
     setMeta('name', 'description', description);
     if (keywords && keywords.length > 0) {
       setMeta('name', 'keywords', keywords.join(', '));
     }
-    setMeta('name', 'robots', noIndex ? 'noindex, nofollow' : 'index, follow');
+    setMeta('name', 'robots', noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
 
-    // 3. Open Graph
+    // 3. Open Graph (Facebook, LinkedIn, Slack, Discord)
     setMeta('property', 'og:title', fullTitle);
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:url', canonicalUrl);
     setMeta('property', 'og:type', type);
     setMeta('property', 'og:image', image);
     setMeta('property', 'og:site_name', 'Ayub Alam Portfolio');
+    setMeta('property', 'og:locale', 'en_US');
 
-    // 4. Twitter Card
+    // 4. Twitter / X Cards (Support both name and property attributes for universal crawler compatibility)
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', fullTitle);
+    setMeta('name', 'twitter:description', description);
+    setMeta('name', 'twitter:image', image);
+    setMeta('name', 'twitter:site', '@imayubalam');
+    setMeta('name', 'twitter:creator', '@imayubalam');
     setMeta('property', 'twitter:title', fullTitle);
     setMeta('property', 'twitter:description', description);
     setMeta('property', 'twitter:url', canonicalUrl);
     setMeta('property', 'twitter:image', image);
 
-    // 5. Canonical Link
+    // 5. Canonical Link Tag
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
       canonicalLink = document.createElement('link');
@@ -72,8 +86,21 @@ export function SEO({
     }
     canonicalLink.setAttribute('href', canonicalUrl);
 
-  }, [fullTitle, description, canonicalUrl, keywords, image, type, noIndex]);
+    // 6. Dynamic Page-Level Structured Data (JSON-LD)
+    const scriptId = 'page-specific-jsonld';
+    let scriptTag = document.getElementById(scriptId) as HTMLScriptElement | null;
+    if (structuredData) {
+      if (!scriptTag) {
+        scriptTag = document.createElement('script');
+        scriptTag.id = scriptId;
+        scriptTag.type = 'application/ld+json';
+        document.head.appendChild(scriptTag);
+      }
+      scriptTag.text = JSON.stringify(structuredData);
+    } else if (scriptTag) {
+      scriptTag.remove();
+    }
+  }, [fullTitle, description, canonicalUrl, keywords, image, type, noIndex, structuredData]);
 
   return null;
 }
-

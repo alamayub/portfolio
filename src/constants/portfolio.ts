@@ -1,10 +1,8 @@
 import {
-  Code2,
   Smartphone,
   Globe,
   Database,
   Cloud,
-  Cpu,
   Github,
   Linkedin,
   Mail,
@@ -12,7 +10,6 @@ import {
   Zap,
   MessageSquare,
   Bot,
-  Terminal,
   Server,
   Workflow,
   Instagram,
@@ -21,9 +18,71 @@ import {
   BookOpen,
 } from "lucide-react";
 
-import profile from "../assets/profile.jpg";
+import {
+  CursorIcon,
+  ClaudeIcon,
+  GoogleAiStudioIcon,
+  CopilotIcon,
+  AntigravityIcon,
+  BoltIcon,
+  DartIcon,
+  TypeScriptIcon,
+  JavaScriptIcon,
+  PythonIcon,
+  SqlIcon,
+  FlutterIcon,
+  TauriIcon,
+  ReactIcon,
+  VueIcon,
+  TailwindIcon,
+  NodeIcon,
+  PostgreSqlIcon,
+  DockerIcon,
+  FirebaseIcon,
+  SqliteIcon,
+  RedisIcon,
+  AwsIcon,
+} from "../components/icons/TechIcons";
 
-export const PERSONAL_INFO = {
+import profile from "../assets/profile.jpg";
+import pulkissImg from "../assets/images/pulkiss_watch_party_1794068541387.jpg";
+import aiCodeReviewerImg from "../assets/images/ai_code_reviewer_ide_1794068541322.jpg";
+import linkwiseAiImg from "../assets/images/linkwise_ai_preview_1797142767567.jpg";
+import coiffureSalonImg from "../assets/images/coiffure_salon_preview_1797142767978.jpg";
+import rideAppImg from "../assets/images/ride_app_preview_1797142768037.jpg";
+import type { 
+  PersonalInfo, 
+  AboutMe, 
+  SkillCategory, 
+  Skill,
+  PrincipleItem,
+  Project, 
+  ExperienceItem, 
+  EducationData, 
+  RoadmapItem, 
+  ServiceItem, 
+  TestimonialItem,
+  SocialLink,
+  StatItem
+} from "../types/portfolio";
+
+export type {
+  PersonalInfo,
+  AboutMe,
+  SkillCategory,
+  Skill,
+  PrincipleItem,
+  Project,
+  ExperienceItem,
+  EducationData,
+  RoadmapItem,
+  ServiceItem,
+  TestimonialItem,
+  SocialLink,
+  StatItem
+};
+
+export const PERSONAL_INFO: PersonalInfo = {
   name: "Ayub Alam",
   role: "Senior Full-Stack Software Engineer",
   shortIntro:
@@ -55,7 +114,7 @@ export const PERSONAL_INFO = {
   ],
 };
 
-export const ABOUT_ME = {
+export const ABOUT_ME: AboutMe = {
   title: "About Me",
   content: `Senior Full-Stack Engineer with 5+ years of hands-on expertise designing, building, and deploying scalable distributed systems across mobile, desktop, and web. I bridge the gap between rigorous systems architecture and fluid, delightful user experiences.
 
@@ -92,87 +151,133 @@ From architecting offline-first desktop POS engines using Tauri & SQLite to scal
   ],
 };
 
-export const TECH_STACK = [
+export const TECH_STACK: SkillCategory[] = [
+  {
+    category: "AI Developer Tools & Agents",
+    description: "State-of-the-art agentic workflows, IDEs, and prompt engineering suites accelerating engineering velocity.",
+    badge: "Modern Workflow",
+    skills: [
+      { name: "Cursor AI", icon: CursorIcon, brandColor: "#06b6d4", badge: "Primary IDE" },
+      { name: "Claude 3.7", icon: ClaudeIcon, brandColor: "#d97706", badge: "Reasoning" },
+      { name: "Google AI Studio", icon: GoogleAiStudioIcon, brandColor: "#38bdf8", badge: "Gemini 2.5" },
+      { name: "GitHub Copilot", icon: CopilotIcon, brandColor: "#6366f1", badge: "Pair Coding" },
+      { name: "Antigravity Agent", icon: AntigravityIcon, brandColor: "#818cf8", badge: "Deep Agents" },
+      { name: "Bolt.new", icon: BoltIcon, brandColor: "#f59e0b", badge: "Rapid Prototyping" },
+      { name: "Gemini API", icon: GoogleAiStudioIcon, brandColor: "#a855f7", badge: "Multimodal" },
+    ],
+  },
   {
     category: "Languages",
+    description: "Strongly-typed, memory-safe, and scripting languages for production engineering.",
+    badge: "Core Foundations",
     skills: [
-      { name: "Dart", icon: Cpu },
-      { name: "TypeScript", icon: Terminal },
-      { name: "JavaScript (ES6+)", icon: Code2 },
-      { name: "Python", icon: Bot },
-      { name: "SQL", icon: Database },
-      { name: "HTML5 / CSS3", icon: Globe },
+      { name: "Dart", icon: DartIcon, brandColor: "#0175c2" },
+      { name: "TypeScript", icon: TypeScriptIcon, brandColor: "#3178c6" },
+      { name: "JavaScript (ES6+)", icon: JavaScriptIcon, brandColor: "#f7df1e" },
+      { name: "Python", icon: PythonIcon, brandColor: "#3776ab" },
+      { name: "SQL", icon: SqlIcon, brandColor: "#38bdf8" },
     ],
   },
   {
     category: "Mobile & Desktop",
+    description: "Cross-platform client applications engineered with 60fps native performance.",
+    badge: "Client Systems",
     skills: [
-      { name: "Flutter", icon: Smartphone },
-      { name: "Tauri", icon: Monitor },
-      { name: "Riverpod", icon: Layers },
-      { name: "BLoC", icon: Layers },
-      { name: "SQLite / Drift", icon: Database },
-      { name: "Responsive UI", icon: Globe },
+      { name: "Flutter", icon: FlutterIcon, brandColor: "#54c5f8" },
+      { name: "Tauri 2.0", icon: TauriIcon, brandColor: "#24c8db" },
+      { name: "Riverpod", icon: Layers, brandColor: "#6366f1" },
+      { name: "BLoC Architecture", icon: Layers, brandColor: "#818cf8" },
+      { name: "SQLite / Drift", icon: SqliteIcon, brandColor: "#003b57" },
+      { name: "Adaptive Layouts", icon: Smartphone, brandColor: "#10b981" },
     ],
   },
   {
     category: "Frontend Engineering",
+    description: "Modern component-driven web architectures with fluid interactivity.",
+    badge: "Web Architecture",
     skills: [
-      { name: "React 19", icon: Globe },
-      { name: "Vue.js", icon: Code2 },
-      { name: "Tailwind CSS", icon: Zap },
-      { name: "Redux Toolkit", icon: Layers },
-      { name: "Framer Motion", icon: Zap },
-      { name: "Vite", icon: Workflow },
+      { name: "React 19", icon: ReactIcon, brandColor: "#61dafb" },
+      { name: "Vue.js", icon: VueIcon, brandColor: "#42b883" },
+      { name: "Tailwind CSS", icon: TailwindIcon, brandColor: "#38bdf8" },
+      { name: "Redux Toolkit", icon: Layers, brandColor: "#764abc" },
+      { name: "Framer Motion", icon: Zap, brandColor: "#e11d48" },
+      { name: "Vite", icon: Workflow, brandColor: "#646cff" },
     ],
   },
   {
     category: "Backend & Real-Time",
+    description: "High-throughput asynchronous servers, streaming media, and low-latency sockets.",
+    badge: "Distributed Services",
     skills: [
-      { name: "Node.js", icon: Terminal },
-      { name: "Express", icon: Zap },
-      { name: "WebSockets / Socket.IO", icon: MessageSquare },
-      { name: "RESTful APIs", icon: Globe },
-      { name: "Firebase Cloud Functions", icon: Cloud },
-      { name: "Redis Caching", icon: Database },
+      { name: "Node.js", icon: NodeIcon, brandColor: "#5fa04e" },
+      { name: "Express", icon: Zap, brandColor: "#64748b" },
+      { name: "WebSockets / Socket.IO", icon: MessageSquare, brandColor: "#06b6d4" },
+      { name: "RESTful APIs", icon: Globe, brandColor: "#6366f1" },
+      { name: "Firebase Cloud Functions", icon: Cloud, brandColor: "#f59e0b" },
+      { name: "Redis Caching", icon: RedisIcon, brandColor: "#dc382d" },
     ],
   },
   {
     category: "Cloud & Databases",
+    description: "ACID transactional databases, NoSQL real-time document stores, and cloud backbones.",
+    badge: "Data Layer",
     skills: [
-      { name: "PostgreSQL", icon: Database },
-      { name: "MySQL", icon: Database },
-      { name: "MongoDB", icon: Database },
-      { name: "Firebase Firestore", icon: Database },
-      { name: "Docker", icon: Layers },
-      { name: "AWS & GCP", icon: Cloud },
+      { name: "PostgreSQL", icon: PostgreSqlIcon, brandColor: "#4169e1" },
+      { name: "SQLite", icon: SqliteIcon, brandColor: "#0284c7" },
+      { name: "MongoDB", icon: Database, brandColor: "#10aa50" },
+      { name: "Firebase Firestore", icon: FirebaseIcon, brandColor: "#ffa000" },
+      { name: "Docker", icon: DockerIcon, brandColor: "#2496ed" },
+      { name: "AWS & GCP", icon: AwsIcon, brandColor: "#ff9900" },
     ],
   },
   {
     category: "DevOps & Tooling",
+    description: "Zero-downtime CI/CD delivery pipelines, automated releases, and edge hosting.",
+    badge: "Delivery Pipelines",
     skills: [
-      { name: "GitHub Actions CI/CD", icon: Workflow },
-      { name: "Fastlane", icon: Zap },
-      { name: "Cloudflare Pages", icon: Cloud },
-      { name: "Render", icon: Server },
-      { name: "DigitalOcean", icon: Cloud },
-      { name: "Play Store & App Store", icon: Smartphone },
-    ],
-  },
-  {
-    category: "AI & Modern Systems",
-    skills: [
-      { name: "Google Gemini API", icon: Bot },
-      { name: "LLM Context Parsing", icon: Bot },
-      { name: "RAG & Vector Search", icon: Database },
-      { name: "Monaco Code Editor", icon: Terminal },
-      { name: "WebAssembly (WASM)", icon: Cpu },
-      { name: "Prompt Engineering", icon: Zap },
+      { name: "GitHub Actions CI/CD", icon: Workflow, brandColor: "#2088ff" },
+      { name: "Fastlane", icon: Zap, brandColor: "#00f2fe" },
+      { name: "Cloudflare Pages", icon: Cloud, brandColor: "#f38020" },
+      { name: "Render", icon: Server, brandColor: "#46e3b7" },
+      { name: "DigitalOcean", icon: Cloud, brandColor: "#0080ff" },
+      { name: "Play Store & App Store", icon: Smartphone, brandColor: "#34a853" },
     ],
   },
 ];
 
-export const PROJECTS = [
+export const PROJECTS: Project[] = [
+  {
+    id: 14,
+    title: "Pradeshik Khabar",
+    category: "Professional",
+    description:
+      "Full-stack regional digital news and journalism platform featuring a dedicated editorial admin panel to manage news articles, reporter teams, categories, media assets, and contact enquiries.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "Cloudflare D1",
+      "Cloudflare R2",
+      "Tailwind CSS",
+    ],
+    image: "https://pradeshikkhabar.com/logo.jpg",
+    imageContain: true,
+    features: [
+      "Editorial Admin Panel for Publishing, Scheduling & Managing News Articles",
+      "Team & Journalist Management with Author Attribution & Editorial Roles",
+      "Dynamic Category & Section Taxonomy Management for Breaking & Regional News",
+      "Cloudflare D1 Serverless SQL Database for Fast, Structured Content Queries",
+      "Cloudflare R2 Object Storage Pipeline for Newsroom Images & Media Assets",
+      "Centralized Contact Enquiries & Reader Feedback Dashboard",
+    ],
+    problem:
+      "Regional digital newsrooms often rely on sluggish legacy CMS platforms that struggle under traffic spikes and lack streamlined editorial workflows for managing reporters, categories, media assets, and reader enquiries in one place.",
+    architecture:
+      "Responsive React and TypeScript editorial storefront backed by a modular Node.js + Express REST API, storing relational news, team, category, and enquiry records in Cloudflare D1 and serving high-resolution newsroom media via Cloudflare R2 Storage.",
+    github: "",
+    live: "https://pradeshikkhabar.com/",
+  },
   {
     id: 13,
     title: "PSC Nepal",
@@ -288,8 +393,8 @@ export const PROJECTS = [
       "Firebase",
       "Firestore",
     ],
-    image:
-      "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=800",
+    image: "https://toeato.com/logo.png",
+    imageContain: true,
     features: [
       "Live Order State Machine (Placed, Preparing, Picked Up, Delivered)",
       "Real-Time Rider GPS Route Tracking on Interactive Maps",
@@ -319,8 +424,7 @@ export const PROJECTS = [
       "AWS S3",
       "WebSockets",
     ],
-    image:
-      "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=800",
+    image: "https://ulipsu.com/assets/hero-students-v2.webp",
     features: [
       "Interactive Multimedia Video Player with Progress Bookmarking",
       "Offline Content Caching with Hive & Local Storage",
@@ -342,8 +446,7 @@ export const PROJECTS = [
     description:
       "Intelligence extraction engine for target websites using LLM-powered context parsing and multi-turn conversational agents.",
     tech: ["TypeScript", "Gemini AI", "React", "Tailwind CSS", "Node.js"],
-    image:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800",
+    image: linkwiseAiImg,
     features: [
       "Deep URL Content Extraction & Semantic Scraping",
       "Context-Aware Chat with Source Citation",
@@ -372,8 +475,7 @@ export const PROJECTS = [
       "Firebase Auth",
       "Firestore",
     ],
-    image:
-      "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&q=80&w=800",
+    image: coiffureSalonImg,
     features: [
       "Real-Time Online Slot Booking & Stylist Calendars",
       "Dynamic Service Catalog with Dynamic Pricing",
@@ -402,8 +504,7 @@ export const PROJECTS = [
       "WebRTC",
       "Firebase Auth",
     ],
-    image:
-      "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&q=80&w=800",
+    image: pulkissImg,
     features: [
       "Sub-50ms Synchronized YouTube & Custom Video Playback",
       "Low-Latency WebRTC Video & Audio Conferencing",
@@ -425,8 +526,7 @@ export const PROJECTS = [
     description:
       "Automated code intelligence and pull request review bot powered by Google Gemini with Monaco Editor integration.",
     tech: ["Node.js", "Gemini AI", "React", "Monaco Editor", "TypeScript"],
-    image:
-      "https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&q=80&w=800",
+    image: aiCodeReviewerImg,
     features: [
       "Multi-Language AST Analysis & Security Vulnerability Detection",
       "Embedded Monaco IDE with Inline Diff Annotations",
@@ -439,7 +539,7 @@ export const PROJECTS = [
     architecture:
       "Stateless backend proxy parsing abstract syntax structures, piping code contextual chunks to Gemini, and streaming syntax-highlighted review metrics to Monaco UI.",
     github: "https://github.com/alamayub/ai-code-review",
-    live: "#",
+    live: "",
   },
   {
     id: 5,
@@ -448,8 +548,7 @@ export const PROJECTS = [
     description:
       "High-concurrency on-demand ride-hailing platform featuring OTP-gated ride lifecycles, real-time driver tracking, and KYC.",
     tech: ["Node.js", "Socket.IO", "MySQL", "Flutter", "React", "Redis"],
-    image:
-      "https://images.unsplash.com/photo-1593950315186-76a92975b60c?auto=format&fit=crop&q=80&w=800",
+    image: rideAppImg,
     features: [
       "Live Geospatial Driver Dispatch & Dynamic ETA Calculation",
       "Cryptographic OTP-Gated Trip Commencement & Completion",
@@ -462,7 +561,7 @@ export const PROJECTS = [
     architecture:
       "Distributed Node.js microservice architecture with Redis geospatial pub/sub for location heartbeats and MySQL ACID transactions for fare reconciliation.",
     github: "https://github.com/alamayub/",
-    live: "#",
+    live: "",
   },
   {
     id: 1,
@@ -471,8 +570,7 @@ export const PROJECTS = [
     description:
       "Comprehensive school management ERP and LMS with distinct role-based portals for Admins, Teachers, Students, and Parents.",
     tech: ["MySQL", "Node.js", "Express", "React", "Flutter", "Firebase"],
-    image:
-      "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=800",
+    image: "https://wearekids.in/assets/school-N6GOfAUV.png",
     features: [
       "Granular Role-Based Access Control (Admin, Principal, Teacher, Student)",
       "Automated Attendance Tracking via Biometrics & Mobile QR",
@@ -484,7 +582,7 @@ export const PROJECTS = [
       "School administration was bogged down by disconnected paper forms, uncoordinated spreadsheets, and delayed parent communications.",
     architecture:
       "Unified RESTful API backend serving tailored web portals for staff and mobile applications for parents, backed by normalized relational schemas in MySQL.",
-    github: "#",
+    github: "",
     live: "https://wearekids.in/",
   },
   {
@@ -501,8 +599,8 @@ export const PROJECTS = [
       "Firestore",
       "Firebase Auth",
     ],
-    image:
-      "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&q=80&w=800",
+    image: "https://nepalhealthsewa.netlify.app/img/logo.339ea3d3.jpg",
+    imageContain: true,
     features: [
       "Geolocation-Based Blood Donor Search by Group & Urgency",
       "Verified Hospital & Emergency Ambulance Directory",
@@ -524,8 +622,7 @@ export const PROJECTS = [
     description:
       "Lightweight developer productivity portal and interactive code utility suite featuring instant JSON formatting, diffing, and regex testing.",
     tech: ["Vue", "Vuetify", "Vuex", "JavaScript", "Vite"],
-    image:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800",
+    image: "https://fourcoders.netlify.app/img/mission.c3034d72.jpg",
     features: [
       "Client-Side JSON Schema Formatter & Validator",
       "Zero-Server Data Transmission for Sensitive Data Privacy",
@@ -542,7 +639,7 @@ export const PROJECTS = [
   },
 ];
 
-export const EXPERIENCE = [
+export const EXPERIENCE: ExperienceItem[] = [
   {
     company: "Collective Artists Network India",
     role: "Senior Mobile App Developer",
@@ -630,7 +727,7 @@ export const EXPERIENCE = [
   },
 ];
 
-export const EDUCATION_DATA = {
+export const EDUCATION_DATA: EducationData = {
   degree: {
     title: "Bachelor of Technology (B.Tech)",
     major: "Computer Science and Engineering",
@@ -706,7 +803,7 @@ export const EDUCATION_DATA = {
   ],
 };
 
-export const ROADMAP = [
+export const ROADMAP: RoadmapItem[] = [
   {
     goal: "Offline-First Distributed Sync Protocols (CRDTs & SQLite)",
     status: "Active Focus",
@@ -720,7 +817,7 @@ export const ROADMAP = [
   {
     goal: "Cross-Platform Desktop Native Architecture (Tauri 2.0)",
     status: "In Progress",
-    desc: "Engineering lightweight cross-platform desktop shells pairing React UI with Rust backend services.",
+    desc: "Engineering lightweight cross-platform desktop shells pairing React UI with native Tauri architecture and SQLite persistence.",
   },
   {
     goal: "High-Throughput WebRTC & Real-Time Media Optimization",
@@ -739,7 +836,7 @@ export const ROADMAP = [
   },
 ];
 
-export const SERVICES = [
+export const SERVICES: ServiceItem[] = [
   {
     title: "Full-Stack SaaS & Web Applications",
     desc: "End-to-end web platforms engineered with React 19, TypeScript, Next.js, and scalable cloud microservices.",
@@ -772,7 +869,7 @@ export const SERVICES = [
   },
 ];
 
-export const TESTIMONIALS = [
+export const TESTIMONIALS: TestimonialItem[] = [
   {
     quote:
       "Ayub's ability to turn complex product requirements into scalable Flutter and web architectures is unmatched. He reduced our release cycle by weeks while elevating code standards across the entire engineering team.",

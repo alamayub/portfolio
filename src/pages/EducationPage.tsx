@@ -5,8 +5,33 @@ export function EducationPage() {
   return (
     <div className="py-8">
       <SEO 
-        title="Academic Base & Certifications"
-        description="Formal computer science education (B.Tech from Lovely Professional University), professional certifications, and active learning specializations."
+        title="Education, Degrees & Certifications"
+        description="Academic foundation in Computer Science & Engineering (B.Tech Honors from LPU), Google Cloud certification, and generative AI specializations."
+        keywords={[
+          "Ayub Alam Education",
+          "Lovely Professional University",
+          "B.Tech Computer Science",
+          "Google Cloud Certified",
+          "Flutter Certification",
+          "Generative AI Specialization"
+        ]}
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "EducationalOccupationalCredential",
+          "name": "Bachelor of Technology in Computer Science & Engineering",
+          "credentialCategory": "degree",
+          "recognizedBy": {
+            "@type": "EducationalOrganization",
+            "name": "Lovely Professional University"
+          },
+          "about": [
+            "Data Structures & Algorithms",
+            "Distributed Systems",
+            "DBMS",
+            "Computer Networks",
+            "Operating Systems & Concurrency"
+          ]
+        }}
       />
       <Education />
     </div>
