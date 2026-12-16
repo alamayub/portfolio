@@ -253,6 +253,38 @@ export const TECH_STACK: SkillCategory[] = [
 
 export const PROJECTS: Project[] = [
   {
+    id: 15,
+    title: "Raut Legal Associates",
+    category: "Professional",
+    description:
+      "Full-stack legal practice and advocate consultation platform in Kathmandu, Nepal featuring bilingual service discovery, practice area portals, appointment scheduling, and Firebase-backed client intake.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Redux",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Firebase",
+      "Firestore",
+    ],
+    image: "https://rautlegalassociates.com/favicon.svg",
+    imageContain: true,
+    features: [
+      "Practice Area Portals across Corporate, Civil, Land & Criminal Defense Law",
+      "Online Legal Consultation Scheduling & Client Intake Pipeline",
+      "Bilingual English & Nepali Localization Support for Client Accessibility",
+      "Redux State Orchestration for Multi-Step Booking & Consultation Flows",
+      "Fluid Page Transitions & Interactive Motion Choreography via Framer Motion",
+      "Firebase & Firestore Real-Time Storage for Client Enquiries & Appointments",
+    ],
+    problem:
+      "Prospective clients seeking trusted legal counsel in Kathmandu struggled with fragmented contact channels, unclear consultation workflows, and no modern digital gateway to review specialized practice areas or schedule appointments.",
+    architecture:
+      "Type-safe React and TypeScript SPA styled with Tailwind CSS and choreographed with Framer Motion, pairing predictable Redux state management with Firebase Firestore for real-time consultation booking and client intake storage.",
+    github: "",
+    live: "https://rautlegalassociates.com/",
+  },
+  {
     id: 14,
     title: "Pradeshik Khabar",
     category: "Professional",

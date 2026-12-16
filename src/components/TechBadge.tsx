@@ -265,12 +265,26 @@ const TECH_CONFIG_MAP: Record<string, TechConfig> = {
     borderClass: 'border-orange-500/25',
     iconColor: '#f97316',
   },
+  redux: {
+    icon: Layers,
+    bgClass: 'bg-purple-500/8 dark:bg-purple-500/12',
+    textClass: 'text-purple-700 dark:text-purple-300',
+    borderClass: 'border-purple-500/25',
+    iconColor: '#8b5cf6',
+  },
   'redux toolkit': {
     icon: Layers,
     bgClass: 'bg-purple-500/8 dark:bg-purple-500/12',
     textClass: 'text-purple-700 dark:text-purple-300',
     borderClass: 'border-purple-500/25',
     iconColor: '#8b5cf6',
+  },
+  'framer motion': {
+    icon: Zap,
+    bgClass: 'bg-rose-500/8 dark:bg-rose-500/12',
+    textClass: 'text-rose-700 dark:text-rose-300',
+    borderClass: 'border-rose-500/25',
+    iconColor: '#e11d48',
   },
   'rtk query': {
     icon: Layers,

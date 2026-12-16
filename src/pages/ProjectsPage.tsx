@@ -6,8 +6,9 @@ export function ProjectsPage() {
     <div className="py-8">
       <SEO 
         title="Featured Projects & Software Architecture"
-        description="Explore production systems by Ayub Alam, including Pradeshik Khabar, PSC Nepal, Nepal MCQ, StockForge POS, Ulipsu EdTech, and Toeato."
+        description="Explore production systems by Ayub Alam, including Raut Legal Associates, Pradeshik Khabar, PSC Nepal, Nepal MCQ, StockForge POS, and Ulipsu EdTech."
         keywords={[
+          "Raut Legal Associates",
           "Pradeshik Khabar",
           "PSC Nepal",
           "Nepal MCQ",
@@ -26,6 +27,15 @@ export function ProjectsPage() {
             {
               "@type": "SoftwareApplication",
               "position": 1,
+              "name": "Raut Legal Associates",
+              "operatingSystem": "Web (Modern Browsers)",
+              "applicationCategory": "BusinessApplication",
+              "url": "https://rautlegalassociates.com/",
+              "description": "Legal practice and consultation platform built with React, TypeScript, Redux, Tailwind CSS, Framer Motion, and Firebase."
+            },
+            {
+              "@type": "SoftwareApplication",
+              "position": 2,
               "name": "Pradeshik Khabar",
               "operatingSystem": "Web (Modern Browsers)",
               "applicationCategory": "NewsApplication",
