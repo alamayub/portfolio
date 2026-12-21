@@ -1,8 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /admin/
 
-# Host and Sitemap
+# Primary Host and Sitemap
 Host: https://ayub.pages.dev
 Sitemap: https://ayub.pages.dev/sitemap.xml
-Sitemap: https://ayubalam.com.np/sitemap.xml

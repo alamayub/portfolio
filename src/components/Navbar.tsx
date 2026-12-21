@@ -21,7 +21,7 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrolled = window.scrollY > 24;
+      const scrolled = window.scrollY > 12;
       setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
     };
     handleScroll();
@@ -43,36 +43,36 @@ export function Navbar() {
   const toggleTheme = () => setIsDark(!isDark);
 
   const navLinks = [
-    { label: 'About', path: '/about' },
     { label: 'Projects', path: '/projects' },
     { label: 'Experience', path: '/experience' },
+    { label: 'About', path: '/about' },
     { label: 'Skills', path: '/skills' },
-    { label: 'Contact', path: '/contact' },
+    { label: 'Education', path: '/education' },
   ];
 
   return (
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-colors duration-200 px-4 sm:px-6 lg:px-10',
+          'fixed top-0 left-0 right-0 z-50 transition-colors duration-200 px-5 sm:px-8 border-b',
           isScrolled
-            ? 'bg-white/92 dark:bg-zinc-950/92 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80 py-3'
-            : 'bg-transparent py-4'
+            ? 'bg-white/95 dark:bg-[#09090B]/95 backdrop-blur-sm border-zinc-200 dark:border-zinc-800 h-14'
+            : 'bg-white/80 dark:bg-[#09090B]/80 backdrop-blur-sm border-transparent h-16'
         )}
       >
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          {/* Brand Wordmark */}
+        <div className="max-w-6xl mx-auto h-full flex items-center justify-between gap-4">
+          {/* Wordmark */}
           <Link
             to="/"
-            className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white shrink-0"
+            className="font-display text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50 shrink-0"
           >
             AYUB<span className="text-indigo-600 dark:text-indigo-400">.</span>
           </Link>
 
-          {/* Center Navigation Links */}
+          {/* Primary Links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-6 lg:gap-8"
+            className="hidden md:flex items-center gap-6 lg:gap-7"
           >
             {navLinks.map((link) => (
               <NavLink
@@ -80,10 +80,10 @@ export function Navbar() {
                 to={link.path}
                 className={({ isActive }) =>
                   cn(
-                    'text-sm font-medium whitespace-nowrap shrink-0 relative py-1.5 transition-colors',
+                    'text-[13px] whitespace-nowrap shrink-0 relative py-1 transition-colors',
                     isActive
-                      ? 'text-zinc-900 dark:text-white font-semibold'
-                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                      ? 'text-zinc-900 dark:text-zinc-50 font-semibold'
+                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 font-medium'
                   )
                 }
               >
@@ -93,7 +93,7 @@ export function Navbar() {
                     {isActive && (
                       <span
                         aria-hidden="true"
-                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-indigo-600 dark:bg-indigo-400 rounded-full"
+                        className="absolute -bottom-[1px] left-0 right-0 h-[1.5px] bg-indigo-600 dark:bg-indigo-400"
                       />
                     )}
                   </>
@@ -103,46 +103,46 @@ export function Navbar() {
 
             <button
               onClick={() => setIsResumeOpen(true)}
-              className="text-sm font-medium whitespace-nowrap shrink-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors py-1.5 cursor-pointer"
+              className="text-[13px] font-medium whitespace-nowrap shrink-0 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors py-1 cursor-pointer"
             >
               Resume
             </button>
           </nav>
 
-          {/* Right Action Cluster */}
-          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          {/* Action Cluster */}
+          <div className="hidden md:flex items-center gap-2 shrink-0">
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition-colors cursor-pointer"
+              className="p-2 rounded-md text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
               aria-label="Toggle color theme"
             >
-              {isDark ? <Sun size={18} strokeWidth={1.8} /> : <Moon size={18} strokeWidth={1.8} />}
+              {isDark ? <Sun size={16} strokeWidth={1.75} /> : <Moon size={16} strokeWidth={1.75} />}
             </button>
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-xl text-sm font-semibold whitespace-nowrap hover:bg-indigo-600 dark:hover:bg-indigo-500 dark:hover:text-white transition-colors shrink-0"
+              className="inline-flex items-center gap-1 px-3.5 py-1.5 bg-zinc-900 dark:bg-zinc-50 text-white dark:text-zinc-950 rounded-md text-[13px] font-medium whitespace-nowrap hover:bg-indigo-600 dark:hover:bg-indigo-500 dark:hover:text-white transition-colors shrink-0"
             >
-              <span>Get in Touch</span>
-              <ArrowUpRight size={15} />
+              <span>Contact</span>
+              <ArrowUpRight size={13} />
             </Link>
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-1 md:hidden">
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+              className="p-2 rounded-md text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
               aria-label="Toggle color theme"
             >
-              {isDark ? <Sun size={19} /> : <Moon size={19} />}
+              {isDark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
             <button
-              className="p-2 rounded-lg text-zinc-900 dark:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+              className="p-2 rounded-md text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
@@ -151,13 +151,13 @@ export function Navbar() {
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
+              initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.16, ease: 'easeOut' }}
-              className="md:hidden mt-3 bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-lg"
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.14, ease: 'easeOut' }}
+              className="md:hidden fixed left-0 right-0 top-14 bg-white dark:bg-[#09090B] border-b border-zinc-200 dark:border-zinc-800 px-5 py-4"
             >
-              <div className="flex flex-col p-4 space-y-1">
+              <div className="flex flex-col space-y-1">
                 {navLinks.map((link) => (
                   <NavLink
                     key={link.label}
@@ -165,10 +165,10 @@ export function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={({ isActive }) =>
                       cn(
-                        'px-3 py-2.5 rounded-xl text-sm font-medium transition-colors',
+                        'py-2.5 text-sm border-b border-zinc-100 dark:border-zinc-900 transition-colors',
                         isActive
-                          ? 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold'
-                          : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/60'
+                          ? 'text-indigo-600 dark:text-indigo-400 font-semibold'
+                          : 'text-zinc-700 dark:text-zinc-300 font-medium'
                       )
                     }
                   >
@@ -180,31 +180,31 @@ export function Navbar() {
                     setMobileMenuOpen(false);
                     setIsResumeOpen(true);
                   }}
-                  className="text-left px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/60 transition-colors"
+                  className="text-left py-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-300 border-b border-zinc-100 dark:border-zinc-900"
                 >
                   Resume
                 </button>
-                <div className="pt-2 mt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3 px-1">
+                <div className="pt-3 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     {PERSONAL_INFO.socials.map((social, idx) => (
                       <a
                         key={idx}
                         href={social.href}
-                        className="p-2 text-zinc-500 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-white transition-colors"
+                        className="p-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
                         target="_blank"
                         rel="noreferrer"
                         aria-label={social.label}
                       >
-                        <social.icon size={18} />
+                        <social.icon size={17} />
                       </a>
                     ))}
                   </div>
                   <Link
                     to="/contact"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-semibold hover:bg-indigo-700 transition-colors"
+                    className="px-4 py-2 bg-zinc-900 dark:bg-zinc-50 text-white dark:text-zinc-950 rounded-md text-xs font-medium"
                   >
-                    Get in Touch
+                    Contact
                   </Link>
                 </div>
               </div>

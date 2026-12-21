@@ -3,7 +3,7 @@ import { SEO } from '../components/SEO';
 
 export function SkillsPage() {
   return (
-    <div className="py-8">
+    <div>
       <SEO 
         title="Technical Arsenal & Skills"
         description="Explore Ayub Alam's engineering toolkit across Flutter, React 19, Tauri, Node.js, TypeScript, WebSockets, SQLite, and AI developer workflows."

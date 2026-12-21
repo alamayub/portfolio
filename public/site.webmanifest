@@ -1,11 +1,13 @@
 {
-  "name": "Ayub Alam - Senior Full-Stack Software Engineer",
+  "id": "/",
+  "name": "Ayub Alam — Senior Full-Stack Software Engineer",
   "short_name": "Ayub Alam",
-  "description": "Portfolio of Ayub Alam - Senior Full-Stack Engineer specializing in Flutter, React, Tauri, Node.js, and AI-powered systems.",
+  "description": "Senior Full-Stack Engineer with 5+ years shipping scalable Flutter, React 19, Tauri, and Node.js systems across mobile, desktop, and web.",
+  "lang": "en",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#09090B",
-  "theme_color": "#4f46e5",
+  "background_color": "#ffffff",
+  "theme_color": "#09090b",
   "icons": [
     {
       "src": "/favicon.svg",
@@ -19,4 +21,3 @@
     }
   ]
 }
-

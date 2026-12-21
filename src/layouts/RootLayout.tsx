@@ -8,7 +8,7 @@ import { Skeleton } from "../components/ui";
 
 function PageLoader() {
   return (
-    <div className="max-w-7xl mx-auto px-6 py-20 min-h-[60vh] flex flex-col justify-center">
+    <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20 min-h-[60vh] flex flex-col justify-center">
       <Skeleton className="w-48 h-8 mb-6" />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         <Skeleton className="aspect-video" />
@@ -30,17 +30,17 @@ export function RootLayout() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="bg-[#FAFAFA] dark:bg-[#09090B] text-zinc-900 dark:text-zinc-100 font-sans transition-colors duration-200 min-h-screen flex flex-col">
+      <div className="bg-white dark:bg-[#09090B] text-zinc-900 dark:text-zinc-100 font-sans transition-colors duration-200 min-h-screen flex flex-col">
         <ScrollToTop />
         {/* Top Scroll Progress Bar */}
         <motion.div
-          className="fixed top-0 left-0 right-0 h-[2px] bg-indigo-600 dark:bg-indigo-500 z-[100] origin-left"
+          className="fixed top-0 left-0 right-0 h-[1.5px] bg-indigo-600 dark:bg-indigo-500 z-[100] origin-left"
           style={{ scaleX }}
         />
 
         <Navbar />
 
-        <main className="flex-1 pt-16 sm:pt-20">
+        <main className="flex-1 pt-16">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={location.pathname}

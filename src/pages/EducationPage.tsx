@@ -1,36 +1,65 @@
 import { Education } from '../components/Education';
 import { SEO } from '../components/SEO';
+import { EDUCATION_DATA } from '../constants/portfolio';
 
 export function EducationPage() {
+  const credentials = [
+    {
+      '@type': 'EducationalOccupationalCredential',
+      name: `${EDUCATION_DATA.degree.title} in ${EDUCATION_DATA.degree.major}`,
+      credentialCategory: 'degree',
+      recognizedBy: {
+        '@type': 'EducationalOrganization',
+        name: EDUCATION_DATA.degree.institution,
+      },
+      about: EDUCATION_DATA.degree.coursework,
+    },
+    ...(EDUCATION_DATA.previousEducation ?? []).map((edu) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: `${edu.title} in ${edu.major}`,
+      credentialCategory: 'certificate',
+      recognizedBy: {
+        '@type': 'EducationalOrganization',
+        name: edu.institution,
+      },
+    })),
+    ...EDUCATION_DATA.certifications.map((cert) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: cert.title,
+      credentialCategory: 'certification',
+      dateCreated: cert.year,
+      recognizedBy: {
+        '@type': 'Organization',
+        name: cert.issuer,
+      },
+    })),
+  ];
+
   return (
-    <div className="py-8">
-      <SEO 
+    <div>
+      <SEO
         title="Education, Degrees & Certifications"
-        description="Computer Science foundation (B.Tech Honors from LPU), Google Cloud certification, and active engineering specializations by Ayub Alam."
+        description="B.Tech CS (LPU), +2 Computer Science (National Infotech), SLC (Nepal), and certifications from Google Cloud, freeCodeCamp, Simplilearn, and The App Brewery."
         keywords={[
-          "Ayub Alam Education",
-          "Lovely Professional University",
-          "B.Tech Computer Science",
-          "Google Cloud Certified",
-          "Flutter Certification",
-          "Generative AI Specialization"
+          'Ayub Alam Education',
+          'Lovely Professional University',
+          'National Infotech College Birgunj',
+          'Shree Mangal Higher Secondary School Bhisawa',
+          'B.Tech Computer Science',
+          'Google Cloud Certified',
+          'freeCodeCamp Full Stack',
+          'Simplilearn ReactJS',
+          'The App Brewery Flutter',
         ]}
         structuredData={{
-          "@context": "https://schema.org",
-          "@type": "EducationalOccupationalCredential",
-          "name": "Bachelor of Technology in Computer Science & Engineering",
-          "credentialCategory": "degree",
-          "recognizedBy": {
-            "@type": "EducationalOrganization",
-            "name": "Lovely Professional University"
-          },
-          "about": [
-            "Data Structures & Algorithms",
-            "Distributed Systems",
-            "DBMS",
-            "Computer Networks",
-            "Operating Systems & Concurrency"
-          ]
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Ayub Alam — Education & Certifications',
+          itemListElement: credentials.map((item, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            item,
+          })),
         }}
       />
       <Education />

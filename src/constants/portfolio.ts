@@ -781,6 +781,22 @@ export const EDUCATION_DATA: EducationData = {
       "Operating Systems & Concurrency",
     ],
   },
+  previousEducation: [
+    {
+      title: "Higher Secondary (+2 / 12th)",
+      major: "Computer Science",
+      institution: "National Infotech College, Birgunj, Parsa",
+      period: "2014 - 2016",
+      badge: "HSEB",
+    },
+    {
+      title: "School Leaving Certificate (SLC)",
+      major: "Secondary Education",
+      institution: "Shree Mangal Higher Secondary School, Bhisawa, Parsa, Nepal",
+      period: "2003 - 2013",
+      badge: "SLC Board",
+    },
+  ],
   certifications: [
     {
       title: "Google Cloud Platform Fundamentals",
@@ -805,6 +821,24 @@ export const EDUCATION_DATA: EducationData = {
       issuer: "Meta / Coursera",
       year: "2022",
       desc: "Advanced React, state management, RESTful microservices, and CI/CD automation.",
+    },
+    {
+      title: "Full Stack Web Development",
+      issuer: "freeCodeCamp",
+      year: "2021",
+      desc: "Responsive web design, JavaScript algorithms, frontend libraries, APIs, and microservices.",
+    },
+    {
+      title: "ReactJS Certification",
+      issuer: "Simplilearn",
+      year: "2020",
+      desc: "Component architecture, hooks, state management, routing, and building interactive web UIs.",
+    },
+    {
+      title: "Introduction to Flutter",
+      issuer: "The App Brewery",
+      year: "2020",
+      desc: "Cross-platform mobile development fundamentals with Dart, widgets, navigation, and layouts.",
     },
   ],
   learningTracks: [

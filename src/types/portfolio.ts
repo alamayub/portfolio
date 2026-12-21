@@ -97,8 +97,17 @@ export interface LearningTrack {
   desc: string;
 }
 
+export interface AcademicEntry {
+  title: string;
+  major: string;
+  institution: string;
+  period: string;
+  badge?: string;
+}
+
 export interface EducationData {
   degree: Degree;
+  previousEducation?: AcademicEntry[];
   certifications: Certification[];
   learningTracks: LearningTrack[];
 }

@@ -6,15 +6,18 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // Helper functions
+    // Core primitives
     function isSignedIn() {
       return request.auth != null;
     }
 
-    function isOwnerEmail(email) {
-      return isSignedIn() 
-        && request.auth.token.email == email 
-        && request.auth.token.email_verified == true;
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'alamayub85@gmail.com'
+          || request.auth.token.email == 'imayubalam@gmail.com'
+        );
     }
 
     function isValidId(id) {
@@ -25,27 +28,35 @@ service cloud.firestore {
       return request.resource.data;
     }
 
-    function existing() {
-      return resource.data;
-    }
-
-    // Validation for ContactMessage
+    // Validation blueprint synced verbatim with firebase-blueprint.json
     function isValidContactMessage(data) {
       return data.keys().hasAll(['name', 'email', 'projectType', 'message', 'createdAt'])
-        && data.keys().size() == 5
-        && data.name is string && data.name.size() > 0 && data.name.size() <= 100
-        && data.email is string && data.email.size() > 0 && data.email.size() <= 100
-        && data.projectType is string && data.projectType.size() > 0 && data.projectType.size() <= 50
-        && data.message is string && data.message.size() > 0 && data.message.size() <= 2000
+        && data.keys().hasOnly(['name', 'email', 'projectType', 'message', 'createdAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 100
+        && data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && data.projectType is string && data.projectType.size() <= 50
+        && data.projectType in [
+          'Mobile App Development',
+          'Full-Stack Web App',
+          'AI Integration',
+          'Consultation'
+        ]
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 2000
         && data.createdAt == request.time;
     }
 
     match /contacts/{messageId} {
-      // Anyone can create a contact form submission
+      // Public visitors can submit validated contact messages (no shadow fields, server timestamp only)
       allow create: if isValidId(messageId) && isValidContactMessage(incoming());
 
-      // Only the owner can read, list, update or delete
-      allow read, list, update, delete: if isOwnerEmail('imayubalam@gmail.com');
+      // Only verified admin accounts can read, list, or delete contact submissions (PII protected)
+      allow get: if isValidId(messageId) && isAdmin();
+      allow list: if isAdmin();
+      allow delete: if isValidId(messageId) && isAdmin();
+
+      // Contact submissions are immutable once created
+      allow update: if false;
     }
   }
 }

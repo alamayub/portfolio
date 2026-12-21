@@ -391,6 +391,7 @@ function getTechConfig(tech: string): TechConfig {
 interface TechBadgeProps {
   tech: string;
   size?: 'xs' | 'sm' | 'md';
+  variant?: 'neutral' | 'tinted';
   className?: string;
   showIcon?: boolean;
 }
@@ -398,6 +399,7 @@ interface TechBadgeProps {
 export function TechBadge({
   tech,
   size = 'xs',
+  variant = 'neutral',
   className = '',
   showIcon = true,
 }: TechBadgeProps) {
@@ -405,31 +407,37 @@ export function TechBadge({
   const IconComponent = config.icon;
 
   const sizeClasses = {
-    xs: 'text-[11px] py-0.5 px-2 gap-1.5 rounded-md',
-    sm: 'text-xs py-1 px-2.5 gap-1.5 rounded-lg',
-    md: 'text-xs py-1.5 px-3 gap-2 rounded-lg',
+    xs: 'text-[11px] py-0.5 px-2 gap-1.5 rounded',
+    sm: 'text-xs py-1 px-2.5 gap-1.5 rounded-md',
+    md: 'text-xs py-1.5 px-3 gap-2 rounded-md',
   };
 
   const iconSizes = {
-    xs: 12,
-    sm: 13,
-    md: 15,
+    xs: 11,
+    sm: 12,
+    md: 14,
   };
 
   return (
     <span
       className={cn(
         'inline-flex items-center font-medium border transition-colors duration-150 select-none',
-        config.bgClass,
-        config.textClass,
-        config.borderClass,
+        variant === 'tinted'
+          ? cn(config.bgClass, config.textClass, config.borderClass)
+          : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800',
         sizeClasses[size],
         className
       )}
     >
       {showIcon && (
         <span className="shrink-0">
-          <IconComponent size={iconSizes[size]} style={{ color: config.iconColor }} />
+          <IconComponent
+            size={iconSizes[size]}
+            className={
+              variant === 'neutral' ? 'text-zinc-400 dark:text-zinc-500' : undefined
+            }
+            style={variant === 'tinted' ? { color: config.iconColor } : undefined}
+          />
         </span>
       )}
       <span className="truncate">{tech}</span>

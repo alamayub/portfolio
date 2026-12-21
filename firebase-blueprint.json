@@ -2,22 +2,53 @@
   "entities": {
     "ContactMessage": {
       "title": "Contact Message",
-      "description": "Message submitted via the contact form",
+      "description": "Message submitted via the portfolio contact form",
       "type": "object",
       "properties": {
-        "name": { "type": "string", "description": "Sender's name" },
-        "email": { "type": "string", "format": "email", "description": "Sender's email" },
-        "projectType": { "type": "string", "description": "Selected project category" },
-        "message": { "type": "string", "description": "The message body" },
-        "createdAt": { "type": "string", "format": "date-time", "description": "Submission timestamp" }
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Sender's full name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 100,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "description": "Sender's email address"
+        },
+        "projectType": {
+          "type": "string",
+          "enum": [
+            "Mobile App Development",
+            "Full-Stack Web App",
+            "AI Integration",
+            "Consultation"
+          ],
+          "maxLength": 50,
+          "description": "Selected inquiry topic"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "The inquiry message body"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server submission timestamp"
+        }
       },
       "required": ["name", "email", "projectType", "message", "createdAt"]
     }
   },
   "firestore": {
-    "contacts/{messageId}": {
+    "/contacts/{messageId}": {
       "schema": "ContactMessage",
-      "description": "Collection of messages submitted by visitors"
+      "description": "Collection of inquiry messages submitted by portfolio visitors"
     }
   }
 }

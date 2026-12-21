@@ -1,146 +1,158 @@
 import { motion } from 'motion/react';
-import { Section, SectionHeader, GlassCard, Badge } from './ui';
+import { Section, SectionHeader } from './ui';
 import { EDUCATION_DATA } from '../constants/portfolio';
-import { GraduationCap, Award, CheckCircle2 } from 'lucide-react';
 
 export function Education() {
-  const { degree, certifications, learningTracks } = EDUCATION_DATA;
+  const { degree, previousEducation = [], certifications, learningTracks } = EDUCATION_DATA;
 
   return (
     <Section id="learning">
       <SectionHeader
-        kicker="Foundation & Credentials"
-        title="Academic & Continuous Learning"
+        kicker="Credentials"
+        title="Education"
         as="h1"
-        subtitle="Bridging formal computer science theory with modern production engineering practices."
+        subtitle="Formal computer science foundations paired with ongoing research in distributed systems and modern client engineering."
       />
 
-      {/* Academic Base & Certifications */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start mb-14 sm:mb-16">
-        <div className="lg:col-span-7 space-y-5">
-          <GlassCard className="p-5 sm:p-7" hover={false}>
-            <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-5">
-              <div className="w-12 h-12 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center shrink-0 border border-indigo-100 dark:border-indigo-500/20">
-                <GraduationCap size={24} strokeWidth={1.7} />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2.5 mb-2 flex-wrap">
-                  <Badge variant="indigo" className="text-[11px]">
-                    {degree.badge}
-                  </Badge>
-                  <span className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
-                    {degree.period}
-                  </span>
-                </div>
-                <h3
-                  className="font-display text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mb-1 leading-tight tracking-tight"
-                  style={{ textWrap: 'balance' }}
-                >
-                  {degree.title}
-                </h3>
-                <p className="text-sm sm:text-base text-indigo-600 dark:text-indigo-400 font-semibold mb-0.5">
-                  {degree.major}
-                </p>
-                <p className="text-zinc-500 dark:text-zinc-400 text-xs sm:text-sm mb-5">
-                  {degree.institution}
-                </p>
-
-                <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800">
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400 mb-3">
-                    Core Computer Science Coursework
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {degree.coursework.map((course, idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-700 dark:text-zinc-300"
-                      >
-                        <CheckCircle2
-                          size={14}
-                          className="text-indigo-600 dark:text-indigo-400 shrink-0"
-                        />
-                        <span>{course}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </GlassCard>
-
-          <GlassCard className="p-5 sm:p-6" hover={false}>
-            <h3 className="font-display text-zinc-900 dark:text-white font-bold text-base sm:text-lg mb-2 tracking-tight">
-              The Autodidact Philosophy
-            </h3>
-            <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed">
-              Beyond formal coursework, software engineering demands continual study. I dedicate focused time to distributed systems literature, memory profiling in WebAssembly, local-first CRDT protocols, and structured LLM reasoning workflows.
+      {/* Academic Timeline (Hairline Editorial Rows) */}
+      <div className="border-t border-b border-zinc-200 dark:border-zinc-800 divide-y divide-zinc-200 dark:divide-zinc-800 mb-14 sm:mb-16">
+        <div className="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10">
+          <div className="md:col-span-4 space-y-1">
+            <p className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+              {degree.period}
             </p>
-          </GlassCard>
+            <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+              {degree.institution}
+            </p>
+            <p className="text-xs text-indigo-600 dark:text-indigo-400">
+              {degree.badge}
+            </p>
+          </div>
+
+          <div className="md:col-span-8">
+            <h2 className="font-display text-xl sm:text-2xl font-semibold text-zinc-900 dark:text-zinc-50 tracking-tight mb-1">
+              {degree.title}
+            </h2>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-5">
+              {degree.major}
+            </p>
+
+            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
+              Core coursework
+            </p>
+            <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed mb-6">
+              {degree.coursework.join(' · ')}
+            </p>
+
+            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed pt-5 border-t border-zinc-100 dark:border-zinc-900">
+              Beyond formal coursework, I dedicate focused study time to distributed
+              systems literature, WebAssembly memory profiling, local-first CRDT
+              protocols, and structured LLM reasoning workflows.
+            </p>
+          </div>
         </div>
 
-        {/* Certifications */}
-        <div className="lg:col-span-5 space-y-3">
-          <div className="flex items-center gap-2 mb-2 px-0.5">
-            <Award className="text-indigo-600 dark:text-indigo-400" size={18} />
-            <h3 className="font-display text-base sm:text-lg font-bold text-zinc-900 dark:text-white tracking-tight">
-              Professional Certifications
-            </h3>
+        {previousEducation.map((edu, idx) => (
+          <div
+            key={idx}
+            className="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-10 items-baseline"
+          >
+            <div className="md:col-span-4 space-y-1">
+              <p className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+                {edu.period}
+              </p>
+              <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                {edu.institution}
+              </p>
+              {edu.badge && (
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                  {edu.badge}
+                </p>
+              )}
+            </div>
+
+            <div className="md:col-span-8">
+              <h3 className="font-display text-lg font-semibold text-zinc-900 dark:text-zinc-50 tracking-tight mb-0.5">
+                {edu.title}
+              </h3>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                {edu.major}
+              </p>
+            </div>
           </div>
+        ))}
+      </div>
+
+      {/* Certifications Ledger */}
+      <div className="mb-14 sm:mb-16">
+        <div className="mb-6">
+          <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1.5">
+            Verified credentials
+          </p>
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50">
+            Certifications
+          </h2>
+        </div>
+
+        <div className="border-t border-b border-zinc-200 dark:border-zinc-800 divide-y divide-zinc-200 dark:divide-zinc-800">
           {certifications.map((cert, idx) => (
-            <GlassCard key={idx} className="p-4 sm:p-4.5">
-              <div className="flex justify-between items-center mb-1.5">
-                <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
-                  {cert.issuer}
-                </span>
-                <span className="text-xs font-mono tabular-nums text-zinc-400">
+            <div
+              key={idx}
+              className="py-5 grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-8 items-baseline"
+            >
+              <div className="md:col-span-3 flex items-baseline gap-3">
+                <span className="font-mono text-xs tabular-nums text-zinc-400 dark:text-zinc-500 shrink-0">
                   {cert.year}
                 </span>
+                <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                  {cert.issuer}
+                </span>
               </div>
-              <h4 className="font-display text-sm font-bold text-zinc-900 dark:text-white mb-1 leading-snug">
-                {cert.title}
-              </h4>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                {cert.desc}
-              </p>
-            </GlassCard>
+              <div className="md:col-span-9">
+                <h3 className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                  {cert.title}
+                </h3>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-0.5 leading-relaxed">
+                  {cert.desc}
+                </p>
+              </div>
+            </div>
           ))}
         </div>
       </div>
 
       {/* Active Specialization Tracks */}
       <div>
-        <div className="text-center mb-8 sm:mb-10">
-          <h3
-            className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white mb-2 tracking-tight"
-            style={{ textWrap: 'balance' }}
-          >
-            Active Engineering Specializations
-          </h3>
-          <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm max-w-2xl mx-auto">
-            Deep-dive areas where I actively benchmark architectures and contribute to production systems.
+        <div className="mb-8">
+          <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1.5">
+            Ongoing research
           </p>
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50">
+            Active engineering specializations
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8 border-t border-zinc-200 dark:border-zinc-800 pt-8">
           {learningTracks.map((item, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.04, duration: 0.25, ease: 'easeOut' }}
+              transition={{ delay: i * 0.03, duration: 0.22, ease: 'easeOut' }}
             >
-              <GlassCard className="h-full flex flex-col p-5">
-                <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
-                  <item.icon size={18} />
-                </div>
-                <h4 className="font-display text-base font-bold text-zinc-900 dark:text-white mb-1.5 tracking-tight">
+              <div className="flex items-center gap-2.5 mb-2">
+                <item.icon
+                  size={16}
+                  className="text-indigo-600 dark:text-indigo-400 shrink-0"
+                />
+                <h3 className="font-display text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
                   {item.title}
-                </h4>
-                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                  {item.desc}
-                </p>
-              </GlassCard>
+                </h3>
+              </div>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                {item.desc}
+              </p>
             </motion.div>
           ))}
         </div>
