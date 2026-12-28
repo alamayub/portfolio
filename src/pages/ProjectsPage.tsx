@@ -40,7 +40,7 @@ export function ProjectsPage() {
               ...(project.live && project.live !== '#' ? { url: project.live } : {}),
               description: project.description,
               author: {
-                '@id': 'https://ayub.pages.dev/#person',
+                '@id': 'https://ayubalam.com.np/#person',
               },
             },
           })),

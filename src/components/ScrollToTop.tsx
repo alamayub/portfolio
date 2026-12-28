@@ -1,21 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUp } from 'lucide-react';
 
 export function ScrollToTop() {
   const { pathname, hash } = useLocation();
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const isFirstMount = useRef(true);
 
   useEffect(() => {
     if (hash) {
-      // Allow DOM to settle, then smoothly scroll to anchor
       const targetId = hash.replace('#', '');
       const element = document.getElementById(targetId);
       if (element) {
         element.scrollIntoView({ behavior: 'smooth' });
+        isFirstMount.current = false;
         return;
       }
+    }
+
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
     }
 
     window.scrollTo({
@@ -27,11 +32,8 @@ export function ScrollToTop() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 400) {
-        setShowScrollTop(true);
-      } else {
-        setShowScrollTop(false);
-      }
+      const shouldShow = window.scrollY > 400;
+      setShowScrollTop((prev) => (prev !== shouldShow ? shouldShow : prev));
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -46,24 +48,16 @@ export function ScrollToTop() {
     });
   };
 
+  if (!showScrollTop) return null;
+
   return (
-    <AnimatePresence>
-      {showScrollTop && (
-        <motion.button
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 15 }}
-          whileHover={{ y: -3 }}
-          whileTap={{ y: 0 }}
-          transition={{ duration: 0.15, ease: "easeOut" }}
-          onClick={scrollToTop}
-          className="fixed bottom-8 left-8 z-[35] p-3.5 rounded-2xl bg-white/95 dark:bg-neutral-900/95 border border-neutral-200 dark:border-white/10 text-neutral-700 dark:text-neutral-200 shadow-lg hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/40 transition-colors group"
-          aria-label="Scroll back to top"
-          title="Scroll to top"
-        >
-          <ArrowUp size={20} className="group-hover:-translate-y-0.5 transition-transform" />
-        </motion.button>
-      )}
-    </AnimatePresence>
+    <button
+      onClick={scrollToTop}
+      className="fixed bottom-8 left-8 z-[35] p-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 shadow-lg hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer group"
+      aria-label="Scroll back to top"
+      title="Scroll to top"
+    >
+      <ArrowUp size={20} aria-hidden="true" className="group-hover:-translate-y-0.5 transition-transform" />
+    </button>
   );
 }

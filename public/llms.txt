@@ -2,17 +2,17 @@
 
 > Senior Full-Stack Software Engineer building scalable cross-platform mobile apps, offline-first desktop engines, cloud-native web platforms, and AI-augmented developer tooling.
 
-Ayub Alam has 5+ years of production engineering experience across Flutter, Dart, React 19, TypeScript, Node.js, Tauri, SQLite, PostgreSQL, and Firebase. Canonical portfolio domain: https://ayub.pages.dev (alternate mirror: https://ayubalam.com.np).
+Ayub Alam has 5+ years of production engineering experience across Flutter, Dart, React 19, TypeScript, Node.js, Tauri, SQLite, PostgreSQL, and Firebase. Canonical portfolio domain: https://ayubalam.com.np (alternate mirror: https://ayub.pages.dev).
 
 ## Core Pages
 
-- [Home](https://ayub.pages.dev/): Executive summary, selected works, testimonials, and quick navigation.
-- [Projects](https://ayub.pages.dev/projects): Filterable catalog of 16 production web, mobile, desktop, and AI systems with architectural case studies.
-- [Experience](https://ayub.pages.dev/experience): Career timeline detailing leadership, delivery impact, and engineering stacks.
-- [Skills & Stack](https://ayub.pages.dev/skills): Structured inventory of languages, mobile/desktop frameworks, frontend, backend, databases, DevOps, and AI workflows.
-- [Education & Certifications](https://ayub.pages.dev/education): B.Tech in Computer Science, prior academic credentials, and verified certifications.
-- [About](https://ayub.pages.dev/about): Engineering philosophy, core focus areas, metrics, and architectural principles.
-- [Contact](https://ayub.pages.dev/contact): Active technical roadmap and direct inquiry form.
+- [Home](https://ayubalam.com.np/): Executive summary, selected works, testimonials, and quick navigation.
+- [Projects](https://ayubalam.com.np/projects): Filterable catalog of 16 production web, mobile, desktop, and AI systems with architectural case studies.
+- [Experience](https://ayubalam.com.np/experience): Career timeline detailing leadership, delivery impact, and engineering stacks.
+- [Skills & Stack](https://ayubalam.com.np/skills): Structured inventory of languages, mobile/desktop frameworks, frontend, backend, databases, DevOps, and AI workflows.
+- [Education & Certifications](https://ayubalam.com.np/education): B.Tech in Computer Science, prior academic credentials, and verified certifications.
+- [About](https://ayubalam.com.np/about): Engineering philosophy, core focus areas, metrics, and architectural principles.
+- [Contact](https://ayubalam.com.np/contact): Active technical roadmap and direct inquiry form.
 
 ## Featured Projects
 
@@ -40,5 +40,5 @@ Ayub Alam has 5+ years of production engineering experience across Flutter, Dart
 
 ## Optional
 
-- [Sitemap](https://ayub.pages.dev/sitemap.xml): Machine-readable XML sitemap of all indexable portfolio routes.
-- [ARD Manifest](https://ayub.pages.dev/.well-known/ard.json): Agentic Resource Discovery manifest describing portfolio resources.
+- [Sitemap](https://ayubalam.com.np/sitemap.xml): Machine-readable XML sitemap of all indexable portfolio routes.
+- [ARD Manifest](https://ayubalam.com.np/.well-known/ard.json): Agentic Resource Discovery manifest describing portfolio resources.

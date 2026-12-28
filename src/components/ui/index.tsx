@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import { Code2 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
@@ -42,11 +41,7 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   const HeadingTag = as;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+    <div
       className={cn(
         'mb-10 sm:mb-12',
         align === 'center' ? 'text-center' : 'text-left',
@@ -75,7 +70,7 @@ export function SectionHeader({
           {subtitle}
         </p>
       )}
-    </motion.div>
+    </div>
   );
 }
 

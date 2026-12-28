@@ -1,10 +1,12 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../constants/portfolio';
 import { cn } from '../lib/utils';
-import { ResumeModal } from './ResumeModal';
+
+const ResumeModal = lazy(() =>
+  import('./ResumeModal').then((m) => ({ default: m.ResumeModal }))
+);
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -24,7 +26,6 @@ export function Navbar() {
       const scrolled = window.scrollY > 12;
       setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
     };
-    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -148,72 +149,68 @@ export function Navbar() {
         </div>
 
         {/* Mobile Drawer */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.14, ease: 'easeOut' }}
-              className="md:hidden fixed left-0 right-0 top-14 bg-white dark:bg-[#09090B] border-b border-zinc-200 dark:border-zinc-800 px-5 py-4"
-            >
-              <div className="flex flex-col space-y-1">
-                {navLinks.map((link) => (
-                  <NavLink
-                    key={link.label}
-                    to={link.path}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={({ isActive }) =>
-                      cn(
-                        'py-2.5 text-sm border-b border-zinc-100 dark:border-zinc-900 transition-colors',
-                        isActive
-                          ? 'text-indigo-600 dark:text-indigo-400 font-semibold'
-                          : 'text-zinc-700 dark:text-zinc-300 font-medium'
-                      )
-                    }
-                  >
-                    {link.label}
-                  </NavLink>
-                ))}
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setIsResumeOpen(true);
-                  }}
-                  className="text-left py-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-300 border-b border-zinc-100 dark:border-zinc-900"
+        {mobileMenuOpen && (
+          <div className="md:hidden fixed left-0 right-0 top-14 bg-white dark:bg-[#09090B] border-b border-zinc-200 dark:border-zinc-800 px-5 py-4">
+            <div className="flex flex-col space-y-1">
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.label}
+                  to={link.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={({ isActive }) =>
+                    cn(
+                      'py-2.5 text-sm border-b border-zinc-100 dark:border-zinc-900 transition-colors',
+                      isActive
+                        ? 'text-indigo-600 dark:text-indigo-400 font-semibold'
+                        : 'text-zinc-700 dark:text-zinc-300 font-medium'
+                    )
+                  }
                 >
-                  Resume
-                </button>
-                <div className="pt-3 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    {PERSONAL_INFO.socials.map((social, idx) => (
-                      <a
-                        key={idx}
-                        href={social.href}
-                        className="p-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${social.label} profile`}
-                      >
-                        <social.icon size={17} aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
-                  <Link
-                    to="/contact"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="px-4 py-2 bg-zinc-900 dark:bg-zinc-50 text-white dark:text-zinc-950 rounded-md text-xs font-medium"
-                  >
-                    Contact
-                  </Link>
+                  {link.label}
+                </NavLink>
+              ))}
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setIsResumeOpen(true);
+                }}
+                className="text-left py-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-300 border-b border-zinc-100 dark:border-zinc-900"
+              >
+                Resume
+              </button>
+              <div className="pt-3 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  {PERSONAL_INFO.socials.map((social, idx) => (
+                    <a
+                      key={idx}
+                      href={social.href}
+                      className="p-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${social.label} profile`}
+                    >
+                      <social.icon size={17} aria-hidden="true" />
+                    </a>
+                  ))}
                 </div>
+                <Link
+                  to="/contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-4 py-2 bg-zinc-900 dark:bg-zinc-50 text-white dark:text-zinc-950 rounded-md text-xs font-medium"
+                >
+                  Contact
+                </Link>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+          </div>
+        )}
       </header>
 
-      <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+      {isResumeOpen && (
+        <Suspense fallback={null}>
+          <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+        </Suspense>
+      )}
     </>
   );
 }

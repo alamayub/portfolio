@@ -29,8 +29,8 @@ const DEFAULT_KEYWORDS = [
   'Bengaluru',
   'Nepal',
 ];
-const PRIMARY_ORIGIN = 'https://ayub.pages.dev';
-const KNOWN_ORIGINS = [PRIMARY_ORIGIN, 'https://ayubalam.com.np'];
+const PRIMARY_ORIGIN = 'https://ayubalam.com.np';
+const KNOWN_ORIGINS = [PRIMARY_ORIGIN, 'https://ayub.pages.dev'];
 
 const ROUTE_LABELS: Record<string, string> = {
   '/about': 'About',

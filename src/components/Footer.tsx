@@ -59,7 +59,7 @@ export function Footer() {
                   className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={social.label}
+                  aria-label={`${social.label} profile`}
                 >
                   <social.icon size={14} aria-hidden="true" />
                 </a>

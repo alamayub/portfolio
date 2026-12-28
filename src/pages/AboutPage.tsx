@@ -21,10 +21,10 @@ export function AboutPage() {
           "@context": "https://schema.org",
           "@type": "AboutPage",
           "name": "About Ayub Alam - Engineering Philosophy & Leadership",
-          "url": "https://ayub.pages.dev/about",
+          "url": "https://ayubalam.com.np/about",
           "mainEntity": {
             "@type": "Person",
-            "@id": "https://ayub.pages.dev/#person",
+            "@id": "https://ayubalam.com.np/#person",
             "name": "Ayub Alam",
             "jobTitle": "Senior Full-Stack Software Engineer",
             "knowsAbout": [

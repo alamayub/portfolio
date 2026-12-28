@@ -1,8 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText } from 'lucide-react';
 import { PERSONAL_INFO, SocialLink, PROJECTS } from '../constants/portfolio';
-import { ResumeModal } from './ResumeModal';
+
+const ResumeModal = lazy(() =>
+  import('./ResumeModal').then((m) => ({ default: m.ResumeModal }))
+);
 
 const FOCUS_AREAS = [
   'Flutter & BLoC Mobile Architecture',
@@ -138,7 +141,11 @@ export function Hero() {
         </div>
       </div>
 
-      <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+      {isResumeOpen && (
+        <Suspense fallback={null}>
+          <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+        </Suspense>
+      )}
     </section>
   );
 }

@@ -1,6 +1,5 @@
-import { Suspense } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { Outlet } from "react-router-dom";
-import { motion, useScroll, useSpring, MotionConfig } from "motion/react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { ScrollToTop } from "../components/ScrollToTop";
@@ -20,33 +19,54 @@ function PageLoader() {
 }
 
 export function RootLayout() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 32,
-    restDelta: 0.001,
-  });
+  const progressRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateProgress = () => {
+      rafId = 0;
+      const bar = progressRef.current;
+      if (!bar) return;
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateProgress);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="bg-white dark:bg-[#09090B] text-zinc-900 dark:text-zinc-100 font-sans transition-colors duration-200 min-h-screen flex flex-col">
-        <ScrollToTop />
-        {/* Top Scroll Progress Bar */}
-        <motion.div
-          className="fixed top-0 left-0 right-0 h-[1.5px] bg-indigo-600 dark:bg-indigo-500 z-[100] origin-left"
-          style={{ scaleX }}
-        />
+    <div className="bg-white dark:bg-[#09090B] text-zinc-900 dark:text-zinc-100 font-sans transition-colors duration-200 min-h-screen flex flex-col">
+      <ScrollToTop />
+      {/* Lightweight Scroll Progress Bar */}
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        className="fixed top-0 left-0 right-0 h-[1.5px] bg-indigo-600 dark:bg-indigo-500 z-[100] origin-left will-change-transform"
+        style={{ transform: "scaleX(0)" }}
+      />
 
-        <Navbar />
+      <Navbar />
 
-        <main className="flex-1 pt-16">
-          <Suspense fallback={<PageLoader />}>
-            <Outlet />
-          </Suspense>
-        </main>
+      <main className="flex-1 pt-16">
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
+      </main>
 
-        <Footer />
-      </div>
-    </MotionConfig>
+      <Footer />
+    </div>
   );
 }

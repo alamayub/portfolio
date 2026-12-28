@@ -19,10 +19,10 @@ export function ContactPage() {
           "@context": "https://schema.org",
           "@type": "ContactPage",
           "name": "Contact Ayub Alam - Engineering Consulting & Inquiries",
-          "url": "https://ayub.pages.dev/contact",
+          "url": "https://ayubalam.com.np/contact",
           "mainEntity": {
             "@type": "Person",
-            "@id": "https://ayub.pages.dev/#person",
+            "@id": "https://ayubalam.com.np/#person",
             "name": "Ayub Alam",
             "email": "mailto:alamayub85@gmail.com",
             "contactPoint": {

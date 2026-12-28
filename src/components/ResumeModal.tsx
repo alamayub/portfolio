@@ -148,21 +148,21 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   </a>
                   <span aria-hidden="true">·</span>
                   <a
-                    href="https://ayub.pages.dev/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-                  >
-                    ayub.pages.dev
-                  </a>
-                  <span aria-hidden="true">·</span>
-                  <a
                     href="https://ayubalam.com.np/"
                     target="_blank"
                     rel="noreferrer"
                     className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                   >
                     ayubalam.com.np
+                  </a>
+                  <span aria-hidden="true">·</span>
+                  <a
+                    href="https://ayub.pages.dev/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+                  >
+                    ayub.pages.dev
                   </a>
                   <span aria-hidden="true">·</span>
                   <a
