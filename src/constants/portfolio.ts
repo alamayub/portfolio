@@ -45,12 +45,12 @@ import {
   AwsIcon,
 } from "../components/icons/TechIcons";
 
-import profile from "../assets/profile.jpg";
-import pulkissImg from "../assets/images/pulkiss_watch_party_1794068541387.jpg";
-import aiCodeReviewerImg from "../assets/images/ai_code_reviewer_ide_1794068541322.jpg";
-import linkwiseAiImg from "../assets/images/linkwise_ai_preview_1797142767567.jpg";
-import coiffureSalonImg from "../assets/images/coiffure_salon_preview_1797142767978.jpg";
-import rideAppImg from "../assets/images/ride_app_preview_1797142768037.jpg";
+import profile from "../assets/profile.webp";
+import pulkissImg from "../assets/images/pulkiss_watch_party_1794068541387.webp";
+import aiCodeReviewerImg from "../assets/images/ai_code_reviewer_ide_1794068541322.webp";
+import linkwiseAiImg from "../assets/images/linkwise_ai_preview_1797142767567.webp";
+import coiffureSalonImg from "../assets/images/coiffure_salon_preview_1797142767978.webp";
+import rideAppImg from "../assets/images/ride_app_preview_1797142768037.webp";
 import type { 
   PersonalInfo, 
   AboutMe, 
@@ -252,6 +252,37 @@ export const TECH_STACK: SkillCategory[] = [
 ];
 
 export const PROJECTS: Project[] = [
+  {
+    id: 16,
+    title: "SajhaBook",
+    category: "Professional",
+    description:
+      "Multi-tenant booking, operations, and financial management SaaS for clinics, dental practices, salons, spas, and service studios in Nepal with online deposits, invoicing, staff commissions, P&L reporting, and WhatsApp automation.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Cloudflare Pages",
+      "Cloudflare D1",
+      "Cloudflare R2",
+      "Zod",
+    ],
+    image: "https://sajhabook.pages.dev/og-image.png",
+    features: [
+      "Multi-Tenant Workspaces Tailored for Clinics, Dental Practices, Salons, Spas & Studios",
+      "Online & Walk-In Appointment Scheduling Built for NPR (रु) & Asia/Kathmandu Timezone",
+      "Advance Deposit & Billing Support via eSewa, Khalti, Fonepay & Manual Invoicing",
+      "Real-Time Staff Commission Tracking, Analytics & Profit & Loss (P&L) Reporting",
+      "Automated WhatsApp Business Reminders, Client CRM & Post-Visit Ratings",
+      "Schema-Validated Forms & Multi-Industry Onboarding with Cloudflare Edge Storage",
+    ],
+    problem:
+      "Appointment-led businesses across Nepal—from clinics and dental practices to salons and wellness studios—rely on disconnected notebooks, manual spreadsheets, and ad-hoc chat follow-ups to manage bookings, advance deposits, staff commissions, and daily finances.",
+    architecture:
+      "React and TypeScript SPA styled with Tailwind CSS and deployed on Cloudflare Pages, paired with Zod schema validation and edge-first persistence via Cloudflare D1 and Cloudflare R2 for multi-tenant scheduling, invoicing, and media handling.",
+    github: "",
+    live: "https://sajhabook.pages.dev/",
+  },
   {
     id: 15,
     title: "Raut Legal Associates",

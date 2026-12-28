@@ -23,7 +23,7 @@ export function About() {
           </div>
 
           <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800">
-            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-4">
+            <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-4">
               Core focus areas
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-6">
@@ -66,11 +66,11 @@ export function About() {
               <p className="font-medium text-zinc-900 dark:text-zinc-100">
                 {PERSONAL_INFO.name}
               </p>
-              <p className="text-zinc-500 dark:text-zinc-400">
+              <p className="text-zinc-600 dark:text-zinc-400">
                 {PERSONAL_INFO.location}
               </p>
             </div>
-            <span className="font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+            <span className="font-mono tabular-nums text-zinc-600 dark:text-zinc-400">
               5+ yrs experience
             </span>
           </div>
@@ -84,7 +84,7 @@ export function About() {
             <p className="font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-zinc-900 dark:text-zinc-50 tracking-tight">
               {stat.value}
             </p>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
               {stat.label}
             </p>
           </div>
@@ -101,7 +101,7 @@ export function About() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 border-t border-zinc-200 dark:border-zinc-800 pt-8">
           {ABOUT_ME.principles.map((p, idx) => (
             <div key={idx}>
-              <p className="font-mono text-xs text-zinc-400 dark:text-zinc-500 mb-2">
+              <p className="font-mono text-xs text-zinc-600 dark:text-zinc-400 mb-2">
                 0{idx + 1}
               </p>
               <h3 className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-50 mb-1.5 tracking-tight">

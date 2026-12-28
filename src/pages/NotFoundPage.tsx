@@ -12,7 +12,7 @@ export function NotFoundPage() {
         noIndex={true}
       />
       <div className="max-w-md mx-auto text-center">
-        <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400 mb-3">
+        <p className="font-mono text-xs text-zinc-600 dark:text-zinc-400 mb-3">
           404 · Not found
         </p>
         <h1 className="font-display text-3xl sm:text-4xl font-semibold text-zinc-900 dark:text-zinc-50 tracking-tight mb-3">

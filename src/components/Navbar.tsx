@@ -83,7 +83,7 @@ export function Navbar() {
                     'text-[13px] whitespace-nowrap shrink-0 relative py-1 transition-colors',
                     isActive
                       ? 'text-zinc-900 dark:text-zinc-50 font-semibold'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 font-medium'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 font-medium'
                   )
                 }
               >
@@ -103,7 +103,7 @@ export function Navbar() {
 
             <button
               onClick={() => setIsResumeOpen(true)}
-              className="text-[13px] font-medium whitespace-nowrap shrink-0 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors py-1 cursor-pointer"
+              className="text-[13px] font-medium whitespace-nowrap shrink-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors py-1 cursor-pointer"
             >
               Resume
             </button>
@@ -113,7 +113,7 @@ export function Navbar() {
           <div className="hidden md:flex items-center gap-2 shrink-0">
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-md text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
+              className="p-2 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
               aria-label="Toggle color theme"
             >
               {isDark ? <Sun size={16} strokeWidth={1.75} /> : <Moon size={16} strokeWidth={1.75} />}
@@ -190,12 +190,12 @@ export function Navbar() {
                       <a
                         key={idx}
                         href={social.href}
-                        className="p-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
+                        className="p-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={social.label}
+                        aria-label={`${social.label} profile`}
                       >
-                        <social.icon size={17} />
+                        <social.icon size={17} aria-hidden="true" />
                       </a>
                     ))}
                   </div>

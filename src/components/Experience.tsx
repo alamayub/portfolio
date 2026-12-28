@@ -24,7 +24,7 @@ export function Experience() {
           >
             {/* Left Meta Column */}
             <div className="md:col-span-4 space-y-1">
-              <p className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+              <p className="font-mono text-xs tabular-nums text-zinc-600 dark:text-zinc-400">
                 {exp.period}
               </p>
               <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
@@ -60,7 +60,7 @@ export function Experience() {
               </ul>
 
               {exp.tech && (
-                <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 pt-3 border-t border-zinc-100 dark:border-zinc-900">
+                <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400 pt-3 border-t border-zinc-100 dark:border-zinc-900">
                   {exp.tech.join(' · ')}
                 </p>
               )}

@@ -1,0 +1,57 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "origin": "https://ayub.pages.dev",
+    "displayName": "Ayub Alam Portfolio",
+    "description": "Portfolio of Ayub Alam, Senior Full-Stack Software Engineer specializing in Flutter, React 19, TypeScript, Tauri, SQLite, and cloud-native web systems."
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:ayub.pages.dev:docs:llms",
+      "displayName": "Portfolio Summary (llms.txt)",
+      "description": "Concise Markdown overview of Ayub Alam, core portfolio pages, 16 production projects, skills, and contact links.",
+      "type": "text/markdown",
+      "url": "https://ayub.pages.dev/llms.txt",
+      "representativeQueries": [
+        "Who is Ayub Alam and what does he build?",
+        "Summarize Ayub Alam's software engineering portfolio",
+        "List Ayub Alam's featured projects and live links"
+      ]
+    },
+    {
+      "identifier": "urn:air:ayub.pages.dev:portfolio:projects",
+      "displayName": "Projects Catalog",
+      "description": "Searchable index of 16 professional and personal software projects with architecture notes, problem statements, and live links.",
+      "type": "text/html",
+      "url": "https://ayub.pages.dev/projects",
+      "representativeQueries": [
+        "Show software projects built by Ayub Alam",
+        "Find Flutter or React case studies by Ayub Alam",
+        "View SajhaBook, Raut Legal Associates, or StockForge details"
+      ]
+    },
+    {
+      "identifier": "urn:air:ayub.pages.dev:profile:experience",
+      "displayName": "Work Experience & Credentials",
+      "description": "Career history, roles, measurable engineering impact, and technology stacks used across production teams.",
+      "type": "text/html",
+      "url": "https://ayub.pages.dev/experience",
+      "representativeQueries": [
+        "What is Ayub Alam's work experience?",
+        "Where has Ayub Alam worked as a software engineer?",
+        "View Ayub Alam's leadership and CI/CD achievements"
+      ]
+    },
+    {
+      "identifier": "urn:air:ayub.pages.dev:sitemap:pages",
+      "displayName": "XML Sitemap",
+      "description": "Complete XML sitemap of all publicly indexable pages on ayub.pages.dev.",
+      "type": "application/xml",
+      "url": "https://ayub.pages.dev/sitemap.xml",
+      "representativeQueries": [
+        "List all public URLs on ayub.pages.dev",
+        "Discover sitemap for Ayub Alam's portfolio"
+      ]
+    }
+  ]
+}

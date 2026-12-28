@@ -113,7 +113,7 @@ export function Projects() {
           subtitle="Production web platforms, offline-first desktop engines, mobile ecosystems, and developer tooling."
           className="mb-0"
         />
-        <p className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400 shrink-0">
+        <p className="text-xs font-mono tabular-nums text-zinc-600 dark:text-zinc-400 shrink-0">
           Showing {filteredProjects.length} of {PROJECTS.length}
         </p>
       </div>
@@ -125,22 +125,24 @@ export function Projects() {
           <div className="relative flex-1 max-w-sm">
             <Search
               size={15}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"
+              aria-hidden="true"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 dark:text-zinc-400"
             />
             <input
               type="text"
+              aria-label="Search projects or stack"
               placeholder="Search projects or stack..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-8 py-1.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-md text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"
+              className="w-full pl-9 pr-8 py-1.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-md text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
               >
-                <X size={14} />
+                <X size={14} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -152,11 +154,12 @@ export function Projects() {
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
+                  aria-pressed={activeCategory === cat}
                   className={cn(
                     'px-3 py-1 rounded text-xs font-medium transition-colors cursor-pointer',
                     activeCategory === cat
                       ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-50'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                   )}
                 >
                   {cat}
@@ -183,26 +186,28 @@ export function Projects() {
               <button
                 onClick={() => setViewMode('grid')}
                 aria-label="Grid view"
+                aria-pressed={viewMode === 'grid'}
                 className={cn(
                   'p-1.5 rounded transition-colors cursor-pointer',
                   viewMode === 'grid'
                     ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-50'
-                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 )}
               >
-                <LayoutGrid size={14} />
+                <LayoutGrid size={14} aria-hidden="true" />
               </button>
               <button
                 onClick={() => setViewMode('index')}
                 aria-label="Index list view"
+                aria-pressed={viewMode === 'index'}
                 className={cn(
                   'p-1.5 rounded transition-colors cursor-pointer',
                   viewMode === 'index'
                     ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-50'
-                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 )}
               >
-                <List size={14} />
+                <List size={14} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -255,12 +260,12 @@ export function Projects() {
                 />
               </div>
 
-              <div className="flex items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400 mb-1">
+              <div className="flex items-center justify-between gap-2 text-xs text-zinc-600 dark:text-zinc-400 mb-1">
                 <span>
                   {project.category}
                   {project.live ? ' · Live' : ''}
                 </span>
-                <div className="flex items-center gap-2 text-zinc-400 dark:text-zinc-500">
+                <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400" aria-hidden="true">
                   {project.github && <Github size={13} />}
                   {project.live && <ExternalLink size={13} />}
                 </div>
@@ -274,14 +279,15 @@ export function Projects() {
                 {project.description}
               </p>
 
-              <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mt-auto pt-2.5 border-t border-zinc-100 dark:border-zinc-900 flex items-center justify-between gap-2">
+              <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400 mt-auto pt-2.5 border-t border-zinc-100 dark:border-zinc-900 flex items-center justify-between gap-2">
                 <span className="truncate">
                   {project.tech.slice(0, 3).join(' · ')}
                   {project.tech.length > 3 ? ` +${project.tech.length - 3}` : ''}
                 </span>
                 <ArrowRight
                   size={13}
-                  className="shrink-0 text-zinc-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:translate-x-0.5 transition-transform"
+                  aria-hidden="true"
+                  className="shrink-0 text-zinc-500 dark:text-zinc-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:translate-x-0.5 transition-transform"
                 />
               </p>
             </article>
@@ -296,7 +302,7 @@ export function Projects() {
               onClick={() => openProject(project)}
               className="group py-4 sm:py-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline cursor-pointer hover:bg-zinc-50/70 dark:hover:bg-zinc-900/40 -mx-3 px-3 rounded-md transition-colors"
             >
-              <div className="md:col-span-1 font-mono text-xs tabular-nums text-zinc-400 dark:text-zinc-500 hidden md:block">
+              <div className="md:col-span-1 font-mono text-xs tabular-nums text-zinc-600 dark:text-zinc-400 hidden md:block">
                 {String(idx + 1).padStart(2, '0')}
               </div>
 
@@ -304,7 +310,7 @@ export function Projects() {
                 <h3 className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-50 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
                   {project.category}
                   {project.live ? ' · Live' : ' · Internal'}
                 </p>
@@ -314,26 +320,27 @@ export function Projects() {
                 {project.description}
               </div>
 
-              <div className="md:col-span-2 text-xs font-mono text-zinc-500 dark:text-zinc-400 truncate">
+              <div className="md:col-span-2 text-xs font-mono text-zinc-600 dark:text-zinc-400 truncate">
                 {project.tech.slice(0, 2).join(', ')}
                 {project.tech.length > 2 ? ` +${project.tech.length - 2}` : ''}
               </div>
 
-              <div className="md:col-span-1 flex items-center md:justify-end gap-2.5 text-zinc-400">
+              <div className="md:col-span-1 flex items-center md:justify-end gap-2.5 text-zinc-600 dark:text-zinc-400">
                 {project.live && (
                   <a
                     href={project.live}
                     target="_blank"
                     rel="noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    aria-label={`Visit ${project.title}`}
+                    aria-label={`Visit ${project.title} live website`}
                     className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                   >
-                    <ArrowUpRight size={15} />
+                    <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                 )}
                 <ArrowRight
                   size={14}
+                  aria-hidden="true"
                   className="group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:translate-x-0.5 transition-transform"
                 />
               </div>
@@ -347,7 +354,7 @@ export function Projects() {
           <p className="font-display text-lg font-semibold text-zinc-900 dark:text-zinc-50 mb-1.5">
             No matching projects
           </p>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-5">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-5">
             Try clearing your search or selecting a different stack filter.
           </p>
           {hasActiveFilters && (
@@ -412,7 +419,7 @@ export function Projects() {
                 {/* Title & Action Strip */}
                 <div className="px-5 py-5 sm:px-8 sm:py-6 border-b border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-1">
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-1">
                       {selectedProject.category}
                       {selectedProject.live ? ' · Production Release' : ' · Internal System'}
                     </p>
@@ -436,8 +443,8 @@ export function Projects() {
                         Source
                       </a>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-2 text-zinc-500 dark:text-zinc-400 text-xs">
-                        <Lock size={12} />
+                      <span className="inline-flex items-center gap-1.5 px-3 py-2 text-zinc-600 dark:text-zinc-400 text-xs">
+                        <Lock size={12} aria-hidden="true" />
                         Private / NDA
                       </span>
                     )}
@@ -465,7 +472,7 @@ export function Projects() {
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 border-t border-zinc-200 dark:border-zinc-800">
                     <div className="lg:col-span-7 space-y-6">
                       <div>
-                        <h3 className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
+                        <h3 className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">
                           Context & problem
                         </h3>
                         <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed text-sm sm:text-[15px]">
@@ -474,7 +481,7 @@ export function Projects() {
                       </div>
 
                       <div className="pt-5 border-t border-zinc-100 dark:border-zinc-900">
-                        <h3 className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
+                        <h3 className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">
                           Architecture
                         </h3>
                         <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed text-sm">
@@ -485,7 +492,7 @@ export function Projects() {
 
                     <div className="lg:col-span-5 space-y-6">
                       <div>
-                        <h3 className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2.5">
+                        <h3 className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2.5">
                           Key capabilities
                         </h3>
                         <ul className="space-y-2">
@@ -505,7 +512,7 @@ export function Projects() {
                       </div>
 
                       <div className="pt-5 border-t border-zinc-100 dark:border-zinc-900">
-                        <h3 className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2.5">
+                        <h3 className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2.5">
                           Technologies
                         </h3>
                         <div className="flex flex-wrap gap-1.5">

@@ -64,7 +64,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           >
             {/* Action Bar */}
             <div className="flex items-center justify-between px-5 sm:px-6 py-3 border-b border-zinc-200 dark:border-zinc-800 shrink-0">
-              <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
                 Curriculum Vitae · ATS ready
               </span>
               <div className="flex items-center gap-2">
@@ -101,7 +101,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 </a>
                 <button
                   onClick={onClose}
-                  className="p-1.5 rounded-md text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors ml-0.5 cursor-pointer"
+                  className="p-1.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors ml-0.5 cursor-pointer"
                   aria-label="Close resume modal"
                 >
                   <X size={17} />
@@ -178,7 +178,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
               {/* Summary */}
               <div>
-                <h2 className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
+                <h2 className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">
                   Summary
                 </h2>
                 <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -195,7 +195,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
               {/* Experience */}
               <div>
-                <h2 className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-3">
+                <h2 className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-3">
                   Work experience
                 </h2>
                 <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-t border-zinc-200 dark:border-zinc-800">
@@ -204,11 +204,11 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
                         <h3 className="font-display text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-50">
                           {exp.role}{' '}
-                          <span className="text-zinc-500 dark:text-zinc-400 font-normal">
+                          <span className="text-zinc-600 dark:text-zinc-400 font-normal">
                             · {exp.company}
                           </span>
                         </h3>
-                        <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400 tabular-nums shrink-0">
+                        <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400 tabular-nums shrink-0">
                           {exp.period}
                         </span>
                       </div>
@@ -218,13 +218,13 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                       <ul className="space-y-1 text-xs text-zinc-700 dark:text-zinc-300">
                         {exp.highlights.map((h, hIdx) => (
                           <li key={hIdx} className="flex items-start gap-2">
-                            <span className="text-zinc-400 select-none">—</span>
+                            <span aria-hidden="true" className="text-zinc-400 select-none">—</span>
                             <span>{h}</span>
                           </li>
                         ))}
                       </ul>
                       {exp.tech && (
-                        <p className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mt-2.5">
+                        <p className="text-[11px] font-mono text-zinc-600 dark:text-zinc-400 mt-2.5">
                           {exp.tech.join(' · ')}
                         </p>
                       )}
@@ -235,7 +235,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
               {/* Technical Skills */}
               <div>
-                <h2 className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-3">
+                <h2 className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-3">
                   Technical skills
                 </h2>
                 <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-t border-zinc-200 dark:border-zinc-800 text-xs">
@@ -257,7 +257,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
               {/* Education */}
               <div>
-                <h2 className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-3">
+                <h2 className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-3">
                   Education
                 </h2>
                 <div className="border-t border-zinc-200 dark:border-zinc-800 divide-y divide-zinc-200 dark:divide-zinc-800 text-xs">
@@ -266,14 +266,14 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                       <span className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">
                         {EDUCATION_DATA.degree.title} in {EDUCATION_DATA.degree.major}
                       </span>
-                      <span className="font-mono text-zinc-500 dark:text-zinc-400 tabular-nums">
+                      <span className="font-mono text-zinc-600 dark:text-zinc-400 tabular-nums">
                         {EDUCATION_DATA.degree.period}
                       </span>
                     </div>
                     <p className="text-zinc-600 dark:text-zinc-400 mb-1.5">
                       {EDUCATION_DATA.degree.institution} · {EDUCATION_DATA.degree.badge}
                     </p>
-                    <p className="text-zinc-500 dark:text-zinc-400">
+                    <p className="text-zinc-600 dark:text-zinc-400">
                       Coursework: {EDUCATION_DATA.degree.coursework.join(' · ')}
                     </p>
                   </div>
@@ -283,7 +283,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                         <span className="font-semibold text-zinc-900 dark:text-zinc-100">
                           {edu.title} in {edu.major}
                         </span>
-                        <span className="font-mono text-zinc-500 dark:text-zinc-400 tabular-nums">
+                        <span className="font-mono text-zinc-600 dark:text-zinc-400 tabular-nums">
                           {edu.period}
                         </span>
                       </div>
@@ -298,7 +298,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
               {/* Certifications */}
               <div>
-                <h2 className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-3">
+                <h2 className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-3">
                   Certifications
                 </h2>
                 <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-t border-zinc-200 dark:border-zinc-800 text-xs">
@@ -311,12 +311,12 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                         <span className="font-semibold text-zinc-900 dark:text-zinc-100">
                           {cert.title}
                         </span>
-                        <span className="text-zinc-500 dark:text-zinc-400">
+                        <span className="text-zinc-600 dark:text-zinc-400">
                           {' '}
                           · {cert.issuer}
                         </span>
                       </div>
-                      <span className="font-mono text-zinc-500 dark:text-zinc-400 tabular-nums shrink-0">
+                      <span className="font-mono text-zinc-600 dark:text-zinc-400 tabular-nums shrink-0">
                         {cert.year}
                       </span>
                     </div>
@@ -326,7 +326,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-3 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+            <div className="px-6 py-3 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-600 dark:text-zinc-400">
               <span>Available for senior engineering & architecture roles</span>
               <a
                 href={`mailto:${PERSONAL_INFO.email}?subject=Interview%20Inquiry%20-%20Senior%20Software%20Engineer`}

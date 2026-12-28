@@ -3,6 +3,7 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 
-# Primary Host and Sitemap
+# Primary Host, Sitemap, and Agent Discovery
 Host: https://ayub.pages.dev
 Sitemap: https://ayub.pages.dev/sitemap.xml
+Agentmap: https://ayub.pages.dev/.well-known/ard.json

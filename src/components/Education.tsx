@@ -18,7 +18,7 @@ export function Education() {
       <div className="border-t border-b border-zinc-200 dark:border-zinc-800 divide-y divide-zinc-200 dark:divide-zinc-800 mb-14 sm:mb-16">
         <div className="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10">
           <div className="md:col-span-4 space-y-1">
-            <p className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+            <p className="font-mono text-xs tabular-nums text-zinc-600 dark:text-zinc-400">
               {degree.period}
             </p>
             <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
@@ -37,14 +37,14 @@ export function Education() {
               {degree.major}
             </p>
 
-            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
+            <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">
               Core coursework
             </p>
             <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed mb-6">
               {degree.coursework.join(' · ')}
             </p>
 
-            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed pt-5 border-t border-zinc-100 dark:border-zinc-900">
+            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed pt-5 border-t border-zinc-100 dark:border-zinc-900">
               Beyond formal coursework, I dedicate focused study time to distributed
               systems literature, WebAssembly memory profiling, local-first CRDT
               protocols, and structured LLM reasoning workflows.
@@ -58,14 +58,14 @@ export function Education() {
             className="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-10 items-baseline"
           >
             <div className="md:col-span-4 space-y-1">
-              <p className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+              <p className="font-mono text-xs tabular-nums text-zinc-600 dark:text-zinc-400">
                 {edu.period}
               </p>
               <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
                 {edu.institution}
               </p>
               {edu.badge && (
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                <p className="text-xs text-zinc-600 dark:text-zinc-400">
                   {edu.badge}
                 </p>
               )}
@@ -86,7 +86,7 @@ export function Education() {
       {/* Certifications Ledger */}
       <div className="mb-14 sm:mb-16">
         <div className="mb-6">
-          <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1.5">
+          <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
             Verified credentials
           </p>
           <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50">
@@ -101,7 +101,7 @@ export function Education() {
               className="py-5 grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-8 items-baseline"
             >
               <div className="md:col-span-3 flex items-baseline gap-3">
-                <span className="font-mono text-xs tabular-nums text-zinc-400 dark:text-zinc-500 shrink-0">
+                <span className="font-mono text-xs tabular-nums text-zinc-600 dark:text-zinc-400 shrink-0">
                   {cert.year}
                 </span>
                 <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
@@ -124,7 +124,7 @@ export function Education() {
       {/* Active Specialization Tracks */}
       <div>
         <div className="mb-8">
-          <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1.5">
+          <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
             Ongoing research
           </p>
           <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50">
@@ -144,6 +144,7 @@ export function Education() {
               <div className="flex items-center gap-2.5 mb-2">
                 <item.icon
                   size={16}
+                  aria-hidden="true"
                   className="text-indigo-600 dark:text-indigo-400 shrink-0"
                 />
                 <h3 className="font-display text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">

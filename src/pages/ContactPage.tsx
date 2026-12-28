@@ -1,4 +1,4 @@
-import { Contact, RoadmapSocial } from '../components/Footer';
+import { Contact, RoadmapSocial } from '../components/ContactSection';
 import { SEO } from '../components/SEO';
 
 export function ContactPage() {

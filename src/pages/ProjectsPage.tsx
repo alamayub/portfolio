@@ -7,8 +7,9 @@ export function ProjectsPage() {
     <div>
       <SEO
         title="Featured Projects & Software Architecture"
-        description="Explore 15 production systems by Ayub Alam, including Raut Legal Associates, Pradeshik Khabar, PSC Nepal, Nepal MCQ, StockForge POS, and Ulipsu EdTech."
+        description="Explore 16 production systems by Ayub Alam, including SajhaBook, Raut Legal Associates, Pradeshik Khabar, PSC Nepal, Nepal MCQ, and StockForge POS."
         keywords={[
+          'SajhaBook',
           'Raut Legal Associates',
           'Pradeshik Khabar',
           'PSC Nepal',

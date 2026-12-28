@@ -39,7 +39,7 @@ export function TechStack() {
       {/* Minimal Workflow Note */}
       <div className="border-y border-zinc-200 dark:border-zinc-800 py-6 mb-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
         <div className="md:col-span-4">
-          <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
             Daily workflow
           </p>
           <p className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100 mt-1">
@@ -63,22 +63,24 @@ export function TechStack() {
         <div className="relative flex-1 max-w-sm">
           <Search
             size={15}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"
+            aria-hidden="true"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 dark:text-zinc-400"
           />
           <input
             type="text"
+            aria-label="Filter languages, tools, frameworks"
             placeholder="Filter languages, tools, frameworks..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-8 py-1.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-md text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"
+            className="w-full pl-9 pr-8 py-1.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-md text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
             >
-              <X size={14} />
+              <X size={14} aria-hidden="true" />
             </button>
           )}
         </div>
@@ -113,12 +115,12 @@ export function TechStack() {
                 <h2 className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-50">
                   {category.category}
                 </h2>
-                <span className="font-mono text-[11px] tabular-nums text-zinc-400 dark:text-zinc-500">
+                <span className="font-mono text-[11px] tabular-nums text-zinc-600 dark:text-zinc-400">
                   {category.skills.length}
                 </span>
               </div>
               {category.description && (
-                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
+                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
                   {category.description}
                 </p>
               )}
@@ -134,7 +136,8 @@ export function TechStack() {
                   >
                     <IconComponent
                       size={14}
-                      className="text-zinc-400 dark:text-zinc-500 shrink-0"
+                      aria-hidden="true"
+                      className="text-zinc-500 dark:text-zinc-400 shrink-0"
                     />
                     <span>{skill.name}</span>
                     {skill.badge && (
@@ -155,7 +158,7 @@ export function TechStack() {
           <p className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-50 mb-1.5">
             No matching technologies
           </p>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-5">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-5">
             Try another keyword or clear the active category.
           </p>
           <button

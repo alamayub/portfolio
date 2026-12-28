@@ -105,7 +105,7 @@ export function HomePage() {
               <p className="font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-zinc-900 dark:text-zinc-50 tracking-tight">
                 {stat.value}
               </p>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
                 {stat.label}
               </p>
             </div>
@@ -117,7 +117,7 @@ export function HomePage() {
       <Section id="featured-projects">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
+            <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">
               Selected Work
             </p>
             <h2
@@ -134,6 +134,7 @@ export function HomePage() {
             <span>All {PROJECTS.length} projects</span>
             <ArrowRight
               size={14}
+              aria-hidden="true"
               className="group-hover:translate-x-0.5 transition-transform"
             />
           </Link>
@@ -144,6 +145,7 @@ export function HomePage() {
             <article key={project.id} className="group flex flex-col">
               <Link
                 to={`/projects?project=${project.id}`}
+                aria-label={`View ${project.title} case study`}
                 className="block relative aspect-[16/10] rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 mb-4"
               >
                 <Image
@@ -162,7 +164,7 @@ export function HomePage() {
                 />
               </Link>
 
-              <div className="flex items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400 mb-1.5">
+              <div className="flex items-center justify-between gap-2 text-xs text-zinc-600 dark:text-zinc-400 mb-1.5">
                 <span>
                   {project.category}
                   {project.live && project.live !== '#' ? ' · Live Production' : ''}
@@ -172,10 +174,11 @@ export function HomePage() {
                     href={project.live}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-0.5 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+                    aria-label={`Visit ${project.title} live website`}
+                    className="inline-flex items-center gap-0.5 text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
                   >
-                    <span>Visit</span>
-                    <ArrowUpRight size={12} />
+                    <span>Visit {project.title}</span>
+                    <ArrowUpRight size={12} aria-hidden="true" />
                   </a>
                 )}
               </div>
@@ -190,7 +193,7 @@ export function HomePage() {
                 {project.description}
               </p>
 
-              <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mt-auto">
+              <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400 mt-auto">
                 {project.tech.slice(0, 4).join(' · ')}
                 {project.tech.length > 4 ? ` · +${project.tech.length - 4}` : ''}
               </p>
@@ -203,7 +206,7 @@ export function HomePage() {
       <Section id="experience-preview" className="border-t border-zinc-200 dark:border-zinc-800">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
+            <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">
               Experience
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-zinc-900 dark:text-zinc-50">
@@ -217,6 +220,7 @@ export function HomePage() {
             <span>Full timeline</span>
             <ArrowRight
               size={14}
+              aria-hidden="true"
               className="group-hover:translate-x-0.5 transition-transform"
             />
           </Link>
@@ -229,10 +233,10 @@ export function HomePage() {
               className="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8"
             >
               <div className="md:col-span-4">
-                <p className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+                <p className="font-mono text-xs tabular-nums text-zinc-600 dark:text-zinc-400">
                   {exp.period}
                 </p>
-                <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mt-0.5">
+                <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200 mt-0.5">
                   {exp.company}
                 </p>
               </div>
@@ -244,7 +248,7 @@ export function HomePage() {
                   {exp.desc}
                 </p>
                 {exp.tech && (
-                  <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                  <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
                     {exp.tech.slice(0, 5).join(' · ')}
                   </p>
                 )}
@@ -258,7 +262,7 @@ export function HomePage() {
       <Section id="overview" className="border-t border-zinc-200 dark:border-zinc-800">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           <div className="lg:col-span-5">
-            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
+            <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">
               Overview
             </p>
             <h2
@@ -274,6 +278,7 @@ export function HomePage() {
               <span>Read bio & principles</span>
               <ArrowRight
                 size={14}
+                aria-hidden="true"
                 className="group-hover:translate-x-0.5 transition-transform"
               />
             </Link>
@@ -286,7 +291,7 @@ export function HomePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 pt-5 border-t border-zinc-200 dark:border-zinc-800">
               {ABOUT_ME.principles.map((p, idx) => (
                 <div key={idx}>
-                  <p className="text-xs font-mono text-zinc-400 dark:text-zinc-500 mb-1">
+                  <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400 mb-1">
                     0{idx + 1}
                   </p>
                   <h3 className="font-display text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-1">
@@ -306,7 +311,7 @@ export function HomePage() {
       <Section id="tech-preview" className="border-t border-zinc-200 dark:border-zinc-800">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
+            <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">
               Capabilities
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-zinc-900 dark:text-zinc-50">
@@ -320,6 +325,7 @@ export function HomePage() {
             <span>Explore full toolkit</span>
             <ArrowRight
               size={14}
+              aria-hidden="true"
               className="group-hover:translate-x-0.5 transition-transform"
             />
           </Link>
@@ -335,7 +341,7 @@ export function HomePage() {
                 <h3 className="font-display text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                   {cat.category}
                 </h3>
-                <span className="font-mono text-[11px] tabular-nums text-zinc-400 dark:text-zinc-500">
+                <span className="font-mono text-[11px] tabular-nums text-zinc-600 dark:text-zinc-400">
                   {cat.skills.length}
                 </span>
               </div>
@@ -354,7 +360,7 @@ export function HomePage() {
       <Section id="cta" className="border-t border-zinc-200 dark:border-zinc-800">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-xl">
-            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
+            <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">
               Open for collaboration
             </p>
             <h2

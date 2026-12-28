@@ -433,8 +433,9 @@ export function TechBadge({
         <span className="shrink-0">
           <IconComponent
             size={iconSizes[size]}
+            aria-hidden="true"
             className={
-              variant === 'neutral' ? 'text-zinc-400 dark:text-zinc-500' : undefined
+              variant === 'neutral' ? 'text-zinc-500 dark:text-zinc-400' : undefined
             }
             style={variant === 'tinted' ? { color: config.iconColor } : undefined}
           />

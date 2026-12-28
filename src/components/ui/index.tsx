@@ -54,7 +54,7 @@ export function SectionHeader({
       )}
     >
       {kicker && (
-        <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-2">
+        <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">
           {kicker}
         </p>
       )}
@@ -182,7 +182,7 @@ export function Image({
           <span className="text-xs font-semibold text-zinc-200 tracking-tight line-clamp-1">
             {alt || 'Engineering Architecture'}
           </span>
-          <span className="text-[11px] text-zinc-500 mt-0.5">
+          <span className="text-[11px] text-zinc-400 mt-0.5">
             Production System
           </span>
         </div>
