@@ -1,7 +1,8 @@
 import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useSearchParams } from 'react-router-dom';
-import { Section, SectionHeader, Image } from './ui';
+import { Section, SectionHeader } from './ui';
+import { ProjectPreview } from './ProjectPreview';
 import { TechBadge } from './TechBadge';
 import { PROJECTS } from '../constants/portfolio';
 import {
@@ -244,19 +245,9 @@ export function Projects() {
               className="group cursor-pointer flex flex-col"
             >
               <div className="relative aspect-[16/10] rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 mb-3.5">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  className={
-                    project.imageContain
-                      ? 'w-full h-full bg-white dark:bg-zinc-950 p-5 sm:p-6'
-                      : 'w-full h-full'
-                  }
-                  imgClassName={
-                    project.imageContain
-                      ? 'object-contain group-hover:scale-[1.03] transition-transform duration-300'
-                      : 'group-hover:scale-[1.03] transition-transform duration-300'
-                  }
+                <ProjectPreview
+                  project={project}
+                  imgClassName="group-hover:scale-[1.03] transition-transform duration-300"
                 />
               </div>
 
@@ -395,18 +386,7 @@ export function Projects() {
               <div className="flex-1 overflow-y-auto w-full h-full">
                 {/* Preview Banner */}
                 <div className="relative aspect-[16/9] sm:aspect-[21/9] border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
-                  <Image
-                    src={selectedProject.image}
-                    alt={selectedProject.title}
-                    className={
-                      selectedProject.imageContain
-                        ? 'w-full h-full bg-white dark:bg-zinc-950 p-6 sm:p-10'
-                        : 'w-full h-full'
-                    }
-                    imgClassName={
-                      selectedProject.imageContain ? 'object-contain' : undefined
-                    }
-                  />
+                  <ProjectPreview project={selectedProject} large />
                   <button
                     onClick={closeProject}
                     className="absolute top-3 right-3 sm:top-4 sm:right-4 p-2 bg-zinc-950/85 hover:bg-zinc-950 rounded-md text-white transition-colors z-10 cursor-pointer"

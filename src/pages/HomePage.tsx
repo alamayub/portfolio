@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Hero } from '../components/Hero';
 import { Testimonials } from '../components/Testimonials';
-import { Section, Image } from '../components/ui';
+import { Section } from '../components/ui';
+import { ProjectPreview } from '../components/ProjectPreview';
 import {
   PROJECTS,
   TECH_STACK,
@@ -148,19 +149,9 @@ export function HomePage() {
                 aria-label={`View ${project.title} case study`}
                 className="block relative aspect-[16/10] rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 mb-4"
               >
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  className={
-                    project.imageContain
-                      ? 'w-full h-full bg-white dark:bg-zinc-950 p-6 sm:p-8'
-                      : 'w-full h-full'
-                  }
-                  imgClassName={
-                    project.imageContain
-                      ? 'object-contain group-hover:scale-[1.025] transition-transform duration-300'
-                      : 'group-hover:scale-[1.025] transition-transform duration-300'
-                  }
+                <ProjectPreview
+                  project={project}
+                  imgClassName="group-hover:scale-[1.025] transition-transform duration-300"
                 />
               </Link>
 

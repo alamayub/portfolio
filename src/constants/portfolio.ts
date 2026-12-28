@@ -46,11 +46,6 @@ import {
 } from "../components/icons/TechIcons";
 
 import profile from "../assets/profile.webp";
-import pulkissImg from "../assets/images/pulkiss_watch_party_1794068541387.webp";
-import aiCodeReviewerImg from "../assets/images/ai_code_reviewer_ide_1794068541322.webp";
-import linkwiseAiImg from "../assets/images/linkwise_ai_preview_1797142767567.webp";
-import coiffureSalonImg from "../assets/images/coiffure_salon_preview_1797142767978.webp";
-import rideAppImg from "../assets/images/ride_app_preview_1797142768037.webp";
 import type { 
   PersonalInfo, 
   AboutMe, 
@@ -298,8 +293,7 @@ export const PROJECTS: Project[] = [
       "Firebase",
       "Firestore",
     ],
-    image: "https://rautlegalassociates.com/favicon.svg",
-    imageContain: true,
+    image: "https://rautlegalassociates.com/og-image.svg",
     features: [
       "Practice Area Portals across Corporate, Civil, Land & Criminal Defense Law",
       "Online Legal Consultation Scheduling & Client Intake Pipeline",
@@ -462,8 +456,7 @@ export const PROJECTS: Project[] = [
       "Firebase",
       "Firestore",
     ],
-    image: "https://toeato.com/logo.png",
-    imageContain: true,
+    image: "https://toeato.com/og-image.jpg",
     features: [
       "Live Order State Machine (Placed, Preparing, Picked Up, Delivered)",
       "Real-Time Rider GPS Route Tracking on Interactive Maps",
@@ -493,7 +486,7 @@ export const PROJECTS: Project[] = [
       "AWS S3",
       "WebSockets",
     ],
-    image: "https://ulipsu.com/assets/hero-students-v2.webp",
+    image: "https://ulipsu.com/opengraph-image.jpg?opengraph-image.3j8s8ot-scah8.jpg",
     features: [
       "Interactive Multimedia Video Player with Progress Bookmarking",
       "Offline Content Caching with Hive & Local Storage",
@@ -515,7 +508,7 @@ export const PROJECTS: Project[] = [
     description:
       "Intelligence extraction engine for target websites using LLM-powered context parsing and multi-turn conversational agents.",
     tech: ["TypeScript", "Gemini AI", "React", "Tailwind CSS", "Node.js"],
-    image: linkwiseAiImg,
+    image: "",
     features: [
       "Deep URL Content Extraction & Semantic Scraping",
       "Context-Aware Chat with Source Citation",
@@ -544,7 +537,7 @@ export const PROJECTS: Project[] = [
       "Firebase Auth",
       "Firestore",
     ],
-    image: coiffureSalonImg,
+    image: "",
     features: [
       "Real-Time Online Slot Booking & Stylist Calendars",
       "Dynamic Service Catalog with Dynamic Pricing",
@@ -573,7 +566,7 @@ export const PROJECTS: Project[] = [
       "WebRTC",
       "Firebase Auth",
     ],
-    image: pulkissImg,
+    image: "",
     features: [
       "Sub-50ms Synchronized YouTube & Custom Video Playback",
       "Low-Latency WebRTC Video & Audio Conferencing",
@@ -595,7 +588,7 @@ export const PROJECTS: Project[] = [
     description:
       "Automated code intelligence and pull request review bot powered by Google Gemini with Monaco Editor integration.",
     tech: ["Node.js", "Gemini AI", "React", "Monaco Editor", "TypeScript"],
-    image: aiCodeReviewerImg,
+    image: "",
     features: [
       "Multi-Language AST Analysis & Security Vulnerability Detection",
       "Embedded Monaco IDE with Inline Diff Annotations",
@@ -617,7 +610,7 @@ export const PROJECTS: Project[] = [
     description:
       "High-concurrency on-demand ride-hailing platform featuring OTP-gated ride lifecycles, real-time driver tracking, and KYC.",
     tech: ["Node.js", "Socket.IO", "MySQL", "Flutter", "React", "Redis"],
-    image: rideAppImg,
+    image: "",
     features: [
       "Live Geospatial Driver Dispatch & Dynamic ETA Calculation",
       "Cryptographic OTP-Gated Trip Commencement & Completion",
@@ -639,7 +632,7 @@ export const PROJECTS: Project[] = [
     description:
       "Comprehensive school management ERP and LMS with distinct role-based portals for Admins, Teachers, Students, and Parents.",
     tech: ["MySQL", "Node.js", "Express", "React", "Flutter", "Firebase"],
-    image: "https://wearekids.in/assets/school-N6GOfAUV.png",
+    image: "",
     features: [
       "Granular Role-Based Access Control (Admin, Principal, Teacher, Student)",
       "Automated Attendance Tracking via Biometrics & Mobile QR",
@@ -668,8 +661,7 @@ export const PROJECTS: Project[] = [
       "Firestore",
       "Firebase Auth",
     ],
-    image: "https://nepalhealthsewa.netlify.app/img/logo.339ea3d3.jpg",
-    imageContain: true,
+    image: "",
     features: [
       "Geolocation-Based Blood Donor Search by Group & Urgency",
       "Verified Hospital & Emergency Ambulance Directory",
@@ -691,7 +683,7 @@ export const PROJECTS: Project[] = [
     description:
       "Lightweight developer productivity portal and interactive code utility suite featuring instant JSON formatting, diffing, and regex testing.",
     tech: ["Vue", "Vuetify", "Vuex", "JavaScript", "Vite"],
-    image: "https://fourcoders.netlify.app/img/mission.c3034d72.jpg",
+    image: "",
     features: [
       "Client-Side JSON Schema Formatter & Validator",
       "Zero-Server Data Transmission for Sensitive Data Privacy",
