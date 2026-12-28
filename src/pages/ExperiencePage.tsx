@@ -7,9 +7,11 @@ export function ExperiencePage() {
     <div>
       <SEO
         title="Professional Experience & Leadership"
-        description="5+ years of software engineering leadership at Collective Artists Network, Kidvento Education, and Agram Infotech shipping scalable apps."
+        description="5+ years of full-stack software engineering, freelancing, and mentorship across Collective Artists Network, Kidvento Education, and Agram Infotech."
         keywords={[
           'Ayub Alam Experience',
+          'Freelance Software Engineer',
+          'Technical Mentor',
           'Senior Mobile App Developer',
           'Collective Artists Network',
           'Kidvento Education',

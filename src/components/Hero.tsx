@@ -61,9 +61,9 @@ export function Hero() {
               className="text-base sm:text-[17px] text-zinc-600 dark:text-zinc-300 max-w-2xl leading-relaxed mb-6"
               style={{ textWrap: 'pretty' }}
             >
-              {PERSONAL_INFO.shortIntro} Currently building high-concurrency live
-              streaming and real-time distributed platforms at Collective Artists
-              Network.
+              {PERSONAL_INFO.shortIntro} Currently working as an independent
+              freelancer and mentor, shipping production web, mobile, and desktop
+              platforms.
             </p>
 
             <p className="text-xs sm:text-[13px] font-mono text-zinc-600 dark:text-zinc-400 mb-8 min-h-[2.5rem] sm:min-h-[1.5rem]">
@@ -131,7 +131,7 @@ export function Hero() {
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-2 text-xs">
               <p className="font-medium text-zinc-900 dark:text-zinc-100">
-                Senior Mobile App Developer
+                Freelancer &amp; Technical Mentor
               </p>
               <span className="font-mono tabular-nums text-zinc-600 dark:text-zinc-400 shrink-0">
                 5+ yrs

@@ -52,7 +52,7 @@ export function HomePage() {
             email: 'mailto:alamayub85@gmail.com',
             worksFor: {
               '@type': 'Organization',
-              name: 'Collective Artists Network India',
+              name: 'Independent (Freelance & Mentorship)',
             },
             sameAs: [
               'https://ayubalam.com.np/',

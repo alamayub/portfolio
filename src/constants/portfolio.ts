@@ -702,10 +702,32 @@ export const PROJECTS: Project[] = [
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
+    company: "Independent",
+    role: "Freelancer & Mentor",
+    period: "Mar 2026 - Present",
+    desc: "Partnering with startups, businesses, and institutions as an independent full-stack engineer and technical mentor—architecting end-to-end web, mobile, and desktop products while guiding developers on clean architecture and production delivery.",
+    highlights: [
+      "Architected and shipped full-stack platforms including SajhaBook, Raut Legal Associates, Pradeshik Khabar, PSC Nepal, and Nepal MCQ",
+      "Delivered responsive, SEO-ready web apps and edge-backed APIs using React 19, TypeScript, Node.js, Cloudflare D1/R2, and Firebase",
+      "Mentored junior and mid-level developers on Flutter, React, system design, debugging, and shipping production-ready code",
+      "Advised clients on technical scoping, database modeling, performance optimization, and deployment pipelines",
+    ],
+    tech: [
+      "React 19",
+      "TypeScript",
+      "Flutter",
+      "Node.js",
+      "Cloudflare D1/R2",
+      "Firebase",
+      "SQLite",
+      "Tailwind CSS",
+    ],
+  },
+  {
     company: "Collective Artists Network India",
     role: "Senior Mobile App Developer",
-    period: "Jan 2026 - Present",
-    desc: "Spearheading mobile engineering for high-concurrency interactive media platforms, architecting low-latency live streaming video pipelines, and driving real-time WebSocket interactions for 10,000+ simultaneous viewers.",
+    period: "Jan 2026 - Feb 2026",
+    desc: "Spearheaded mobile engineering for high-concurrency interactive media platforms, architecting low-latency live streaming video pipelines, and driving real-time WebSocket interactions for 10,000+ simultaneous viewers.",
     highlights: [
       "Maintained a 99.2%+ crash-free session rate across high-traffic live broadcast events",
       "Integrated adaptive HLS/DASH streaming with sub-150ms real-time chat sync",
