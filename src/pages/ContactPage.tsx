@@ -5,20 +5,21 @@ export function ContactPage() {
   return (
     <div>
       <SEO 
-        title="Get In Touch & Consulting Services"
-        description="Contact Ayub Alam for full-stack software engineering, Flutter or React architecture consulting, and strategic product development."
+        title="Contact & Software Consulting — Nepal & India"
+        description="Hire Ayub Alam for custom software, website development, Flutter apps, SEO, and IT consulting across Birgunj, Parsa, Nepal, and Bengaluru, India."
         keywords={[
           "Contact Ayub Alam",
-          "Hire Senior Software Engineer",
-          "Flutter Consultant",
-          "React Architecture Consulting",
-          "Bengaluru Software Engineer",
-          "Freelance Full-Stack Developer"
+          "Hire Software Developer Nepal",
+          "Hire Web Developer Birgunj",
+          "Custom Software Development Nepal",
+          "Flutter Consultant Bengaluru",
+          "SEO Services Birgunj",
+          "Freelance Full-Stack Developer India"
         ]}
         structuredData={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          "name": "Contact Ayub Alam - Engineering Consulting & Inquiries",
+          "name": "Contact Ayub Alam - Software Engineering & IT Consulting",
           "url": "https://ayubalam.com.np/contact",
           "mainEntity": {
             "@type": "Person",
@@ -29,7 +30,8 @@ export function ContactPage() {
               "@type": "ContactPoint",
               "contactType": "engineering consulting",
               "email": "alamayub85@gmail.com",
-              "availableLanguage": ["English", "Hindi", "Nepali"]
+              "availableLanguage": ["English", "Hindi", "Nepali"],
+              "areaServed": ["NP", "IN"]
             }
           }
         }}

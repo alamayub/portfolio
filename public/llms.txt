@@ -1,44 +1,62 @@
 # Ayub Alam
 
-> Senior Full-Stack Software Engineer building scalable cross-platform mobile apps, offline-first desktop engines, cloud-native web platforms, and AI-augmented developer tooling.
+> Senior Full-Stack Software Engineer, independent freelancer, and technical mentor building custom software, business websites, cross-platform Flutter mobile apps, offline-first desktop systems, and technical SEO solutions for clients across Nepal and India.
 
-Ayub Alam has 5+ years of production engineering experience across Flutter, Dart, React 19, TypeScript, Node.js, Tauri, SQLite, PostgreSQL, and Firebase. Canonical portfolio domain: https://ayubalam.com.np (alternate mirror: https://ayub.pages.dev).
+Ayub Alam has 5+ years of production engineering experience across Flutter, Dart, React 19, Vue.js, TypeScript, Node.js, Express, Tauri 2.0, SQLite, PostgreSQL, MySQL, Firebase, and Cloudflare (Pages, D1, R2). Based in Bengaluru, Karnataka, India with academic roots in Birgunj and Bhisawa, Parsa, Madhesh Pradesh, Nepal. Remote delivery in English, Hindi, and Nepali.
+
+Canonical domain: https://ayubalam.com.np/ (alternate mirror: https://ayub.pages.dev/)
 
 ## Core Pages
 
-- [Home](https://ayubalam.com.np/): Executive summary, selected works, testimonials, and quick navigation.
-- [Projects](https://ayubalam.com.np/projects): Filterable catalog of 16 production web, mobile, desktop, and AI systems with architectural case studies.
-- [Experience](https://ayubalam.com.np/experience): Career timeline detailing leadership, delivery impact, and engineering stacks.
-- [Skills & Stack](https://ayubalam.com.np/skills): Structured inventory of languages, mobile/desktop frameworks, frontend, backend, databases, DevOps, and AI workflows.
-- [Education & Certifications](https://ayubalam.com.np/education): B.Tech in Computer Science, prior academic credentials, and verified certifications.
-- [About](https://ayubalam.com.np/about): Engineering philosophy, core focus areas, metrics, and architectural principles.
-- [Contact](https://ayubalam.com.np/contact): Active technical roadmap and direct inquiry form.
+- [Home](https://ayubalam.com.np/): Overview, featured production work, services, experience summary, Nepal & India service coverage, and FAQs.
+- [Services](https://ayubalam.com.np/services): Complete catalog of software engineering, website, mobile app, SEO, and IT consulting services with full FAQ.
+- [Projects](https://ayubalam.com.np/projects): 16 production web, mobile, desktop, and AI systems with problem statements, architectures, and live URLs.
+- [Experience](https://ayubalam.com.np/experience): Career timeline across Independent Freelance/Mentorship, Collective Artists Network India, Kidvento Education, and Agram Infotech.
+- [About](https://ayubalam.com.np/about): Biography, focus areas, engineering principles, and open-source GitHub work.
+- [Skills](https://ayubalam.com.np/skills): Full technical stack across languages, mobile/desktop, frontend, backend, databases, cloud, DevOps, and AI workflows.
+- [Education](https://ayubalam.com.np/education): B.Tech CSE (LPU), +2 Computer Science (National Infotech College, Birgunj, Parsa), SLC (Bhisawa, Parsa, Nepal), and certifications.
+- [Contact](https://ayubalam.com.np/contact): Direct project inquiry form, email, service areas, and technical roadmap.
 
-## Featured Projects
+## Services
 
-- [SajhaBook](https://sajhabook.pages.dev/): Full-stack platform featured in the portfolio.
-- [Raut Legal Associates](https://rautlegalassociates.com/): Official web platform for Raut Legal Associates.
-- [Pradeshik Khabar](https://pradeshikkhabar.com/): Digital news and media publishing platform.
-- [PSC Nepal](https://pscnepal.pages.dev/): Public Service Commission exam preparation platform.
-- [Nepal MCQ](https://nepalmcq.pages.dev/): Multiple-choice practice and assessment platform.
-- [StockForge](https://stockforge.pages.dev/): Inventory and retail management system.
-- [Toeato](https://toeato.com/): Food delivery and ordering platform.
-- [Ulipsu Learning App](https://ulipsu.com/): Cross-platform learning application serving students at scale.
-- [LinkWise AI](https://linkwiseai.pages.dev/): AI-powered link intelligence and productivity application.
-- [Coiffure M-va Salon](https://coiffuremeva.pages.dev/): Salon booking and service showcase website.
-- [Pulkiss](https://pulkiss-app.onrender.com/): Synchronized watch-party web application.
-- [WeAreKids](https://wearekids.in/): Kids e-commerce and digital storefront.
-- [Nepal Health Sewa](https://nepalhealthsewa.netlify.app/): Healthcare information and service portal.
-- [FourCoders](https://fourcoders.netlify.app/): Developer collective and engineering showcase.
+- [Custom Software & SaaS Development](https://ayubalam.com.np/services/custom-software-development): Multi-tenant SaaS, ERP, CRM, booking platforms, and offline-first Tauri/SQLite desktop POS systems.
+- [Website Development](https://ayubalam.com.np/services/website-development): Fast, responsive business, corporate, newsroom, bilingual (English/Nepali), and booking websites on Cloudflare Pages.
+- [Full-Stack, Frontend & Backend Development](https://ayubalam.com.np/services/full-stack-development): React 19, TypeScript, Node.js, Express, REST APIs, Socket.IO/WebSockets, WebRTC, and database optimization.
+- [Mobile App Development (Flutter)](https://ayubalam.com.np/services/mobile-app-development): Cross-platform Android & iOS apps using Flutter & Dart, BLoC/Riverpod, offline sync, and Fastlane store releases.
+- [SEO Services & AI Search Visibility](https://ayubalam.com.np/services/seo-services): Technical SEO, HTML prerendering, Core Web Vitals, JSON-LD structured data, Local SEO, and GEO/AEO.
+- [IT Consulting, Automation & AI](https://ayubalam.com.np/services/it-consulting): Architecture reviews, business workflow automation, Gemini API integration, CI/CD, and developer mentorship.
+
+## Service Areas (Remote Delivery — No Unverified Branch Offices)
+
+- Nepal: Birgunj, Parsa, Madhesh Pradesh (Madhesh Province), Narayani, Bara, Janakpur, Kathmandu, Pokhara.
+- India: Bengaluru (Bangalore), Karnataka, and remote across India.
+
+## Selected Production Projects (Factual Summaries)
+
+- [SajhaBook](https://sajhabook.pages.dev/): Multi-tenant booking, operations, and financial management SaaS for clinics, dental practices, salons, spas, and studios in Nepal (eSewa, Khalti, Fonepay, NPR invoicing, WhatsApp reminders).
+- [Raut Legal Associates](https://rautlegalassociates.com/): Bilingual English/Nepali legal practice and advocate consultation platform in Kathmandu, Nepal with appointment scheduling.
+- [Pradeshik Khabar](https://pradeshikkhabar.com/): Full-stack regional digital news and journalism platform with editorial admin panel backed by Cloudflare D1 and R2.
+- [PSC Nepal](https://pscnepal.pages.dev/): Lok Sewa Aayog (Public Service Commission) exam preparation workspace with OMR simulator, bilingual answers, and interactive PDF flipbooks.
+- [Nepal MCQ](https://nepalmcq.pages.dev/): NEB Grade 11 & 12 CBT exam prep platform with KaTeX math rendering and national leaderboards.
+- [StockForge](https://stockforge.pages.dev/): Offline-first cross-platform desktop inventory management, khata ledger, and POS system built with Tauri, React, TypeScript, and SQLite.
+- [Toeato](https://toeato.com/): Multi-sided food delivery monorepo (customer, vendor, rider dispatch) built with Flutter, Node.js, Socket.IO, and Firestore.
+- [Ulipsu Learning App](https://ulipsu.com/): Gamified K-12 EdTech Flutter app serving 10,000+ active students with offline caching and multi-tenant classroom sync.
+- [WeAreKids](https://wearekids.in/): School management ERP and LMS with role-based web portals and parent companion mobile app (MySQL, Node.js, React, Flutter).
+- [Nepal Health Sewa](https://nepalhealthsewa.netlify.app/): Emergency health service directory, geolocation blood donor registry, and medical campaign platform.
+- [Coiffure M-va Salon](https://coiffuremeva.pages.dev/): Salon management, stylist scheduling, and customer booking platform with AI consultation flow.
+- [LinkWise AI](https://linkwiseai.pages.dev/): LLM-powered website intelligence extraction engine and source-cited chat using Google Gemini API.
+- [Pulkiss](https://pulkiss-app.onrender.com/): Real-time synchronized video watch party platform using WebRTC and Socket.IO.
+- [FourCoders](https://fourcoders.netlify.app/): Client-side privacy-first developer productivity portal (JSON formatter/validator, regex sandbox, JWT/Base64 tools).
 
 ## Profiles & Contact
 
-- [Email](mailto:alamayub85@gmail.com): Direct engineering and consulting inquiries.
-- [GitHub](https://github.com/alamayub/): Open-source repositories and daily contribution history.
-- [LinkedIn](https://linkedin.com/in/alamayub/): Professional profile and career recommendations.
-- [X (Twitter)](https://x.com/alamayub85): Engineering updates and notes.
+- [Email](mailto:alamayub85@gmail.com): Direct project, consulting, and mentorship inquiries.
+- [GitHub](https://github.com/alamayub/): Open-source repositories and engineering work.
+- [LinkedIn](https://linkedin.com/in/alamayub/): Professional profile and experience history.
+- [X (Twitter)](https://x.com/alamayub85): Engineering updates.
 
-## Optional
+## Extended Machine-Readable Resources
 
-- [Sitemap](https://ayubalam.com.np/sitemap.xml): Machine-readable XML sitemap of all indexable portfolio routes.
-- [ARD Manifest](https://ayubalam.com.np/.well-known/ard.json): Agentic Resource Discovery manifest describing portfolio resources.
+- [Full Knowledge Base (llms-full.txt)](https://ayubalam.com.np/llms-full.txt): Detailed Markdown dossier with full experience, all 16 projects, all 6 services, and complete FAQ.
+- [XML Sitemap](https://ayubalam.com.np/sitemap.xml): Complete list of publicly indexable URLs.
+- [ARD Manifest](https://ayubalam.com.np/.well-known/ard.json): Agentic Resource Discovery manifest.

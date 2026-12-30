@@ -44,6 +44,7 @@ export function Navbar() {
   const toggleTheme = () => setIsDark(!isDark);
 
   const navLinks = [
+    { label: 'Services', path: '/services' },
     { label: 'Projects', path: '/projects' },
     { label: 'Experience', path: '/experience' },
     { label: 'About', path: '/about' },

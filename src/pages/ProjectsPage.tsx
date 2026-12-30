@@ -26,7 +26,7 @@ export function ProjectsPage() {
           '@type': 'ItemList',
           name: 'Featured Software Engineering Projects by Ayub Alam',
           numberOfItems: PROJECTS.length,
-          itemListElement: PROJECTS.slice(0, 10).map((project, idx) => ({
+          itemListElement: PROJECTS.map((project, idx) => ({
             '@type': 'ListItem',
             position: idx + 1,
             item: {

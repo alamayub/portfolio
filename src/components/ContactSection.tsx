@@ -193,10 +193,13 @@ export function Contact() {
 
             <div className="py-4">
               <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-0.5">
-                Location
+                Base &amp; Service Areas
               </p>
               <p className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100">
                 {PERSONAL_INFO.location}
+              </p>
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
+                Roots in Birgunj, Parsa, Madhesh Pradesh, Nepal. Remote delivery across Nepal, India, and worldwide in English, Hindi, and Nepali.
               </p>
             </div>
 
@@ -301,15 +304,24 @@ export function Contact() {
                     }
                     className="w-full bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:border-zinc-500 dark:focus:border-zinc-500 rounded-md px-3.5 py-2 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none transition-colors appearance-none cursor-pointer"
                   >
+                    <option value="Custom Software / SaaS">
+                      Custom Software / SaaS / ERP
+                    </option>
+                    <option value="Website Development">
+                      Website Development
+                    </option>
                     <option value="Mobile App Development">
-                      Mobile App Development
+                      Mobile App Development (Flutter)
                     </option>
                     <option value="Full-Stack Web App">
-                      Full-Stack Web App
+                      Full-Stack Web App / APIs
                     </option>
-                    <option value="AI Integration">AI Integration</option>
+                    <option value="SEO Services">
+                      Technical SEO &amp; AI Search
+                    </option>
+                    <option value="AI Integration">AI Integration &amp; Automation</option>
                     <option value="Consultation">
-                      Architecture Consultation
+                      IT Consulting &amp; Mentorship
                     </option>
                   </select>
                   <ChevronDown

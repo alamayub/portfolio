@@ -1,6 +1,11 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
 interface SEOProps {
   title?: string;
   description?: string;
@@ -9,6 +14,7 @@ interface SEOProps {
   imageAlt?: string;
   type?: 'website' | 'profile' | 'article';
   noIndex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
   structuredData?: Record<string, unknown>;
 }
 
@@ -26,6 +32,7 @@ const DEFAULT_KEYWORDS = [
   'TypeScript',
   'SQLite',
   'Distributed Systems',
+  'Birgunj',
   'Bengaluru',
   'Nepal',
 ];
@@ -34,6 +41,7 @@ const KNOWN_ORIGINS = [PRIMARY_ORIGIN, 'https://ayub.pages.dev'];
 
 const ROUTE_LABELS: Record<string, string> = {
   '/about': 'About',
+  '/services': 'Services',
   '/projects': 'Projects',
   '/experience': 'Experience',
   '/skills': 'Skills & Stack',
@@ -49,6 +57,7 @@ export function SEO({
   imageAlt = 'Ayub Alam - Senior Full-Stack Software Engineer',
   type = 'website',
   noIndex = false,
+  breadcrumbs,
   structuredData,
 }: SEOProps) {
   const { pathname } = useLocation();
@@ -95,6 +104,7 @@ export function SEO({
       : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     setMeta('name', 'robots', robotsValue);
     setMeta('name', 'googlebot', robotsValue);
+    setMeta('name', 'bingbot', robotsValue);
 
     // 2. Open Graph (LinkedIn, Facebook, Slack, Discord, iMessage)
     setMeta('property', 'og:title', fullTitle);
@@ -130,18 +140,31 @@ export function SEO({
     setMeta('name', 'twitter:site', '@alamayub85');
     setMeta('name', 'twitter:creator', '@alamayub85');
 
-    // 4. Canonical Link Tag (omit on noindex routes)
-    const canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (noIndex) {
-      if (canonicalLink) canonicalLink.remove();
-    } else if (canonicalLink) {
-      canonicalLink.setAttribute('href', canonicalUrl);
-    } else {
-      const link = document.createElement('link');
-      link.setAttribute('rel', 'canonical');
-      link.setAttribute('href', canonicalUrl);
-      document.head.appendChild(link);
-    }
+    // 4. Canonical & hreflang Link Tags (omit on noindex routes)
+    const setLink = (selector: string, attrs: Record<string, string>) => {
+      let el = document.querySelector(selector);
+      if (noIndex) {
+        if (el) el.remove();
+        return;
+      }
+      if (!el) {
+        el = document.createElement('link');
+        document.head.appendChild(el);
+      }
+      Object.entries(attrs).forEach(([k, v]) => el!.setAttribute(k, v));
+    };
+
+    setLink('link[rel="canonical"]', { rel: 'canonical', href: canonicalUrl });
+    setLink('link[rel="alternate"][hreflang="en"]', {
+      rel: 'alternate',
+      hreflang: 'en',
+      href: canonicalUrl,
+    });
+    setLink('link[rel="alternate"][hreflang="x-default"]', {
+      rel: 'alternate',
+      hreflang: 'x-default',
+      href: canonicalUrl,
+    });
 
     // 5. Dynamic Page-Level Structured Data + BreadcrumbList JSON-LD
     const scriptId = 'page-specific-jsonld';
@@ -154,12 +177,27 @@ export function SEO({
 
     const graphItems: Record<string, unknown>[] = [];
     if (structuredData) {
-      graphItems.push(structuredData);
+      if (Array.isArray(structuredData['@graph'])) {
+        graphItems.push(...(structuredData['@graph'] as Record<string, unknown>[]));
+      } else {
+        const rest = { ...structuredData };
+        delete rest['@context'];
+        graphItems.push(rest);
+      }
     }
 
-    if (normalizedPath !== '/' && ROUTE_LABELS[normalizedPath]) {
+    if (breadcrumbs && breadcrumbs.length > 0) {
       graphItems.push({
-        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((b, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: b.name,
+          item: `${canonicalOrigin}${b.path}`,
+        })),
+      });
+    } else if (normalizedPath !== '/' && ROUTE_LABELS[normalizedPath]) {
+      graphItems.push({
         '@type': 'BreadcrumbList',
         itemListElement: [
           {
@@ -185,14 +223,10 @@ export function SEO({
         scriptTag.type = 'application/ld+json';
         document.head.appendChild(scriptTag);
       }
-      scriptTag.text = JSON.stringify(
-        graphItems.length === 1
-          ? graphItems[0]
-          : {
-              '@context': 'https://schema.org',
-              '@graph': graphItems,
-            }
-      );
+      scriptTag.text = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': graphItems,
+      });
     } else if (scriptTag) {
       scriptTag.remove();
     }
@@ -205,6 +239,7 @@ export function SEO({
     imageAlt,
     type,
     noIndex,
+    breadcrumbs,
     structuredData,
     normalizedPath,
     canonicalOrigin,

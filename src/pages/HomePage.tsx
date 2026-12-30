@@ -12,86 +12,143 @@ import {
 } from '../constants/portfolio';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SEO } from '../components/SEO';
+import { FAQSection } from '../components/FAQSection';
+import {
+  SERVICE_OFFERINGS,
+  SERVICE_AREAS,
+  GLOBAL_FAQS,
+} from '../constants/services';
 
 export function HomePage() {
   const featuredProjects = PROJECTS.slice(0, 4);
   const recentRoles = EXPERIENCE.slice(0, 3);
+  const homeFaqs = GLOBAL_FAQS.slice(0, 6);
 
   return (
     <div>
       <SEO
-        title="Senior Full-Stack Software Engineer"
+        title="Full-Stack Software Engineer — Nepal & India"
         type="profile"
-        description="Senior Full-Stack Engineer with 5+ years shipping scalable Flutter, React 19, Tauri, and Node.js systems across mobile, desktop, and web."
+        description="Full-Stack Engineer building custom software, business websites, Flutter apps, and SEO-ready web systems for Birgunj, Nepal, and Bengaluru, India."
         keywords={[
           'Ayub Alam',
-          'Senior Software Engineer',
-          'Full-Stack Developer',
-          'Flutter Developer',
+          'Full-Stack Software Engineer',
+          'Custom Software Development Nepal',
+          'Software Developer Birgunj',
+          'Website Development Birgunj',
+          'Mobile App Developer Nepal',
+          'Flutter Developer Bengaluru',
           'React 19',
           'Tauri',
           'Node.js',
-          'SQLite',
-          'Distributed Systems',
-          'Bengaluru Software Engineer',
-          'Nepal Software Engineer',
+          'SEO Services Birgunj',
+          'IT Services Madhesh Pradesh',
         ]}
         structuredData={{
           '@context': 'https://schema.org',
-          '@type': 'ProfilePage',
-          name: 'Ayub Alam | Senior Full-Stack Software Engineer',
-          dateModified: '2026-12-20',
-          url: 'https://ayubalam.com.np/',
-          mainEntity: {
-            '@type': 'Person',
-            '@id': 'https://ayubalam.com.np/#person',
-            name: 'Ayub Alam',
-            alternateName: 'alamayub',
-            jobTitle: 'Senior Full-Stack Software Engineer',
-            url: 'https://ayubalam.com.np/',
-            email: 'mailto:alamayub85@gmail.com',
-            worksFor: {
-              '@type': 'Organization',
-              name: 'Independent (Freelance & Mentorship)',
+          '@graph': [
+            {
+              '@type': 'ProfilePage',
+              '@id': 'https://ayubalam.com.np/#profilepage',
+              name: 'Ayub Alam | Senior Full-Stack Software Engineer',
+              dateModified: '2026-12-30',
+              url: 'https://ayubalam.com.np/',
+              inLanguage: 'en',
+              isPartOf: { '@id': 'https://ayubalam.com.np/#website' },
+              mainEntity: { '@id': 'https://ayubalam.com.np/#person' },
             },
-            sameAs: [
-              'https://ayubalam.com.np/',
-              'https://ayub.pages.dev/',
-              'https://github.com/alamayub/',
-              'https://linkedin.com/in/alamayub/',
-              'https://x.com/alamayub85',
-              'https://instagram.com/imayubalam',
-            ],
-            address: {
-              '@type': 'PostalAddress',
-              addressLocality: 'Bengaluru',
-              addressCountry: 'IN',
+            {
+              '@type': 'Person',
+              '@id': 'https://ayubalam.com.np/#person',
+              name: 'Ayub Alam',
+              alternateName: 'alamayub',
+              jobTitle: 'Senior Full-Stack Software Engineer',
+              url: 'https://ayubalam.com.np/',
+              email: 'mailto:alamayub85@gmail.com',
+              image: 'https://ayubalam.com.np/og-image.png',
+              worksFor: {
+                '@type': 'Organization',
+                name: 'Independent (Freelance & Mentorship)',
+              },
+              sameAs: [
+                'https://ayubalam.com.np/',
+                'https://ayub.pages.dev/',
+                'https://github.com/alamayub/',
+                'https://linkedin.com/in/alamayub/',
+                'https://x.com/alamayub85',
+                'https://instagram.com/imayubalam',
+              ],
+              address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Bengaluru',
+                addressRegion: 'Karnataka',
+                addressCountry: 'IN',
+              },
+              alumniOf: [
+                {
+                  '@type': 'EducationalOrganization',
+                  name: 'Lovely Professional University',
+                },
+                {
+                  '@type': 'EducationalOrganization',
+                  name: 'National Infotech College, Birgunj, Parsa',
+                },
+                {
+                  '@type': 'EducationalOrganization',
+                  name: 'Shree Mangal Higher Secondary School, Bhisawa, Parsa, Nepal',
+                },
+              ],
+              knowsLanguage: ['English', 'Hindi', 'Nepali'],
+              knowsAbout: [
+                'Custom Software Development',
+                'Website Development',
+                'Full-Stack Development',
+                'Mobile App Development',
+                'Flutter',
+                'React 19',
+                'Tauri',
+                'Node.js',
+                'TypeScript',
+                'SQLite',
+                'Technical SEO',
+                'Distributed Systems',
+                'WebSockets',
+              ],
             },
-            alumniOf: [
-              {
-                '@type': 'EducationalOrganization',
-                name: 'Lovely Professional University',
-              },
-              {
-                '@type': 'EducationalOrganization',
-                name: 'National Infotech College, Birgunj, Parsa',
-              },
-              {
-                '@type': 'EducationalOrganization',
-                name: 'Shree Mangal Higher Secondary School, Bhisawa, Parsa, Nepal',
-              },
-            ],
-            knowsAbout: [
-              'Flutter',
-              'React 19',
-              'Tauri',
-              'Node.js',
-              'TypeScript',
-              'SQLite',
-              'Distributed Systems',
-              'WebSockets',
-            ],
-          },
+            {
+              '@type': 'ProfessionalService',
+              '@id': 'https://ayubalam.com.np/#service',
+              name: 'Ayub Alam — Software Engineering & IT Services',
+              url: 'https://ayubalam.com.np/services',
+              provider: { '@id': 'https://ayubalam.com.np/#person' },
+              email: 'mailto:alamayub85@gmail.com',
+              availableLanguage: ['English', 'Hindi', 'Nepali'],
+              areaServed: [
+                { '@type': 'City', name: 'Birgunj' },
+                { '@type': 'AdministrativeArea', name: 'Parsa' },
+                { '@type': 'AdministrativeArea', name: 'Madhesh Pradesh' },
+                { '@type': 'AdministrativeArea', name: 'Bara' },
+                { '@type': 'City', name: 'Janakpur' },
+                { '@type': 'City', name: 'Kathmandu' },
+                { '@type': 'City', name: 'Pokhara' },
+                { '@type': 'Country', name: 'Nepal' },
+                { '@type': 'City', name: 'Bengaluru' },
+                { '@type': 'AdministrativeArea', name: 'Karnataka' },
+                { '@type': 'Country', name: 'India' },
+              ],
+            },
+            {
+              '@type': 'FAQPage',
+              mainEntity: homeFaqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.answer,
+                },
+              })),
+            },
+          ],
         }}
       />
 
@@ -344,8 +401,91 @@ export function HomePage() {
         </div>
       </Section>
 
+      {/* Services & Service Areas (Minimal Hairline Band) */}
+      <Section id="services-preview" className="border-t border-zinc-200 dark:border-zinc-800">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">
+              Services
+            </p>
+            <h2
+              className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-zinc-900 dark:text-zinc-50"
+              style={{ textWrap: 'balance' }}
+            >
+              Custom software, websites, mobile apps &amp; SEO
+            </h2>
+          </div>
+          <Link
+            to="/services"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors shrink-0 self-start sm:self-auto"
+          >
+            <span>All services &amp; FAQs</span>
+            <ArrowRight
+              size={14}
+              aria-hidden="true"
+              className="group-hover:translate-x-0.5 transition-transform"
+            />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7 border-t border-zinc-200 dark:border-zinc-800 pt-8 mb-8">
+          {SERVICE_OFFERINGS.map((service, idx) => (
+            <Link
+              key={service.slug}
+              to={`/services/${service.slug}`}
+              className="group block space-y-1.5"
+            >
+              <p className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
+                0{idx + 1} · {service.kicker}
+              </p>
+              <h3 className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-50 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors tracking-tight">
+                {service.shortTitle}
+              </h3>
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">
+                {service.summary}
+              </p>
+            </Link>
+          ))}
+        </div>
+
+        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 pt-5 border-t border-zinc-100 dark:border-zinc-900 max-w-4xl leading-relaxed">
+          {SERVICE_AREAS.summary} Serving businesses in{' '}
+          <span className="text-zinc-800 dark:text-zinc-200 font-medium">
+            Birgunj, Parsa, Madhesh Pradesh (Madhesh Province), Narayani, Bara, Janakpur, Kathmandu, Pokhara
+          </span>{' '}
+          and{' '}
+          <span className="text-zinc-800 dark:text-zinc-200 font-medium">
+            Bengaluru (Bangalore), Karnataka, and across India
+          </span>
+          .
+        </p>
+      </Section>
+
       {/* Testimonials */}
       <Testimonials />
+
+      {/* AEO FAQ Preview */}
+      <Section id="home-faq" className="border-t border-zinc-200 dark:border-zinc-800">
+        <FAQSection
+          faqs={homeFaqs}
+          kicker="Questions & Answers"
+          title="Frequently asked questions"
+          subtitle="Quick facts about services, technologies, pricing approach, and working together across Nepal and India."
+        />
+        <div className="mt-6">
+          <Link
+            to="/services#faq"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
+          >
+            <span>Read all {GLOBAL_FAQS.length} FAQs</span>
+            <ArrowRight
+              size={14}
+              aria-hidden="true"
+              className="group-hover:translate-x-0.5 transition-transform"
+            />
+          </Link>
+        </div>
+      </Section>
 
       {/* Minimal Closing Band */}
       <Section id="cta" className="border-t border-zinc-200 dark:border-zinc-800">

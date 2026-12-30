@@ -1,7 +1,69 @@
+# Standard search & AI search visibility configuration for https://ayubalam.com.np
+# Public content is allowed for search engines and AI search/assistant discovery.
+# Private admin route is disallowed across all user-agents.
+
 User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin/
 
-# Primary Sitemap
+# Traditional search engines
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: Slurp
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+# AI search & live retrieval crawlers (ChatGPT Search, Perplexity)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+# AI model training & grounding tokens (explicitly allowed for AI discoverability)
+# Change Allow to Disallow below if you later decide to opt out of foundation model training.
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
 Sitemap: https://ayubalam.com.np/sitemap.xml
