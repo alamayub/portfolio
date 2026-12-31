@@ -46,20 +46,36 @@ export function EducationPage() {
           'National Infotech College Birgunj',
           'Shree Mangal Higher Secondary School Bhisawa',
           'B.Tech Computer Science',
-          'Google Cloud Certified',
+          'Google Cloud Platform Fundamentals',
           'freeCodeCamp Full Stack',
           'Simplilearn ReactJS',
           'The App Brewery Flutter',
         ]}
         structuredData={{
           '@context': 'https://schema.org',
-          '@type': 'ItemList',
-          name: 'Ayub Alam — Education & Certifications',
-          itemListElement: credentials.map((item, idx) => ({
-            '@type': 'ListItem',
-            position: idx + 1,
-            item,
-          })),
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              '@id': 'https://ayubalam.com.np/education#webpage',
+              url: 'https://ayubalam.com.np/education',
+              name: 'Education, Degrees & Certifications | Ayub Alam',
+              dateModified: '2026-12-31',
+              inLanguage: 'en',
+              isPartOf: { '@id': 'https://ayubalam.com.np/#website' },
+              mainEntity: { '@id': 'https://ayubalam.com.np/education#list' },
+            },
+            {
+              '@type': 'ItemList',
+              '@id': 'https://ayubalam.com.np/education#list',
+              name: 'Ayub Alam — Education & Certifications',
+              numberOfItems: credentials.length,
+              itemListElement: credentials.map((item, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                item,
+              })),
+            },
+          ],
         }}
       />
       <Education />

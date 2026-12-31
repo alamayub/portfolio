@@ -159,6 +159,34 @@ const AREA_SERVED = [
   { '@type': 'Country', name: 'India' },
 ];
 
+const WEBSITE_REF = { '@id': `${BASE_URL}/#website` };
+
+const personStub = {
+  '@type': 'Person',
+  '@id': `${BASE_URL}/#person`,
+  name: 'Ayub Alam',
+  jobTitle: 'Senior Full-Stack Software Engineer',
+  url: `${BASE_URL}/`,
+  sameAs: [
+    `${BASE_URL}/`,
+    'https://ayub.pages.dev/',
+    'https://github.com/alamayub/',
+    'https://linkedin.com/in/alamayub/',
+    'https://x.com/alamayub85',
+  ],
+};
+
+const websiteStub = {
+  '@type': 'WebSite',
+  '@id': `${BASE_URL}/#website`,
+  url: `${BASE_URL}/`,
+  sameAs: 'https://ayub.pages.dev/',
+  name: 'Ayub Alam',
+  alternateName: ['Ayub Alam Portfolio', 'ayubalam.com.np'],
+  inLanguage: 'en',
+  publisher: PERSON_REF,
+};
+
 const professionalServiceEntity = {
   '@type': 'ProfessionalService',
   '@id': `${BASE_URL}/#service`,
@@ -295,7 +323,8 @@ const routes = [
           '@id': `${BASE_URL}/#website`,
           url: `${BASE_URL}/`,
           sameAs: 'https://ayub.pages.dev/',
-          name: 'Ayub Alam Portfolio',
+          name: 'Ayub Alam',
+          alternateName: ['Ayub Alam Portfolio', 'ayubalam.com.np'],
           inLanguage: 'en',
           description:
             'Official engineering portfolio and software services website of Ayub Alam.',
@@ -308,7 +337,13 @@ const routes = [
           name: 'Full-Stack Software Engineer — Nepal & India | Ayub Alam',
           dateModified: DATE_MODIFIED,
           inLanguage: 'en',
-          isPartOf: { '@id': `${BASE_URL}/#website` },
+          isPartOf: WEBSITE_REF,
+          primaryImageOfPage: {
+            '@type': 'ImageObject',
+            url: OG_IMAGE,
+            width: 1200,
+            height: 630,
+          },
           mainEntity: PERSON_REF,
         },
       ],
@@ -334,6 +369,18 @@ const routes = [
             .join('')}
         </ul>
       </section>
+      <section class="mb-10 pt-8 border-t border-zinc-200 dark:border-zinc-800">
+        <h2 class="font-display text-2xl font-semibold mb-4">Recent Leadership &amp; Engineering Roles</h2>
+        <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <li><strong class="text-zinc-900 dark:text-zinc-100">Freelancer &amp; Mentor</strong> &mdash; Independent (Mar 2026 - Present)</li>
+          <li><strong class="text-zinc-900 dark:text-zinc-100">Senior Mobile App Developer</strong> &mdash; Collective Artists Network India (Jan 2026 - Feb 2026)</li>
+          <li><strong class="text-zinc-900 dark:text-zinc-100">Senior Software Engineer</strong> &mdash; Kidvento Education (Jun 2024 - Dec 2025)</li>
+        </ul>
+      </section>
+      <section class="mb-10 pt-8 border-t border-zinc-200 dark:border-zinc-800">
+        <h2 class="font-display text-2xl font-semibold mb-4">Technologies I Use</h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400">Dart, TypeScript, JavaScript, Python, PHP, SQL, HTML5, CSS3, Flutter, React Native, Tauri 2.0, React 19, Vue.js, Tailwind CSS, Node.js, Express.js, Socket.IO, Redis, PostgreSQL, SQLite, MongoDB, Firebase Firestore, Docker, AWS, GCP, Cloudflare Pages, GitHub Actions, Fastlane, Cursor AI, and Google AI Studio. <a href="/skills">View full stack</a>.</p>
+      </section>
       <section class="pt-8 border-t border-zinc-200 dark:border-zinc-800">
         <h2 class="font-display text-2xl font-semibold mb-4">Software, apps on demand, CRM, hosting &amp; support</h2>
         <ul class="space-y-3 text-sm text-zinc-600 dark:text-zinc-400 mb-5">
@@ -357,6 +404,18 @@ const routes = [
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
+        personStub,
+        websiteStub,
+        {
+          '@type': 'CollectionPage',
+          '@id': `${BASE_URL}/services#webpage`,
+          url: `${BASE_URL}/services`,
+          name: 'Software, Apps, CRM, Hosting & Support | Ayub Alam',
+          dateModified: DATE_MODIFIED,
+          inLanguage: 'en',
+          isPartOf: WEBSITE_REF,
+          mainEntity: { '@id': `${BASE_URL}/#service` },
+        },
         {
           ...professionalServiceEntity,
           description:
@@ -409,13 +468,34 @@ const routes = [
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
+        personStub,
+        websiteStub,
+        {
+          '@type': 'WebPage',
+          '@id': `${BASE_URL}/services/${service.slug}#webpage`,
+          url: `${BASE_URL}/services/${service.slug}`,
+          name: `${service.seoTitle} | Ayub Alam`,
+          dateModified: DATE_MODIFIED,
+          inLanguage: 'en',
+          isPartOf: WEBSITE_REF,
+          mainEntity: { '@id': `${BASE_URL}/services/${service.slug}#service` },
+        },
         {
           '@type': 'Service',
+          '@id': `${BASE_URL}/services/${service.slug}#service`,
           name: service.name,
           serviceType: service.serviceType,
+          category: service.kicker,
           url: `${BASE_URL}/services/${service.slug}`,
           description: service.metaDescription,
           provider: PERSON_REF,
+          mainEntityOfPage: { '@id': `${BASE_URL}/services/${service.slug}#webpage` },
+          availableChannel: {
+            '@type': 'ServiceChannel',
+            serviceUrl: `${BASE_URL}/contact`,
+            availableLanguage: ['English', 'Hindi', 'Nepali'],
+          },
+          serviceOutput: service.deliverables.slice(0, 4),
           areaServed: [
             { '@type': 'City', name: 'Birgunj' },
             { '@type': 'AdministrativeArea', name: 'Parsa' },
@@ -480,8 +560,21 @@ const routes = [
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
+        personStub,
+        websiteStub,
+        {
+          '@type': 'CollectionPage',
+          '@id': `${BASE_URL}/projects#webpage`,
+          url: `${BASE_URL}/projects`,
+          name: 'Featured Projects & Software Architecture | Ayub Alam',
+          dateModified: DATE_MODIFIED,
+          inLanguage: 'en',
+          isPartOf: WEBSITE_REF,
+          mainEntity: { '@id': `${BASE_URL}/projects#list` },
+        },
         {
           '@type': 'ItemList',
+          '@id': `${BASE_URL}/projects#list`,
           name: 'Featured Software Engineering Projects by Ayub Alam',
           numberOfItems: projects.length,
           itemListElement: projects.map((p, idx) => ({
@@ -529,6 +622,18 @@ const routes = [
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
+        personStub,
+        websiteStub,
+        {
+          '@type': 'ProfilePage',
+          '@id': `${BASE_URL}/experience#webpage`,
+          url: `${BASE_URL}/experience`,
+          name: 'Professional Experience & Leadership | Ayub Alam',
+          dateModified: DATE_MODIFIED,
+          inLanguage: 'en',
+          isPartOf: WEBSITE_REF,
+          mainEntity: PERSON_REF,
+        },
         {
           '@type': 'ItemList',
           name: 'Ayub Alam — Professional Experience & Engineering Roles',
@@ -540,7 +645,7 @@ const routes = [
               item: {
                 '@type': 'EmployeeRole',
                 roleName: 'Freelancer & Mentor',
-                memberOf: { '@type': 'Organization', name: 'Independent' },
+                memberOf: { '@type': 'Organization', name: 'Independent', location: 'Bengaluru, India / Remote' },
               },
             },
             {
@@ -549,7 +654,7 @@ const routes = [
               item: {
                 '@type': 'EmployeeRole',
                 roleName: 'Senior Mobile App Developer',
-                memberOf: { '@type': 'Organization', name: 'Collective Artists Network India' },
+                memberOf: { '@type': 'Organization', name: 'Collective Artists Network India', location: 'Bengaluru, India' },
               },
             },
             {
@@ -558,7 +663,7 @@ const routes = [
               item: {
                 '@type': 'EmployeeRole',
                 roleName: 'Senior Software Engineer',
-                memberOf: { '@type': 'Organization', name: 'Kidvento Education' },
+                memberOf: { '@type': 'Organization', name: 'Kidvento Education', location: 'Bengaluru, India' },
               },
             },
             {
@@ -567,7 +672,7 @@ const routes = [
               item: {
                 '@type': 'EmployeeRole',
                 roleName: 'Mobile Developer (Flutter)',
-                memberOf: { '@type': 'Organization', name: 'Kidvento Education' },
+                memberOf: { '@type': 'Organization', name: 'Kidvento Education', location: 'Bengaluru, India' },
               },
             },
             {
@@ -576,7 +681,7 @@ const routes = [
               item: {
                 '@type': 'EmployeeRole',
                 roleName: 'Associate Software Engineer',
-                memberOf: { '@type': 'Organization', name: 'Agram Infotech' },
+                memberOf: { '@type': 'Organization', name: 'Agram Infotech', location: 'Birgunj, Nepal' },
               },
             },
           ],
@@ -616,11 +721,23 @@ const routes = [
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
+        personEntity,
+        websiteStub,
         {
           '@type': 'AboutPage',
-          name: 'About Ayub Alam - Engineering Philosophy & Leadership',
+          '@id': `${BASE_URL}/about#webpage`,
+          name: 'About Ayub Alam — Engineering Philosophy & Leadership',
           url: `${BASE_URL}/about`,
-          mainEntity: personEntity,
+          dateModified: DATE_MODIFIED,
+          inLanguage: 'en',
+          isPartOf: WEBSITE_REF,
+          primaryImageOfPage: {
+            '@type': 'ImageObject',
+            url: OG_IMAGE,
+            width: 1200,
+            height: 630,
+          },
+          mainEntity: PERSON_REF,
         },
         breadcrumb('About', '/about'),
       ],
@@ -628,30 +745,61 @@ const routes = [
     bodyHtml: wrapPage(`
       <h1 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight mb-3">About Me</h1>
       <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mb-6 max-w-2xl">Senior Full-Stack Software Engineer based in Bengaluru, India with 5+ years shipping scalable mobile, desktop, and web applications. Bridging high-level distributed systems architecture with resilient client applications.</p>
-      <h2 class="font-display text-2xl font-semibold mb-3">Engineering Principles</h2>
-      <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
-        <li><strong class="text-zinc-900 dark:text-zinc-100">Pragmatic Architecture:</strong> Favor clear, maintainable abstractions tailored to real constraints.</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">Zero-Latency Mindset:</strong> Engineer responsive client rendering and low-latency APIs.</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">Resilience by Default:</strong> Offline-first sync, clean error recovery, and strict type safety.</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">Velocity Through Rigor:</strong> Automated CI/CD, linting, and code reviews that speed up safe delivery.</li>
-      </ul>
+      <section class="mb-8">
+        <h2 class="font-display text-2xl font-semibold mb-3">Engineering Principles</h2>
+        <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <li><strong class="text-zinc-900 dark:text-zinc-100">Pragmatic Architecture:</strong> Favor clear, maintainable abstractions tailored to real constraints.</li>
+          <li><strong class="text-zinc-900 dark:text-zinc-100">Zero-Latency Mindset:</strong> Engineer responsive client rendering and low-latency APIs.</li>
+          <li><strong class="text-zinc-900 dark:text-zinc-100">Resilience by Default:</strong> Offline-first sync, clean error recovery, and strict type safety.</li>
+          <li><strong class="text-zinc-900 dark:text-zinc-100">Velocity Through Rigor:</strong> Automated CI/CD, linting, and code reviews that speed up safe delivery.</li>
+        </ul>
+      </section>
+      <section class="mb-8">
+        <h2 class="font-display text-2xl font-semibold mb-3">Core Focus Areas</h2>
+        <ul class="space-y-1 text-sm text-zinc-600 dark:text-zinc-400">
+          <li>Clean &amp; Domain-Driven Architecture</li>
+          <li>Offline-First Distributed Sync</li>
+          <li>Cross-Platform Systems (Flutter &amp; Tauri)</li>
+          <li>High-Concurrency Real-Time WebSockets</li>
+          <li>AI Agent Orchestration &amp; LLM Workflows</li>
+          <li>Performance Profiling &amp; Latency Optimization</li>
+        </ul>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">Languages</h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400">English (Fluent) &middot; Hindi (Fluent) &middot; Nepali (Native)</p>
+      </section>
     `),
   },
   {
     outFile: 'skills.html',
     routePath: '/skills',
     type: 'website',
-    title: 'Technical Arsenal & Skills | Ayub Alam',
+    title: 'Skills & Tech Stack — Flutter, React & Node | Ayub Alam',
     description:
-      "Explore Ayub Alam's engineering toolkit across Flutter, React 19, Tauri, Node.js, TypeScript, WebSockets, SQLite, and AI developer workflows.",
+      "Explore Ayub Alam's engineering stack across Flutter, React 19, Tauri, Node.js, TypeScript, SQLite, PostgreSQL, Docker, and AI developer workflows.",
     keywords:
-      'Flutter Developer Skills, React 19 Engineer, Tauri Architecture, Node.js Backend, TypeScript, WebSockets, SQLite, AI Developer Tools, Ayub Alam Skills',
+      'Flutter Developer Skills, React 19 Engineer, Tauri Architecture, Node.js Backend, TypeScript, WebSockets, SQLite Drift, PostgreSQL, Cloudflare Pages, AI Developer Tools, Cursor AI IDE, Google AI Studio, GitHub Copilot',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
+        personStub,
+        websiteStub,
+        {
+          '@type': 'CollectionPage',
+          '@id': `${BASE_URL}/skills#webpage`,
+          url: `${BASE_URL}/skills`,
+          name: 'Skills & Tech Stack — Flutter, React & Node | Ayub Alam',
+          dateModified: DATE_MODIFIED,
+          inLanguage: 'en',
+          isPartOf: WEBSITE_REF,
+          mainEntity: { '@id': `${BASE_URL}/skills#list` },
+        },
         {
           '@type': 'ItemList',
-          name: 'Ayub Alam - Technical Stack & Engineering Competencies',
+          '@id': `${BASE_URL}/skills#list`,
+          name: 'Ayub Alam — Technical Stack & Engineering Competencies',
+          numberOfItems: 8,
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'AI Developer Tools (Cursor AI, Claude, Google AI Studio, GitHub Copilot, Antigravity, Bolt.new, Gemini API)' },
             { '@type': 'ListItem', position: 2, name: 'Languages (Dart, TypeScript, JavaScript ES6+, Python, PHP, SQL, HTML5, CSS3)' },
@@ -668,17 +816,17 @@ const routes = [
     },
     bodyHtml: wrapPage(`
       <h1 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight mb-3">Skills &amp; Stack</h1>
-      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mb-6 max-w-2xl">Core computer science foundations, production frameworks, testing, store release workflows, and AI-augmented developer tooling.</p>
-      <ul class="space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
-        <li><strong class="text-zinc-900 dark:text-zinc-100">AI Developer Tools &amp; Agents:</strong> Cursor, Claude, Google AI Studio, GitHub Copilot, Gemini API</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">Languages:</strong> Dart, TypeScript, JavaScript (ES6+), Python, PHP, SQL, HTML5, CSS3</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">Mobile &amp; Desktop:</strong> Flutter, React Native, Tauri 2.0, Riverpod, Provider, BLoC, SQLite / Drift</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">Frontend Engineering:</strong> React 19, Vue.js (2 &amp; 3), Tailwind CSS, Vuetify, Redux Toolkit, Vuex, Vite</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">Backend &amp; Real-Time:</strong> Node.js, Express.js, REST APIs, Socket.IO, WebSockets, Firebase Cloud Functions, Firebase RTDB, Redis</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">Cloud &amp; Databases:</strong> PostgreSQL, MySQL, SQLite, MongoDB, Cloudflare D1/R2, Firebase, Firestore, AWS, GCP, Docker</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">Testing &amp; Quality:</strong> Flutter Test, Jest, Unit Testing, Integration Testing, Code Reviews</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">DevOps, Releases &amp; Practices:</strong> GitHub Actions, Fastlane, Cloudflare Pages, Firebase Hosting, Play Store, App Store, TestFlight, App Signing, Provisioning Profiles, Agile, System Design</li>
-      </ul>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mb-8 max-w-2xl">Core computer science foundations, production frameworks, testing, store release workflows, and AI-augmented developer tooling.</p>
+      <div class="space-y-6 text-sm text-zinc-600 dark:text-zinc-400">
+        <section><h2 class="font-display text-lg font-semibold text-zinc-900 dark:text-zinc-50 mb-1">AI Developer Tools &amp; Agents</h2><p>Cursor AI, Claude 3.7, Google AI Studio, GitHub Copilot, Antigravity Agent, Bolt.new, Gemini API</p></section>
+        <section><h2 class="font-display text-lg font-semibold text-zinc-900 dark:text-zinc-50 mb-1">Languages</h2><p>Dart, TypeScript, JavaScript (ES6+), Python, PHP, SQL, HTML5, CSS3</p></section>
+        <section><h2 class="font-display text-lg font-semibold text-zinc-900 dark:text-zinc-50 mb-1">Mobile &amp; Desktop</h2><p>Flutter, React Native, Tauri 2.0, Riverpod, Provider, BLoC Architecture, SQLite / Drift, Adaptive Layouts</p></section>
+        <section><h2 class="font-display text-lg font-semibold text-zinc-900 dark:text-zinc-50 mb-1">Frontend Engineering</h2><p>React 19, Vue.js (2 &amp; 3), Tailwind CSS, Vuetify, Redux Toolkit, Vuex, Framer Motion, Vite</p></section>
+        <section><h2 class="font-display text-lg font-semibold text-zinc-900 dark:text-zinc-50 mb-1">Backend &amp; Real-Time</h2><p>Node.js, Express.js, REST APIs, Socket.IO, WebSockets, Firebase Cloud Functions, Firebase RTDB, Redis Caching</p></section>
+        <section><h2 class="font-display text-lg font-semibold text-zinc-900 dark:text-zinc-50 mb-1">Cloud &amp; Databases</h2><p>PostgreSQL, MySQL, SQLite, MongoDB, Cloudflare D1/R2, Firebase Firestore, AWS, GCP, Docker</p></section>
+        <section><h2 class="font-display text-lg font-semibold text-zinc-900 dark:text-zinc-50 mb-1">Testing &amp; Quality</h2><p>Flutter Test, Jest, Unit Testing, Integration Testing, Code Reviews</p></section>
+        <section><h2 class="font-display text-lg font-semibold text-zinc-900 dark:text-zinc-50 mb-1">DevOps, Releases &amp; Practices</h2><p>GitHub Actions CI/CD, Fastlane, Cloudflare Pages, Firebase Hosting, Render, DigitalOcean, Play Store, App Store, TestFlight, App Signing, Provisioning Profiles, Agile &amp; System Design</p></section>
+      </div>
     `),
   },
   {
@@ -693,9 +841,23 @@ const routes = [
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
+        personStub,
+        websiteStub,
+        {
+          '@type': 'WebPage',
+          '@id': `${BASE_URL}/education#webpage`,
+          url: `${BASE_URL}/education`,
+          name: 'Education, Degrees & Certifications | Ayub Alam',
+          dateModified: DATE_MODIFIED,
+          inLanguage: 'en',
+          isPartOf: WEBSITE_REF,
+          mainEntity: { '@id': `${BASE_URL}/education#list` },
+        },
         {
           '@type': 'ItemList',
+          '@id': `${BASE_URL}/education#list`,
           name: 'Ayub Alam — Education & Certifications',
+          numberOfItems: 6,
           itemListElement: [
             { '@type': 'ListItem', position: 1, item: { '@type': 'EducationalOccupationalCredential', name: 'Bachelor of Technology (B.Tech) in Computer Science and Engineering', recognizedBy: { '@type': 'EducationalOrganization', name: 'Lovely Professional University' } } },
             { '@type': 'ListItem', position: 2, item: { '@type': 'EducationalOccupationalCredential', name: 'Higher Secondary (+2 / 12th) in Computer Science', recognizedBy: { '@type': 'EducationalOrganization', name: 'National Infotech College, Birgunj, Parsa' } } },
@@ -738,31 +900,46 @@ const routes = [
     outFile: 'contact.html',
     routePath: '/contact',
     type: 'website',
-    title: 'Get In Touch & Consulting Services | Ayub Alam',
+    title: 'Contact & Software Consulting — Nepal & India | Ayub Alam',
     description:
-      'Contact Ayub Alam for full-stack software engineering, Flutter or React architecture consulting, mentorship, and product development.',
+      'Hire Ayub Alam for custom software, website development, Flutter apps, SEO, and IT consulting across Birgunj, Parsa, Nepal, and Bengaluru, India.',
     keywords:
-      'Contact Ayub Alam, Hire Senior Software Engineer, Flutter Consultant, React Architecture Consulting, Bengaluru Software Engineer, Freelance Full-Stack Developer',
+      'Contact Ayub Alam, Hire Software Developer Nepal, Hire Web Developer Birgunj, Custom Software Development Nepal, Flutter Consultant Bengaluru, SEO Services Birgunj, Freelance Full-Stack Developer India',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
+        websiteStub,
         {
           '@type': 'ContactPage',
-          name: 'Contact Ayub Alam - Engineering Consulting & Inquiries',
+          '@id': `${BASE_URL}/contact#webpage`,
+          name: 'Contact Ayub Alam — Software Engineering & IT Consulting',
           url: `${BASE_URL}/contact`,
-          mainEntity: {
-            '@type': 'Person',
-            '@id': `${BASE_URL}/#person`,
-            name: 'Ayub Alam',
-            email: 'mailto:alamayub85@gmail.com',
+          dateModified: DATE_MODIFIED,
+          inLanguage: 'en',
+          isPartOf: WEBSITE_REF,
+          mainEntity: PERSON_REF,
+        },
+        {
+          '@type': 'Person',
+          '@id': `${BASE_URL}/#person`,
+          name: 'Ayub Alam',
+          jobTitle: 'Senior Full-Stack Software Engineer',
+          url: `${BASE_URL}/`,
+          email: 'mailto:alamayub85@gmail.com',
+          telephone: '+91-7483334286',
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Bengaluru',
+            addressRegion: 'Karnataka',
+            addressCountry: 'IN',
+          },
+          contactPoint: {
+            '@type': 'ContactPoint',
+            contactType: 'engineering consulting',
+            email: 'alamayub85@gmail.com',
             telephone: '+91-7483334286',
-            contactPoint: {
-              '@type': 'ContactPoint',
-              contactType: 'engineering consulting',
-              email: 'alamayub85@gmail.com',
-              telephone: '+91-7483334286',
-              availableLanguage: ['English', 'Hindi', 'Nepali'],
-            },
+            availableLanguage: ['English', 'Hindi', 'Nepali'],
+            areaServed: ['NP', 'IN'],
           },
         },
         breadcrumb('Contact', '/contact'),
@@ -770,15 +947,27 @@ const routes = [
     },
     bodyHtml: wrapPage(`
       <h1 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight mb-3">Contact Ayub Alam</h1>
-      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mb-6 max-w-2xl">Available for freelance engineering, architecture reviews, technical mentorship, and full-stack product builds across mobile, desktop, and web.</p>
-      <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
-        <li>Email: <a href="mailto:alamayub85@gmail.com">alamayub85@gmail.com</a></li>
-        <li>Phone: <a href="tel:+917483334286">+91 7483334286</a></li>
-        <li>Languages: English (Fluent), Hindi (Fluent), Nepali (Native)</li>
-        <li>GitHub: <a href="https://github.com/alamayub/">github.com/alamayub</a></li>
-        <li>LinkedIn: <a href="https://linkedin.com/in/alamayub/">linkedin.com/in/alamayub</a></li>
-        <li>X (Twitter): <a href="https://x.com/alamayub85">x.com/alamayub85</a></li>
-      </ul>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mb-8 max-w-2xl">Available for freelance engineering, architecture reviews, technical mentorship, and full-stack product builds across mobile, desktop, and web.</p>
+      <section class="mb-8">
+        <h2 class="font-display text-xl font-semibold mb-3">Direct Contact</h2>
+        <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <li>Email: <a href="mailto:alamayub85@gmail.com">alamayub85@gmail.com</a></li>
+          <li>Phone: <a href="tel:+917483334286">+91 7483334286</a></li>
+          <li>Languages: English (Fluent), Hindi (Fluent), Nepali (Native)</li>
+        </ul>
+      </section>
+      <section class="mb-8">
+        <h2 class="font-display text-xl font-semibold mb-3">Profiles</h2>
+        <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <li>GitHub: <a href="https://github.com/alamayub/">github.com/alamayub</a></li>
+          <li>LinkedIn: <a href="https://linkedin.com/in/alamayub/">linkedin.com/in/alamayub</a></li>
+          <li>X (Twitter): <a href="https://x.com/alamayub85">x.com/alamayub85</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2 class="font-display text-xl font-semibold mb-3">Availability</h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400">Available for remote collaboration worldwide on custom software, websites, Flutter mobile apps, cloud deployment, and ongoing technical support.</p>
+      </section>
     `),
   },
   {
@@ -860,6 +1049,8 @@ function replaceOrInsertHeadMeta(html, route) {
       .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/>\s*/i, '')
       .replace(/<link\s+rel="alternate"\s+hreflang="en"\s+href="[^"]*"\s*\/>\s*/i, '')
       .replace(/<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/>\s*/i, '')
+      .replace(/<meta\s+name="geo\.region"\s+content="[^"]*"\s*\/>\s*/i, '')
+      .replace(/<meta\s+name="geo\.placename"\s+content="[^"]*"\s*\/>\s*/i, '')
       .replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/i, '');
   } else {
     out = out
@@ -880,6 +1071,17 @@ function replaceOrInsertHeadMeta(html, route) {
         `<script type="application/ld+json">${JSON.stringify(route.jsonLd)}</script>`
       );
   }
+
+  const imageAlt = `${route.title.replace(/\s*\|\s*Ayub Alam$/, '')} — Ayub Alam`;
+  out = out
+    .replace(
+      /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>/i,
+      `<meta property="og:image:alt" content="${esc(imageAlt)}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/>/i,
+      `<meta name="twitter:image:alt" content="${esc(imageAlt)}" />`
+    );
 
   if (route.type !== 'profile') {
     out = out
@@ -902,3 +1104,32 @@ for (const route of routes) {
   fs.writeFileSync(outPath, html, 'utf8');
   console.log(`prerendered ${route.outFile} -> ${BASE_URL}${route.routePath}`);
 }
+
+// Keep sitemap.xml 100% synced with prerendered public routes
+const priorityFor = (p) => {
+  if (p === '/') return { changefreq: 'weekly', priority: '1.0', image: true };
+  if (p === '/services') return { changefreq: 'weekly', priority: '0.95', image: true };
+  if (p === '/projects') return { changefreq: 'weekly', priority: '0.9', image: true };
+  if (p.startsWith('/services/')) return { changefreq: 'monthly', priority: '0.9', image: false };
+  if (p === '/contact') return { changefreq: 'monthly', priority: '0.85', image: false };
+  return { changefreq: 'monthly', priority: '0.8', image: false };
+};
+
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${routes
+  .filter((r) => !r.noIndex)
+  .map((r) => {
+    const meta = priorityFor(r.routePath);
+    const imgBlock = meta.image
+      ? `\n    <image:image>\n      <image:loc>${OG_IMAGE}</image:loc>\n      <image:title>${esc(r.title)}</image:title>\n    </image:image>`
+      : '';
+    return `  <url>\n    <loc>${BASE_URL}${r.routePath}</loc>\n    <lastmod>${DATE_MODIFIED}</lastmod>\n    <changefreq>${meta.changefreq}</changefreq>\n    <priority>${meta.priority}</priority>${imgBlock}\n  </url>`;
+  })
+  .join('\n')}
+</urlset>
+`;
+
+fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
+console.log('generated dist/sitemap.xml');

@@ -48,13 +48,31 @@ export function HomePage() {
           '@context': 'https://schema.org',
           '@graph': [
             {
+              '@type': 'WebSite',
+              '@id': 'https://ayubalam.com.np/#website',
+              url: 'https://ayubalam.com.np/',
+              sameAs: 'https://ayub.pages.dev/',
+              name: 'Ayub Alam',
+              alternateName: ['Ayub Alam Portfolio', 'ayubalam.com.np'],
+              inLanguage: 'en',
+              description:
+                'Official engineering portfolio and software services website of Ayub Alam.',
+              publisher: { '@id': 'https://ayubalam.com.np/#person' },
+            },
+            {
               '@type': 'ProfilePage',
               '@id': 'https://ayubalam.com.np/#profilepage',
               name: 'Ayub Alam | Senior Full-Stack Software Engineer',
-              dateModified: '2026-12-30',
+              dateModified: '2026-12-31',
               url: 'https://ayubalam.com.np/',
               inLanguage: 'en',
               isPartOf: { '@id': 'https://ayubalam.com.np/#website' },
+              primaryImageOfPage: {
+                '@type': 'ImageObject',
+                url: 'https://ayubalam.com.np/og-image.png',
+                width: 1200,
+                height: 630,
+              },
               mainEntity: { '@id': 'https://ayubalam.com.np/#person' },
             },
             {

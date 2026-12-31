@@ -49,12 +49,20 @@ const ROUTE_LABELS: Record<string, string> = {
   '/contact': 'Contact',
 };
 
+function inferImageMimeType(url: string): string {
+  const clean = url.split('?')[0].toLowerCase();
+  if (clean.endsWith('.jpg') || clean.endsWith('.jpeg')) return 'image/jpeg';
+  if (clean.endsWith('.webp')) return 'image/webp';
+  if (clean.endsWith('.svg')) return 'image/svg+xml';
+  return 'image/png';
+}
+
 export function SEO({
   title,
   description = DEFAULT_DESC,
   keywords = DEFAULT_KEYWORDS,
   image,
-  imageAlt = 'Ayub Alam - Senior Full-Stack Software Engineer',
+  imageAlt,
   type = 'website',
   noIndex = false,
   breadcrumbs,
@@ -62,6 +70,8 @@ export function SEO({
 }: SEOProps) {
   const { pathname } = useLocation();
   const fullTitle = title ? `${title} | Ayub Alam` : DEFAULT_TITLE;
+  const resolvedImageAlt =
+    imageAlt || `${title ? `${title} — ` : ''}Ayub Alam, Senior Full-Stack Software Engineer`;
 
   const runtimeOrigin =
     typeof window !== 'undefined' && window.location.origin
@@ -76,6 +86,7 @@ export function SEO({
   const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
   const canonicalUrl = `${canonicalOrigin}${normalizedPath}`;
   const resolvedImage = image || `${canonicalOrigin}/og-image.png`;
+  const resolvedImageType = inferImageMimeType(resolvedImage);
 
   useEffect(() => {
     document.documentElement.lang = 'en';
@@ -98,13 +109,28 @@ export function SEO({
 
     // 1. Standard Search Meta
     setMeta('name', 'description', description);
-    setMeta('name', 'keywords', keywords.join(', '));
+    setMeta('name', 'author', 'Ayub Alam');
+    setMeta('name', 'referrer', 'strict-origin-when-cross-origin');
+    if (keywords.length > 0 && !noIndex) {
+      setMeta('name', 'keywords', keywords.join(', '));
+    } else {
+      removeMeta('name', 'keywords');
+    }
+
     const robotsValue = noIndex
       ? 'noindex, nofollow'
       : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     setMeta('name', 'robots', robotsValue);
     setMeta('name', 'googlebot', robotsValue);
     setMeta('name', 'bingbot', robotsValue);
+
+    if (!noIndex) {
+      setMeta('name', 'geo.region', 'IN-KA');
+      setMeta('name', 'geo.placename', 'Bengaluru, Karnataka, India');
+    } else {
+      removeMeta('name', 'geo.region');
+      removeMeta('name', 'geo.placename');
+    }
 
     // 2. Open Graph (LinkedIn, Facebook, Slack, Discord, iMessage)
     setMeta('property', 'og:title', fullTitle);
@@ -113,11 +139,11 @@ export function SEO({
     setMeta('property', 'og:type', type);
     setMeta('property', 'og:image', resolvedImage);
     setMeta('property', 'og:image:secure_url', resolvedImage);
-    setMeta('property', 'og:image:type', 'image/png');
+    setMeta('property', 'og:image:type', resolvedImageType);
     setMeta('property', 'og:image:width', '1200');
     setMeta('property', 'og:image:height', '630');
-    setMeta('property', 'og:image:alt', imageAlt);
-    setMeta('property', 'og:site_name', 'Ayub Alam Portfolio');
+    setMeta('property', 'og:image:alt', resolvedImageAlt);
+    setMeta('property', 'og:site_name', 'Ayub Alam');
     setMeta('property', 'og:locale', 'en_US');
 
     if (type === 'profile') {
@@ -136,7 +162,7 @@ export function SEO({
     setMeta('name', 'twitter:description', description);
     setMeta('name', 'twitter:url', canonicalUrl);
     setMeta('name', 'twitter:image', resolvedImage);
-    setMeta('name', 'twitter:image:alt', imageAlt);
+    setMeta('name', 'twitter:image:alt', resolvedImageAlt);
     setMeta('name', 'twitter:site', '@alamayub85');
     setMeta('name', 'twitter:creator', '@alamayub85');
 
@@ -184,6 +210,45 @@ export function SEO({
         delete rest['@context'];
         graphItems.push(rest);
       }
+    }
+
+    // Ensure #person and #website nodes are resolvable on standalone page graphs
+    const hasPersonNode = graphItems.some(
+      (item) => item['@type'] === 'Person' && item['@id'] === `${PRIMARY_ORIGIN}/#person`
+    );
+    const referencesPerson =
+      !hasPersonNode && JSON.stringify(graphItems).includes(`${PRIMARY_ORIGIN}/#person`);
+    if (referencesPerson) {
+      graphItems.unshift({
+        '@type': 'Person',
+        '@id': `${PRIMARY_ORIGIN}/#person`,
+        name: 'Ayub Alam',
+        jobTitle: 'Senior Full-Stack Software Engineer',
+        url: `${PRIMARY_ORIGIN}/`,
+        sameAs: [
+          `${PRIMARY_ORIGIN}/`,
+          'https://ayub.pages.dev/',
+          'https://github.com/alamayub/',
+          'https://linkedin.com/in/alamayub/',
+          'https://x.com/alamayub85',
+        ],
+      });
+    }
+
+    const hasWebsiteNode = graphItems.some(
+      (item) => item['@type'] === 'WebSite' && item['@id'] === `${PRIMARY_ORIGIN}/#website`
+    );
+    const referencesWebsite =
+      !hasWebsiteNode && JSON.stringify(graphItems).includes(`${PRIMARY_ORIGIN}/#website`);
+    if (referencesWebsite) {
+      graphItems.unshift({
+        '@type': 'WebSite',
+        '@id': `${PRIMARY_ORIGIN}/#website`,
+        url: `${PRIMARY_ORIGIN}/`,
+        name: 'Ayub Alam',
+        inLanguage: 'en',
+        publisher: { '@id': `${PRIMARY_ORIGIN}/#person` },
+      });
     }
 
     if (breadcrumbs && breadcrumbs.length > 0) {
@@ -236,7 +301,8 @@ export function SEO({
     canonicalUrl,
     keywords,
     resolvedImage,
-    imageAlt,
+    resolvedImageType,
+    resolvedImageAlt,
     type,
     noIndex,
     breadcrumbs,

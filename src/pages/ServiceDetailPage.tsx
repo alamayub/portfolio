@@ -34,12 +34,31 @@ export function ServiceDetailPage() {
           '@context': 'https://schema.org',
           '@graph': [
             {
+              '@type': 'WebPage',
+              '@id': `https://ayubalam.com.np/services/${service.slug}#webpage`,
+              url: `https://ayubalam.com.np/services/${service.slug}`,
+              name: `${service.seoTitle} | Ayub Alam`,
+              dateModified: '2026-12-31',
+              inLanguage: 'en',
+              isPartOf: { '@id': 'https://ayubalam.com.np/#website' },
+              mainEntity: { '@id': `https://ayubalam.com.np/services/${service.slug}#service` },
+            },
+            {
               '@type': 'Service',
+              '@id': `https://ayubalam.com.np/services/${service.slug}#service`,
               name: service.name,
               serviceType: service.serviceType,
+              category: service.kicker,
               url: `https://ayubalam.com.np/services/${service.slug}`,
               description: service.metaDescription,
               provider: { '@id': 'https://ayubalam.com.np/#person' },
+              mainEntityOfPage: { '@id': `https://ayubalam.com.np/services/${service.slug}#webpage` },
+              availableChannel: {
+                '@type': 'ServiceChannel',
+                serviceUrl: 'https://ayubalam.com.np/contact',
+                availableLanguage: ['English', 'Hindi', 'Nepali'],
+              },
+              serviceOutput: service.deliverables.slice(0, 4),
               areaServed: [
                 { '@type': 'City', name: 'Birgunj' },
                 { '@type': 'AdministrativeArea', name: 'Parsa' },

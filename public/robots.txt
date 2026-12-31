@@ -33,7 +33,12 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 
-# AI search & live retrieval crawlers (ChatGPT Search, Perplexity)
+User-agent: YandexBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+# AI search & live retrieval crawlers (ChatGPT Search, Perplexity, Claude, Amazon)
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin
@@ -50,6 +55,21 @@ Disallow: /admin
 Disallow: /admin/
 
 User-agent: Perplexity-User
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: Amazonbot
 Allow: /
 Disallow: /admin
 Disallow: /admin/

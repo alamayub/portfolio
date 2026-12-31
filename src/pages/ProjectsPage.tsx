@@ -25,27 +25,46 @@ export function ProjectsPage() {
         ]}
         structuredData={{
           '@context': 'https://schema.org',
-          '@type': 'ItemList',
-          name: 'Featured Software Engineering Projects by Ayub Alam',
-          numberOfItems: PROJECTS.length,
-          itemListElement: PROJECTS.map((project, idx) => ({
-            '@type': 'ListItem',
-            position: idx + 1,
-            item: {
-              '@type': 'SoftwareApplication',
-              name: project.title,
-              operatingSystem: 'Web, Android, iOS, Desktop',
-              applicationCategory:
-                project.category === 'Professional'
-                  ? 'BusinessApplication'
-                  : 'EducationalApplication',
-              ...(project.live && project.live !== '#' ? { url: project.live } : {}),
-              description: project.description,
-              author: {
-                '@id': 'https://ayubalam.com.np/#person',
-              },
+          '@graph': [
+            {
+              '@type': 'CollectionPage',
+              '@id': 'https://ayubalam.com.np/projects#webpage',
+              url: 'https://ayubalam.com.np/projects',
+              name: 'Featured Projects & Software Architecture | Ayub Alam',
+              dateModified: '2026-12-31',
+              inLanguage: 'en',
+              isPartOf: { '@id': 'https://ayubalam.com.np/#website' },
+              mainEntity: { '@id': 'https://ayubalam.com.np/projects#list' },
             },
-          })),
+            {
+              '@type': 'ItemList',
+              '@id': 'https://ayubalam.com.np/projects#list',
+              name: 'Featured Software Engineering Projects by Ayub Alam',
+              numberOfItems: PROJECTS.length,
+              itemListElement: PROJECTS.map((project, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                item: {
+                  '@type': 'SoftwareApplication',
+                  name: project.title,
+                  operatingSystem: 'Web, Android, iOS, Desktop',
+                  applicationCategory:
+                    project.category === 'Professional'
+                      ? 'BusinessApplication'
+                      : 'EducationalApplication',
+                  ...(project.live && project.live !== '#' ? { url: project.live } : {}),
+                  ...(project.image && project.image.startsWith('https://')
+                    ? { image: project.image }
+                    : {}),
+                  keywords: project.tech.join(', '),
+                  description: project.description,
+                  author: {
+                    '@id': 'https://ayubalam.com.np/#person',
+                  },
+                },
+              })),
+            },
+          ],
         }}
       />
       <Projects />

@@ -21,22 +21,37 @@ export function ExperiencePage() {
         ]}
         structuredData={{
           '@context': 'https://schema.org',
-          '@type': 'ItemList',
-          name: 'Ayub Alam — Professional Experience & Engineering Roles',
-          numberOfItems: EXPERIENCE.length,
-          itemListElement: EXPERIENCE.map((exp, idx) => ({
-            '@type': 'ListItem',
-            position: idx + 1,
-            item: {
-              '@type': 'EmployeeRole',
-              roleName: exp.role,
-              description: exp.desc,
-              memberOf: {
-                '@type': 'Organization',
-                name: exp.company,
-              },
+          '@graph': [
+            {
+              '@type': 'ProfilePage',
+              '@id': 'https://ayubalam.com.np/experience#webpage',
+              url: 'https://ayubalam.com.np/experience',
+              name: 'Professional Experience & Leadership | Ayub Alam',
+              dateModified: '2026-12-31',
+              inLanguage: 'en',
+              isPartOf: { '@id': 'https://ayubalam.com.np/#website' },
+              mainEntity: { '@id': 'https://ayubalam.com.np/#person' },
             },
-          })),
+            {
+              '@type': 'ItemList',
+              name: 'Ayub Alam — Professional Experience & Engineering Roles',
+              numberOfItems: EXPERIENCE.length,
+              itemListElement: EXPERIENCE.map((exp, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                item: {
+                  '@type': 'EmployeeRole',
+                  roleName: exp.role,
+                  description: exp.desc,
+                  memberOf: {
+                    '@type': 'Organization',
+                    name: exp.company,
+                    ...(exp.location ? { location: exp.location } : {}),
+                  },
+                },
+              })),
+            },
+          ],
         }}
       />
       <Experience />

@@ -29,6 +29,16 @@ export function ServicesPage() {
           '@context': 'https://schema.org',
           '@graph': [
             {
+              '@type': 'CollectionPage',
+              '@id': 'https://ayubalam.com.np/services#webpage',
+              url: 'https://ayubalam.com.np/services',
+              name: 'Software, Apps, CRM, Hosting & Support | Ayub Alam',
+              dateModified: '2026-12-31',
+              inLanguage: 'en',
+              isPartOf: { '@id': 'https://ayubalam.com.np/#website' },
+              mainEntity: { '@id': 'https://ayubalam.com.np/#service' },
+            },
+            {
               '@type': 'ProfessionalService',
               '@id': 'https://ayubalam.com.np/#service',
               name: 'Ayub Alam — Software Engineering & IT Services',
