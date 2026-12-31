@@ -77,3 +77,62 @@
     display: none;
   }
 }
+
+/* Dual-row infinite tech stack marquee */
+.tech-marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6% 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6% 94%, transparent);
+}
+
+@keyframes tech-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes tech-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: 48s linear infinite tech-marquee-left;
+}
+
+.tech-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: 54s linear infinite tech-marquee-right;
+}
+
+.tech-marquee-viewport:hover .tech-marquee-track,
+.tech-marquee-viewport:hover .tech-marquee-track-reverse,
+.tech-marquee-viewport:focus-within .tech-marquee-track,
+.tech-marquee-viewport:focus-within .tech-marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .tech-marquee-track,
+  .tech-marquee-track-reverse {
+    animation: none;
+  }
+}
+

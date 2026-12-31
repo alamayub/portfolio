@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { Section, SectionHeader } from './ui';
-import { EXPERIENCE } from '../constants/portfolio';
+import { EXPERIENCE, AWARDS } from '../constants/portfolio';
 
 export function Experience() {
   return (
@@ -12,7 +12,7 @@ export function Experience() {
         subtitle="Track record of architecting scalable systems, leading engineering teams, and shipping production software across mobile, desktop, and web."
       />
 
-      <div className="border-t border-zinc-200 dark:border-zinc-800 divide-y divide-zinc-200 dark:divide-zinc-800">
+      <div className="border-t border-zinc-200 dark:border-zinc-800 divide-y divide-zinc-200 dark:divide-zinc-800 mb-14 sm:mb-16">
         {EXPERIENCE.map((exp, idx) => (
           <motion.article
             key={idx}
@@ -30,6 +30,11 @@ export function Experience() {
               <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
                 {exp.company}
               </p>
+              {exp.location && (
+                <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                  {exp.location}
+                </p>
+              )}
             </div>
 
             {/* Right Content Column */}
@@ -67,6 +72,44 @@ export function Experience() {
             </div>
           </motion.article>
         ))}
+      </div>
+
+      {/* Awards & Recognitions */}
+      <div>
+        <div className="mb-6">
+          <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
+            Honors
+          </p>
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50">
+            Awards &amp; recognitions
+          </h2>
+        </div>
+
+        <div className="border-t border-b border-zinc-200 dark:border-zinc-800 divide-y divide-zinc-200 dark:divide-zinc-800">
+          {AWARDS.map((award, idx) => (
+            <div
+              key={idx}
+              className="py-5 grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-8 items-baseline"
+            >
+              <div className="md:col-span-4 flex items-baseline gap-3">
+                <span className="font-mono text-xs tabular-nums text-zinc-600 dark:text-zinc-400 shrink-0">
+                  {award.year}
+                </span>
+                <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                  {award.issuer}
+                </span>
+              </div>
+              <div className="md:col-span-8">
+                <h3 className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                  {award.title}
+                </h3>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-0.5 leading-relaxed">
+                  {award.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </Section>
   );

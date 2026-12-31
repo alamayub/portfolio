@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { PERSONAL_INFO, SocialLink } from '../constants/portfolio';
 import { SERVICE_OFFERINGS } from '../constants/services';
-import { Shield, ArrowUpRight } from 'lucide-react';
+import { Shield } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -16,7 +16,7 @@ export function Footer() {
               AYUB<span className="text-indigo-600 dark:text-indigo-400">.</span>
             </Link>
             <p className="text-zinc-600 dark:text-zinc-400 text-xs mt-1">
-              Senior Full-Stack Software Engineer · {PERSONAL_INFO.location} · Serving Nepal &amp; India
+              Senior Full-Stack Software Engineer · {PERSONAL_INFO.location}
             </p>
           </div>
 
@@ -32,15 +32,6 @@ export function Footer() {
                 </Link>
               )
             )}
-            <a
-              href={PERSONAL_INFO.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-0.5 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-            >
-              <span>Resume</span>
-              <ArrowUpRight size={12} aria-hidden="true" />
-            </a>
           </div>
         </div>
 

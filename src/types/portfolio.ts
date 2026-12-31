@@ -17,8 +17,9 @@ export interface PersonalInfo {
   shortIntro: string;
   location: string;
   email: string;
+  phone: string;
+  languages: { name: string; proficiency: string }[];
   avatar: string;
-  resumeUrl: string;
   stats: StatItem[];
   socials: SocialLink[];
 }
@@ -68,11 +69,19 @@ export interface Project {
 
 export interface ExperienceItem {
   company: string;
+  location?: string;
   role: string;
   period: string;
   desc: string;
   highlights: string[];
   tech?: string[];
+}
+
+export interface AwardItem {
+  title: string;
+  issuer: string;
+  year: string;
+  desc: string;
 }
 
 export interface Degree {

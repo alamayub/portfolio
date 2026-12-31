@@ -41,6 +41,45 @@ export const SERVICE_AREAS = {
     'Based in Bengaluru, India with academic roots in Birgunj, Parsa, Madhesh Pradesh, Nepal. All projects are delivered directly via remote collaboration across Nepal, India, and international time zones in English, Hindi, and Nepali.',
 };
 
+export interface LifecycleStage {
+  step: string;
+  title: string;
+  desc: string;
+}
+
+export const DELIVERY_LIFECYCLE: LifecycleStage[] = [
+  {
+    step: '01',
+    title: 'Requirement Discovery',
+    desc: 'Clarify business goals, user workflows, technical constraints, timeline, and budget into an actionable specification.',
+  },
+  {
+    step: '02',
+    title: 'UI/UX & Architecture',
+    desc: 'Design responsive screens, database schemas, API contracts, and security boundaries before writing production code.',
+  },
+  {
+    step: '03',
+    title: 'Full-Stack Development',
+    desc: 'Build web, mobile, desktop, CRM, and API layers iteratively with clean modular code and weekly progress demos.',
+  },
+  {
+    step: '04',
+    title: 'Testing & QA',
+    desc: 'Verify reliability across devices with unit/integration tests, performance profiling, SEO checks, and security reviews.',
+  },
+  {
+    step: '05',
+    title: 'Hosting & Deployment',
+    desc: 'Configure domains, DNS, SSL, cloud/edge servers, CI/CD pipelines, and Google Play / Apple App Store releases.',
+  },
+  {
+    step: '06',
+    title: 'Support & Maintenance',
+    desc: 'Provide post-launch monitoring, bug fixes, OS/dependency upgrades, backups, and iterative feature enhancements.',
+  },
+];
+
 export const SERVICE_OFFERINGS: ServiceOffering[] = [
   {
     slug: 'custom-software-development',
@@ -98,10 +137,10 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       'Firebase Firestore',
       'Zod',
     ],
-    relatedProjectIds: [16, 10, 1, 7],
+    relatedProjectIds: [3, 17, 16, 10],
     idealFor: [
       'Clinics, dental practices, salons, spas, and service studios needing booking & CRM SaaS',
-      'Retailers, wholesalers, and trading houses in Birgunj & Parsa needing offline-first POS & khata inventory',
+      'Retailers, wholesalers, and trading houses needing offline-first POS & khata inventory',
       'Schools and educational institutions requiring ERP, attendance, gradebooks, and fee management',
       'Startups building a production SaaS MVP ready for paying customers',
     ],
@@ -109,7 +148,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       'Delivered remotely for organizations in Birgunj, Parsa, Bara, Narayani, Madhesh Pradesh, Janakpur, Kathmandu, Pokhara, Bengaluru, and across Nepal and India — supporting NPR (रु), INR, Asia/Kathmandu, and IST workflows.',
     faqs: [
       {
-        question: 'Can you build offline-first billing and inventory software for businesses in Birgunj and Parsa?',
+        question: 'Can you build offline-first billing and inventory software?',
         answer:
           'Yes. Using Tauri 2.0 and embedded SQLite (as demonstrated in StockForge), I build lightweight desktop POS, multi-unit inventory, barcode scanning, khata ledger, and invoicing software that works 100% offline on Windows, macOS, and Linux.',
       },
@@ -179,9 +218,9 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       'Firebase Firestore',
       'Framer Motion',
     ],
-    relatedProjectIds: [15, 14, 7, 8],
+    relatedProjectIds: [14, 15, 17, 7],
     idealFor: [
-      'Law firms, clinics, salons, and local businesses in Birgunj, Kathmandu, Pokhara, and Bengaluru',
+      'Law firms, clinics, salons, and local businesses needing modern service portals',
       'Regional newsrooms and digital publishers needing fast editorial portals',
       'Growing companies migrating off slow legacy CMS sites to custom edge-hosted web platforms',
       'E-commerce and service brands needing mobile-first storefronts and booking flows',
@@ -266,7 +305,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
     ],
     relatedProjectIds: [13, 12, 2, 3],
     idealFor: [
-      'Product teams in Bengaluru and India seeking a senior full-stack or frontend engineer',
+      'Product teams seeking a senior full-stack or frontend engineer',
       'Startups in Nepal scaling MVPs into resilient multi-user web applications',
       'Companies needing legacy frontend/backend modernization and database tuning',
       'Businesses building dashboards, exam portals, or real-time booking/dispatch APIs',
@@ -357,7 +396,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       {
         question: 'Do you build mobile apps with Flutter or React Native?',
         answer:
-          'My primary production mobile stack is Flutter & Dart, with 5+ years shipping large-scale Android and iOS apps serving 10,000+ active users and 99%+ crash-free stability. For browser-based mobile apps, I also build responsive PWAs in React 19 and TypeScript.',
+          'My primary production mobile stack is Flutter & Dart (with BLoC, Riverpod, Provider, and 75%+ unit test coverage), alongside React Native experience for cross-platform Android and iOS apps. I have scaled apps serving 10,000+ active users with 99%+ crash-free stability, and also build responsive PWAs in React 19 and TypeScript.',
       },
       {
         question: 'Can your mobile apps work offline on unreliable networks?',
@@ -422,9 +461,9 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       'Prerendering / SSG',
       'llms.txt',
     ],
-    relatedProjectIds: [15, 14, 16, 13],
+    relatedProjectIds: [14, 15, 17, 16],
     idealFor: [
-      'Businesses in Birgunj, Parsa, Kathmandu, and across Nepal wanting better local and organic search visibility',
+      'Businesses wanting better local and organic search visibility',
       'React, Vue, or Vite web apps that rank on Google but fail to appear on Bing, Yahoo, or AI search tools',
       'Startups preparing for product launches that need fast Lighthouse performance and clean social share cards',
       'Professionals and service providers wanting unambiguous entity data for AI discovery',
@@ -506,7 +545,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
     relatedProjectIds: [6, 4, 16, 9],
     idealFor: [
       'Non-technical founders needing a senior engineering partner for scoping and vendor oversight',
-      'Businesses across Birgunj, Madhesh Pradesh, Kathmandu, and Bengaluru digitizing manual workflows',
+      'Businesses digitizing manual operations into automated workflows',
       'Startups integrating practical AI features without over-engineering or vendor lock-in',
       'Developers and small squads seeking practical mentorship on Flutter, React, and production delivery',
     ],
@@ -530,33 +569,524 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       },
     ],
   },
+  {
+    slug: 'on-demand-app-development',
+    name: 'On-Demand App Development',
+    shortTitle: 'Apps on Demand & Dispatch',
+    kicker: 'Delivery · Booking · Real-Time Fleet',
+    seoTitle: 'On-Demand App Development',
+    metaDescription:
+      'Custom on-demand food delivery, ride-hailing, service booking, and multi-vendor marketplace apps with live GPS dispatch by Ayub Alam for Nepal and India.',
+    keywords: [
+      'On-Demand App Development',
+      'Apps on Demand',
+      'Food Delivery App Development',
+      'Ride Hailing App Development',
+      'Multi-Vendor Marketplace App',
+      'Booking App Development',
+      'Delivery Dispatch Software',
+      'Flutter On-Demand Apps',
+      'On-Demand App Developer Nepal',
+      'Delivery App Developer Bengaluru',
+    ],
+    summary:
+      'End-to-end on-demand mobile and web platforms covering customer ordering, vendor/partner portals, real-time GPS rider dispatch, live order state machines, and local/international payment gateways.',
+    overview: [
+      'On-demand businesses live or die on real-time reliability: syncing customers, vendors, and delivery partners simultaneously without dropped orders or stale GPS locations. I engineer complete multi-sided ecosystems from a single maintainable backend and cross-platform Flutter apps.',
+      'Proven in production with Toeato (multi-app food delivery monorepo handling 1,000+ daily orders with sub-second Socket.IO updates and +30% delivery efficiency), Ride App (OTP-gated ride lifecycles, Redis geospatial dispatch, and KYC), and SajhaBook (service booking across clinics, salons, and studios).',
+    ],
+    serviceType: 'On-Demand Application Development',
+    problemsSolved: [
+      'Coordinating real-time order status across customer, merchant, rider, and admin apps simultaneously.',
+      'Inefficient manual phone/chat dispatch that delays deliveries and loses track of field staff.',
+      'Handling peak traffic bursts, duplicate bookings, and payment verification failures cleanly.',
+      'High cost of launching separate native apps for three or four user roles.',
+    ],
+    deliverables: [
+      'Customer Android, iOS & web ordering/booking apps (Flutter + React 19)',
+      'Vendor / restaurant / service provider portal with live menu & availability toggles',
+      'Driver / rider dispatch app with real-time GPS tracking, route assignment & OTP verification',
+      'Admin operations dashboard for orders, commissions, payouts, KYC & analytics',
+      'Payment integration (eSewa, Khalti, Fonepay, Cash on Delivery, Stripe) and FCM push alerts',
+      'Event-driven backend (Node.js, Express, Socket.IO, Redis, MongoDB / Firestore) and store deployment',
+    ],
+    techStack: [
+      'Flutter',
+      'Dart',
+      'React 19',
+      'Node.js',
+      'Express',
+      'Socket.IO',
+      'Redis',
+      'MongoDB',
+      'MySQL',
+      'Firebase & FCM',
+    ],
+    relatedProjectIds: [3, 5, 16, 7],
+    idealFor: [
+      'Food, grocery, and pharmacy delivery startups launching in Nepal or India',
+      'Local taxi, courier, bike-ride, and logistics operators needing live fleet dispatch',
+      'Home-service, healthcare, salon, and appointment-booking marketplaces',
+      'Existing delivery operators upgrading off slow, buggy white-label scripts',
+    ],
+    locationContext:
+      'Built for real-world network conditions in Birgunj, Parsa, Janakpur, Kathmandu, Pokhara, Madhesh Pradesh, Bengaluru, and across Nepal and India — with NPR/INR pricing and local payment gateways.',
+    faqs: [
+      {
+        question: 'Can you build a complete food delivery or ride-hailing platform like Toeato?',
+        answer:
+          'Yes. I deliver the full ecosystem: customer app, merchant/vendor portal, rider/driver app with live GPS tracking, admin operations console, real-time Socket.IO backend, payments, push notifications, and Play Store / App Store release.',
+      },
+      {
+        question: 'Do on-demand apps support eSewa, Khalti, Fonepay, and Cash on Delivery?',
+        answer:
+          'Yes. Platforms can be configured with Cash on Delivery alongside Nepali gateways (eSewa, Khalti, Fonepay) or international gateways like Stripe, complete with automated order receipts and settlement tracking.',
+      },
+      {
+        question: 'Can I start with a single city MVP and scale to multiple regions later?',
+        answer:
+          'Yes. I architect multi-zone, multi-tenant data models from day one so you can launch lean in one city and expand without rebuilding your backend.',
+      },
+    ],
+  },
+  {
+    slug: 'crm-erp-solutions',
+    name: 'CRM, ERP & Business Management Solutions',
+    shortTitle: 'CRM, ERP & Dashboards',
+    kicker: 'Pipelines · Billing · Operations',
+    seoTitle: 'CRM, ERP & Business Automation',
+    metaDescription:
+      'Custom CRM, ERP, school management, billing, khata ledger, and business workflow automation software tailored for teams in Nepal and India.',
+    keywords: [
+      'CRM Development',
+      'Custom CRM Software',
+      'ERP Development',
+      'Business Management Software',
+      'Lead Management System',
+      'Inventory & Billing Software',
+      'School ERP Development',
+      'Staff Commission Tracking',
+      'Business Software Birgunj',
+      'Custom ERP Nepal',
+    ],
+    summary:
+      'Custom CRM pipelines, lead and enquiry hubs, school and retail ERP suites, billing/invoicing engines, staff commission trackers, and offline-capable inventory systems tailored to your exact workflows.',
+    overview: [
+      'Generic subscription CRMs charge per seat for features you never use while missing your actual business rules — like local tax/invoice formats, khata credit balances, Nepali/Indian payment flows, or role-specific dashboards.',
+      'I build focused operational systems you own outright — backed by production platforms such as SajhaBook (booking, client CRM, commissions, P&L, WhatsApp reminders), WeAreKids (school ERP & LMS), and StockForge (offline-first POS & khata ledger).',
+    ],
+    serviceType: 'CRM & ERP Software Development',
+    problemsSolved: [
+      'Lost customer leads and missed follow-ups spread across WhatsApp, notebooks, and spreadsheets.',
+      'Lack of real-time visibility into staff commissions, pending dues, stock levels, and daily margins.',
+      'Paying high recurring per-user fees for rigid SaaS tools that do not match local operations.',
+      'Security risks from sharing one login across managers, receptionists, accountants, and staff.',
+    ],
+    deliverables: [
+      'Custom CRM with lead capture, sales pipelines, client history, follow-ups & activity logs',
+      'Role-based admin, manager, staff, teacher, parent, and customer web/mobile portals',
+      'Invoicing, advance deposits, NPR/INR billing, tax summaries, khata ledgers & P&L reporting',
+      'Automated WhatsApp Business, SMS, and transactional email reminders',
+      'Multi-unit inventory control, barcode scanning, thermal/A4 receipts & offline SQLite sync',
+      'CSV/PDF data exports, audit trails, and migration from existing Excel/legacy spreadsheets',
+    ],
+    techStack: [
+      'React 19',
+      'TypeScript',
+      'Node.js',
+      'Express',
+      'PostgreSQL',
+      'MySQL',
+      'SQLite',
+      'Cloudflare D1',
+      'Tauri 2.0',
+      'Tailwind CSS',
+    ],
+    relatedProjectIds: [16, 1, 10, 17],
+    idealFor: [
+      'Growing SMBs, wholesalers, and trading houses managing inventory and credit',
+      'Clinics, dental practices, salons, spas, and service agencies managing repeat clients',
+      'Schools, colleges, and coaching institutes needing attendance, exams, fees & parent apps',
+      'Sales and service teams replacing messy spreadsheets with a clean central CRM',
+    ],
+    locationContext:
+      'Tailored for teams across Birgunj, Parsa, Bara, Narayani, Madhesh Pradesh, Janakpur, Kathmandu, Pokhara, Bengaluru, and remote organizations worldwide.',
+    faqs: [
+      {
+        question: 'Can you migrate our existing Excel spreadsheets or legacy records into a custom CRM/ERP?',
+        answer:
+          'Yes. I clean, validate, and import historical client lists, product catalogs, balances, and transaction histories into a structured SQL database so your team transitions smoothly without losing records.',
+      },
+      {
+        question: 'Can we start with core CRM/billing modules and add ERP features later?',
+        answer:
+          'Yes. I recommend a phased rollout: launch the highest-ROI module first (for example lead management, booking, or billing), validate with your team, and expand into inventory, HR/commissions, or analytics over time.',
+      },
+      {
+        question: 'Will our team get training and documentation?',
+        answer:
+          'Yes. Every CRM/ERP delivery includes clear role-based usage guides, onboarding walkthroughs, and post-launch support so staff can adopt the system quickly.',
+      },
+    ],
+  },
+  {
+    slug: 'ui-ux-requirements-architecture',
+    name: 'Requirements, UI/UX Design & Architecture',
+    shortTitle: 'Discovery, UI/UX & Scoping',
+    kicker: 'Requirements · Wireframes · Blueprints',
+    seoTitle: 'Requirements, UI/UX & Architecture',
+    metaDescription:
+      'Software requirement analysis, UI/UX design, prototyping, database schema design, and technical scoping before development begins — by Ayub Alam.',
+    keywords: [
+      'Software Requirement Analysis',
+      'UI/UX Design',
+      'Product Discovery',
+      'System Architecture Design',
+      'Technical Scoping',
+      'Wireframing and Prototyping',
+      'Database Schema Design',
+      'MVP Planning',
+      'Design Systems',
+      'Software Blueprinting',
+    ],
+    summary:
+      'Turn rough business ideas into unambiguous requirements, clean responsive UI/UX designs, normalized database schemas, API contracts, and realistic milestone estimates before a single sprint is wasted.',
+    overview: [
+      'Most software projects go over budget before coding even starts because requirements are vague, edge cases are unmapped, and architecture decisions are rushed. Starting with structured discovery saves weeks of rework.',
+      'I work directly with founders and business owners to translate goals into clear user journeys, modern accessible interfaces (light & dark themes, WCAG AA contrast, bilingual English/Nepali typography), and scalable technical blueprints ready for execution.',
+    ],
+    serviceType: 'UI/UX Design & Software Architecture',
+    problemsSolved: [
+      'Unclear scope, surprise costs, and endless mid-project changes caused by skipped discovery.',
+      'Cluttered, outdated, or mobile-unfriendly interfaces that hurt user trust and conversions.',
+      'Inconsistent components and poor accessibility across web and mobile apps.',
+      'Weak database/API planning that forces costly rewrites once real customers arrive.',
+    ],
+    deliverables: [
+      'Structured requirements specification (PRD), user roles, feature matrix & edge-case mapping',
+      'Responsive UI/UX designs, interactive user flows & reusable component systems',
+      'Bilingual English/Nepali and Devanagari typography planning when needed',
+      'Database ER diagrams, REST/WebSocket API specifications & auth/RBAC security model',
+      'Infrastructure cost estimates (Cloudflare, Firebase, AWS, GCP, VPS) and delivery roadmap',
+      'Honest build-vs-buy guidance so you only pay to engineer what drives real value',
+    ],
+    techStack: [
+      'System Design',
+      'Tailwind CSS',
+      'React 19',
+      'Flutter Material 3',
+      'WCAG AA Accessibility',
+      'OpenAPI / REST',
+      'SQL & NoSQL Modeling',
+      'Zod Validation',
+    ],
+    relatedProjectIds: [17, 15, 16, 13],
+    idealFor: [
+      'Founders preparing an MVP or SaaS launch who want a clear plan and accurate budget',
+      'Businesses digitizing manual workflows before committing to full engineering spend',
+      'Product teams redesigning legacy dashboards, websites, or mobile experiences',
+      'Startups seeking an independent architecture review before scaling traffic',
+    ],
+    locationContext:
+      'Discovery workshops and design reviews conducted remotely in English, Hindi, and Nepali for clients across Birgunj, Kathmandu, Pokhara, Madhesh Pradesh, Bengaluru, and international time zones.',
+    faqs: [
+      {
+        question: 'Can I book requirement analysis and architecture scoping before committing to full development?',
+        answer:
+          'Yes. Discovery can be completed as a standalone phase producing a clear feature spec, architecture plan, UI direction, timeline, and fixed or milestone estimate that you can build with me or your own team.',
+      },
+      {
+        question: 'Do you design interfaces for both web and mobile apps?',
+        answer:
+          'Yes. I craft responsive, accessible, mobile-first interfaces across React/Tailwind web apps and Flutter Android/iOS apps with clean typography, dark/light theme support, and reusable design tokens.',
+      },
+      {
+        question: 'How do you handle evolving requirements during a project?',
+        answer:
+          'Work runs in focused milestones with weekly staging demos so we review real software early, absorb priority refinements cleanly, and keep scope and delivery transparent.',
+      },
+    ],
+  },
+  {
+    slug: 'testing-qa-modernization',
+    name: 'Testing, QA & Application Modernization',
+    shortTitle: 'Testing, QA & Upgrades',
+    kicker: 'Automated Tests · Bug Fixes · Refactor',
+    seoTitle: 'Testing, QA & App Modernization',
+    metaDescription:
+      'Automated unit and integration testing (Flutter Test, Jest), performance tuning, bug fixing, app customization, and legacy code modernization by Ayub Alam.',
+    keywords: [
+      'Software Testing Services',
+      'QA Services',
+      'Flutter Unit Testing',
+      'Jest Testing',
+      'Application Modernization',
+      'App Customization',
+      'Bug Fixing Services',
+      'Performance Optimization',
+      'Code Review Services',
+      'Legacy App Refactoring',
+    ],
+    summary:
+      'Automated unit and integration testing, code reviews, performance profiling, bug remediation, feature customization, and safe modernization of existing web, mobile, and backend systems.',
+    overview: [
+      'Shipping features fast only works if releases stay stable. In production roles, I maintained 75%+ unit test coverage, cut widget rebuilds by 40%, reduced query latency by 25%, kept post-release defects under 2%, and sustained 99%+ crash-free sessions across 10,000+ active users.',
+      'Whether you need to rescue a buggy codebase, add custom features to an existing web or Flutter app, optimize slow APIs, or prepare an app for growth with automated test coverage, I step in pragmatically without unnecessary rewrites.',
+    ],
+    serviceType: 'Software Quality Assurance & Modernization',
+    problemsSolved: [
+      'Frequent regressions, production crashes, and bugs returning after every small release.',
+      'Sluggish pages, janky mobile scrolling, slow SQL queries, and high cloud bills.',
+      'Unmaintained React, Vue, Flutter, or Node.js apps stuck on outdated dependencies.',
+      'Security gaps such as missing input validation, weak auth rules, or exposed keys.',
+    ],
+    deliverables: [
+      'Automated unit, widget & integration test suites (Flutter Test, Jest)',
+      'Performance audits & tuning across Core Web Vitals, React rendering, Flutter frames & SQL queries',
+      'Targeted bug fixes, crash-rate reduction & error boundary hardening',
+      'App customization: new modules, payment gateways, APIs & UI refreshes on existing codebases',
+      'Dependency upgrades, TypeScript migration, clean architecture refactoring & code reviews',
+      'Security baseline hardening (OWASP checks, Zod validation, RBAC, CSP/HSTS headers)',
+    ],
+    techStack: [
+      'Flutter Test',
+      'Jest',
+      'TypeScript',
+      'React 19',
+      'Vue.js',
+      'Node.js',
+      'Lighthouse',
+      'SQL Profiling',
+      'GitHub Actions',
+      'OWASP Baseline',
+    ],
+    relatedProjectIds: [11, 12, 3, 10],
+    idealFor: [
+      'Businesses with an existing app or website that feels slow, unstable, or outdated',
+      'Engineering teams raising code quality, test coverage, and review standards',
+      'Founders needing custom enhancements on top of a working MVP before fundraising or launch',
+      'Products preparing for Play Store, App Store, or high-traffic campaign readiness',
+    ],
+    locationContext:
+      'Supporting product teams and business owners remotely across Nepal, India (Bengaluru & nationwide), and global time zones.',
+    faqs: [
+      {
+        question: 'Can you fix and extend an app built by another developer?',
+        answer:
+          'Yes. I regularly audit inherited React, Vue, Flutter, and Node.js repositories, stabilize critical bugs, establish clean test/build pipelines, and ship new features incrementally.',
+      },
+      {
+        question: 'Do I have to rewrite my entire application to make it faster?',
+        answer:
+          'Rarely. Targeted improvements — bundle splitting, caching, query indexing, state/rebuild optimization, and edge hosting — typically deliver huge speed and stability gains at a fraction of a full rewrite cost.',
+      },
+      {
+        question: 'What testing frameworks do you use?',
+        answer:
+          'I use Flutter Test for unit, widget, and integration tests on mobile, Jest for JavaScript/TypeScript APIs and business logic, automated TypeScript/ESLint checks in CI, and cross-device manual QA checklists before launch.',
+      },
+    ],
+  },
+  {
+    slug: 'hosting-cloud-deployment',
+    name: 'Cloud Hosting, Domains & Deployment',
+    shortTitle: 'Hosting, Domains & DevOps',
+    kicker: 'Cloud · DNS · CI/CD · App Stores',
+    seoTitle: 'Cloud Hosting, Domains & DevOps',
+    metaDescription:
+      'End-to-end cloud hosting, domain & DNS setup, SSL, email deliverability, CI/CD pipelines, Docker, and Google Play / Apple App Store deployment by Ayub Alam.',
+    keywords: [
+      'Web Hosting Setup',
+      'Cloud Hosting Services',
+      'Domain and DNS Management',
+      'SSL Certificate Setup',
+      'DevOps and CI/CD',
+      'Cloudflare Pages Deployment',
+      'AWS and GCP Setup',
+      'Play Store App Deployment',
+      'App Store Publishing',
+      'Server Deployment Nepal India',
+    ],
+    summary:
+      'Complete production launch infrastructure: domain setup, DNS & SSL, business email deliverability, edge/cloud hosting (Cloudflare, AWS, GCP, DigitalOcean, Render, Firebase), automated CI/CD, and mobile app store publishing.',
+    overview: [
+      'Great code means nothing if deployment is brittle, downtime is frequent, SSL expires, or app store reviews stall. I handle the full deployment pipeline so your product launches smoothly and stays fast, secure, and cost-efficient.',
+      'I previously reduced deployment times by 64% (from 4 hours to under 45 minutes) and production incidents by 40% via automated CI/CD, and routinely ship edge-hosted web apps on Cloudflare Pages/D1/R2 as well as signed mobile builds to Google Play and the Apple App Store.',
+    ],
+    serviceType: 'Cloud Hosting, DevOps & Deployment',
+    problemsSolved: [
+      'Slow, fragile manual uploads that break live websites and cause avoidable downtime.',
+      'Confusing domain registrar transfers, DNS misconfigurations, missing SSL, or spam-folder emails.',
+      'Overpaying for oversized cloud servers when edge/serverless hosting costs a fraction.',
+      'Blocked Google Play Store or Apple App Store submissions from signing or provisioning errors.',
+    ],
+    deliverables: [
+      'Domain sourcing/transfer guidance, DNS records, CDN caching & automated HTTPS/SSL (HSTS)',
+      'Business email DNS configuration (SPF, DKIM, DMARC) for reliable inbox deliverability',
+      'Hosting setup on Cloudflare (Pages, D1, R2), Firebase Hosting, Render, DigitalOcean, AWS, or GCP',
+      'Security headers (CSP, referrer policy, CORS), environment variable hygiene & automated backups',
+      'Docker containerization and automated GitHub Actions / Fastlane CI/CD pipelines',
+      'Android/iOS app signing, provisioning profiles, TestFlight betas, Play Store & App Store releases',
+    ],
+    techStack: [
+      'Cloudflare Pages/D1/R2',
+      'Firebase Hosting',
+      'AWS',
+      'GCP',
+      'DigitalOcean',
+      'Render',
+      'Docker',
+      'GitHub Actions',
+      'Fastlane',
+      'TestFlight & Signing',
+    ],
+    relatedProjectIds: [14, 17, 16, 11],
+    idealFor: [
+      'Businesses launching a new website, portal, or SaaS app who want zero-stress setup',
+      'Startups migrating from slow shared hosting to fast, low-cost global edge hosting',
+      'Mobile teams automating repetitive TestFlight, App Store, and Play Store release builds',
+      'Companies needing clean domain, DNS, SSL, and backup foundations',
+    ],
+    locationContext:
+      'Managing production launches and cloud hosting architectures remotely for clients in Nepal (Birgunj, Kathmandu, Pokhara, Madhesh Pradesh), India (Bengaluru & nationwide), and globally.',
+    faqs: [
+      {
+        question: 'Can you help us choose a domain, configure DNS/SSL, and deploy our site?',
+        answer:
+          'Yes. I handle the full launch setup: domain registration/transfer guidance, Cloudflare DNS, HTTPS/SSL, security headers, redirects, business email DNS (SPF/DKIM/DMARC), and automated deployments from Git.',
+      },
+      {
+        question: 'Who owns the hosting accounts and domain name?',
+        answer:
+          'You do. I always set up domains, cloud hosting, databases, and app store accounts directly under your own email/organization so you retain 100% ownership and control.',
+      },
+      {
+        question: 'Can you publish my Flutter or React Native app to Google Play and the App Store?',
+        answer:
+          'Yes. I handle keystore/signing setup, Apple provisioning profiles, TestFlight beta testing, privacy declarations, automated Fastlane builds, and Play Store / App Store submission support.',
+      },
+    ],
+  },
+  {
+    slug: 'maintenance-support',
+    name: 'Maintenance, Monitoring & Technical Support',
+    shortTitle: 'Maintenance & Support',
+    kicker: 'Retainers · Bug Fixes · Upgrades',
+    seoTitle: 'Maintenance & Technical Support',
+    metaDescription:
+      'Ongoing website, mobile app, and custom software maintenance, bug fixes, security patches, backups, monitoring, and retainer support by Ayub Alam.',
+    keywords: [
+      'Software Maintenance',
+      'Website Maintenance',
+      'Mobile App Maintenance',
+      'Technical Support Services',
+      'Post-Launch Support',
+      'Security Patching',
+      'Bug Fix Retainer',
+      'Database Backups',
+      'App Store OS Compatibility',
+      'Ongoing Developer Support',
+    ],
+    summary:
+      'Reliable post-launch maintenance, monitoring, hotfixes, OS/SDK compatibility updates, security patches, backups, and continuous improvements so your software keeps running smoothly as you grow.',
+    overview: [
+      'Launching software is only the start. Browsers update, Android and iOS release new OS versions, third-party APIs deprecate endpoints, and real users uncover new feature needs. Ongoing support keeps your investment fast, secure, and profitable.',
+      'I provide flexible monthly retainers or on-demand support blocks directly — no ticket queues or hand-offs to junior staff. You communicate straight with the senior engineer who understands your architecture.',
+    ],
+    serviceType: 'Software Maintenance & Technical Support',
+    problemsSolved: [
+      'Abandoned websites or mobile apps breaking after OS, browser, or payment gateway updates.',
+      'Slow response times or lost revenue when production bugs or outages hit unexpectedly.',
+      'Unpatched npm, Dart, or server vulnerabilities and missing database backup routines.',
+      'Losing momentum after launch because no engineer is available for small monthly improvements.',
+    ],
+    deliverables: [
+      'Ongoing bug fixes, crash investigation, hotfix releases & production issue resolution',
+      'Routine framework, SDK, npm/pub package & Android/iOS OS compatibility upgrades',
+      'Security patching, SSL/domain renewal checks & access/permission audits',
+      'Automated database backup verification, uptime monitoring & performance tuning',
+      'Content updates, SEO/metadata tweaks, new API hooks & small monthly feature enhancements',
+      'Direct email, phone, and WhatsApp communication in English, Hindi, or Nepali',
+    ],
+    techStack: [
+      'Flutter & Dart',
+      'React 19 / Vue.js',
+      'Node.js & Express',
+      'Firebase / Firestore',
+      'Cloudflare',
+      'PostgreSQL / MySQL / SQLite',
+      'GitHub Actions',
+      'Fastlane',
+    ],
+    relatedProjectIds: [3, 11, 14, 15],
+    idealFor: [
+      'Businesses running revenue-critical websites, e-commerce sites, or booking platforms',
+      'Startups with live Android/iOS apps that need steady updates without hiring a full-time lead',
+      'Organizations needing dependable backups, security updates, and on-call troubleshooting',
+      'Clients who want one trusted engineering partner from launch into long-term growth',
+    ],
+    locationContext:
+      'Direct ongoing support across IST and Nepal Standard Time (NPT) for businesses in Birgunj, Parsa, Madhesh Pradesh, Kathmandu, Pokhara, Bengaluru, and remote teams worldwide.',
+    faqs: [
+      {
+        question: 'Do you offer monthly maintenance plans as well as one-time fixes?',
+        answer:
+          'Yes. You can choose a lightweight monthly retainer for monitoring, updates, backups, and reserved enhancement hours, or reach out on an ad-hoc basis for specific bug fixes and upgrades.',
+      },
+      {
+        question: 'Do you maintain projects that you did not originally build?',
+        answer:
+          'Yes. After a short codebase and hosting audit to understand dependencies, credentials, and risks, I can take over ongoing maintenance and improvements cleanly.',
+      },
+      {
+        question: 'What languages and channels are available for support?',
+        answer:
+          'Direct support is available in English (Fluent), Hindi (Fluent), and Nepali (Native) via email (alamayub85@gmail.com), phone (+91 7483334286), or scheduled video calls.',
+      },
+    ],
+  },
 ];
 
 export const GLOBAL_FAQS: ServiceFAQ[] = [
   {
     question: 'Who is Ayub Alam?',
     answer:
-      'Ayub Alam is a Senior Full-Stack Software Engineer, independent freelancer, and technical mentor with 5+ years of production experience across mobile (Flutter), desktop (Tauri & SQLite), and web (React 19, TypeScript, Node.js). He holds a B.Tech in Computer Science and Engineering from Lovely Professional University, with prior schooling in Birgunj and Bhisawa, Parsa, Nepal, and is currently based in Bengaluru, India.',
+      'Ayub Alam is a Full-Stack AI Developer and Senior Software Engineer, independent freelancer, and technical mentor with 5+ years of production experience across mobile (Flutter, React Native), desktop (Tauri & SQLite), and web (React 19, Vue.js, TypeScript, Node.js). He previously worked in Birgunj, Nepal (Agram Infotech) and Bengaluru, India (Kidvento Education, Collective Artists Network India), holds a B.Tech CSE from Lovely Professional University, Punjab, and is currently based in Bengaluru, India.',
   },
   {
     question: 'What services does Ayub Alam provide?',
     answer:
-      'He provides Custom Software & SaaS Development (ERP, CRM, offline-first POS), Website Development (business, corporate, news portals, responsive sites), Full-Stack / Frontend / Backend & API Development, Cross-Platform Mobile App Development (Flutter for Android & iOS), Technical SEO & GEO/AEO Optimization, and IT Consulting, Business Automation, AI Integration, and developer mentorship.',
+      'He provides end-to-end full-stack software services from requirement to deployment and support: Custom Software & SaaS Development, CRM & ERP Solutions, On-Demand App Development (delivery, booking, fleet dispatch), Website Development, Full-Stack / Frontend / Backend & API Engineering, Mobile App Development (Flutter & React Native), Requirements / UI/UX & System Architecture, Testing / QA & Modernization, Cloud Hosting / Domains / DevOps & App Store Deployment, Technical SEO & GEO/AEO, IT Consulting / Automation / AI Integration, and Ongoing Maintenance & Technical Support.',
   },
   {
-    question: 'Does Ayub Alam develop custom software?',
+    question: 'Does Ayub Alam handle projects end-to-end from requirements to deployment and support?',
     answer:
-      'Yes. He architects and ships custom business software, multi-tenant SaaS platforms, booking and billing systems, school ERP/LMS portals, and offline-first desktop POS and inventory engines — demonstrated in production projects including SajhaBook, StockForge, and WeAreKids.',
+      'Yes. Every engagement follows a clear 6-stage lifecycle: (1) Requirement discovery and scoping, (2) UI/UX design and system architecture, (3) Full-stack web, mobile, or desktop development with weekly demos, (4) Automated testing, QA, and performance tuning, (5) Domain, DNS, SSL, cloud hosting, CI/CD, and Play Store / App Store deployment, and (6) Ongoing monitoring, maintenance, bug fixes, and support.',
+  },
+  {
+    question: 'Does Ayub Alam develop custom software and CRM/ERP systems?',
+    answer:
+      'Yes. He architects and ships custom business software, multi-tenant SaaS platforms, CRM pipelines, booking and billing systems, school ERP/LMS portals, and offline-first desktop POS and inventory engines — demonstrated in production projects including SajhaBook, StockForge, and WeAreKids.',
+  },
+  {
+    question: 'Can Ayub Alam build on-demand delivery or booking apps?',
+    answer:
+      'Yes. He builds complete multi-sided on-demand ecosystems spanning customer apps, vendor portals, real-time GPS rider/driver dispatch apps, admin consoles, Socket.IO backends, and local/international payment gateways — demonstrated in Toeato (1,000+ daily orders), Ride App, and SajhaBook.',
   },
   {
     question: 'Does Ayub Alam build websites?',
     answer:
-      'Yes. He designs and develops custom, mobile-first, SEO-ready business websites, corporate portals, digital newsrooms, and booking platforms using React 19, TypeScript, Vue.js, Tailwind CSS, and Cloudflare edge infrastructure — such as Raut Legal Associates, Pradeshik Khabar, and Coiffure M-va Salon.',
+      'Yes. He designs and develops custom, mobile-first, SEO-ready business websites, corporate portals, digital newsrooms, and booking platforms using React 19, TypeScript, Vue.js, Tailwind CSS, and Cloudflare edge infrastructure — such as Pradeshik Khabar, Raut Legal Associates, DSA Infotech, and Coiffure M-va Salon.',
   },
   {
     question: 'Can Ayub Alam develop mobile applications?',
     answer:
-      'Yes. He builds cross-platform Android and iOS mobile apps primarily using Flutter and Dart with clean BLoC/Riverpod architecture, offline-first caching, real-time WebSockets, and automated Play Store / App Store delivery — including Ulipsu (10,000+ active students), Toeato, and Ride App.',
+      'Yes. He builds cross-platform Android and iOS mobile apps primarily using Flutter and Dart with clean BLoC/Riverpod architecture (plus React Native experience), offline-first caching, real-time WebSockets, and automated Play Store / App Store delivery — including Ulipsu (10,000+ active students), Toeato, and Ride App.',
+  },
+  {
+    question: 'Does Ayub Alam provide hosting, domain setup, deployment, and post-launch support?',
+    answer:
+      'Yes. He handles domain/DNS/SSL configuration, business email deliverability (SPF/DKIM/DMARC), Cloudflare/Firebase/AWS/GCP/DigitalOcean/Render hosting, Docker and GitHub Actions CI/CD, Google Play & App Store publishing, and flexible post-launch maintenance, bug fixing, backups, and security updates.',
   },
   {
     question: 'Does Ayub Alam provide SEO services?',
@@ -569,24 +1099,24 @@ export const GLOBAL_FAQS: ServiceFAQ[] = [
       'Yes. Since March 2026, Ayub Alam works independently as a freelance full-stack engineer and technical mentor, taking on end-to-end product builds, architecture reviews, performance/SEO audits, and ongoing engineering partnerships.',
   },
   {
-    question: 'Can businesses in Nepal hire Ayub Alam?',
+    question: 'Do you work with clients in Nepal and India?',
     answer:
-      'Yes. Ayub Alam actively builds software and websites for businesses across Nepal — including Birgunj, Parsa, Bara, Narayani, Madhesh Pradesh (Madhesh Province), Janakpur, Kathmandu, and Pokhara — with support for Nepali/English bilingual UIs, NPR (रु) invoicing, and local gateways like eSewa, Khalti, and Fonepay. All work is delivered remotely with roots in Parsa, Nepal (no fake branch offices).',
+      'Yes. Ayub Alam is based in Bengaluru, India with prior engineering experience in Birgunj, Nepal (Agram Infotech). He collaborates remotely with businesses across Nepal, India, and worldwide — supporting bilingual English/Nepali UIs, NPR/INR billing, and local payment gateways like eSewa, Khalti, Fonepay, and Stripe.',
   },
   {
-    question: 'Does Ayub Alam work with clients in India?',
+    question: 'What languages do you communicate in?',
     answer:
-      'Yes. He is currently based in Bengaluru (Bangalore), Karnataka, India, has worked with Indian engineering teams including Collective Artists Network India and Kidvento Education, and collaborates remotely with startups and enterprises across India.',
+      'Project calls, documentation, and ongoing support are available in English (Fluent), Hindi (Fluent), and Nepali (Native).',
   },
   {
     question: 'What technologies does Ayub Alam use?',
     answer:
-      'His core production stack includes Flutter, Dart, React 19, Vue.js, TypeScript, JavaScript, Python, Tailwind CSS, Node.js, Express, Socket.IO/WebSockets, WebRTC, Tauri 2.0, SQLite, PostgreSQL, MySQL, MongoDB, Firebase/Firestore, Redis, Cloudflare Pages/D1/R2, Docker, AWS, GCP, GitHub Actions, Fastlane, and the Google Gemini API.',
+      'His core production stack includes Flutter, Dart, React Native, React 19, Vue.js, TypeScript, JavaScript, PHP, Python, Tailwind CSS, Node.js, Express, Socket.IO/WebSockets, WebRTC, Tauri 2.0, SQLite, PostgreSQL, MySQL, MongoDB, Firebase/Firestore, Redis, Cloudflare Pages/D1/R2, Docker, AWS, GCP, Flutter Test, Jest, GitHub Actions, Fastlane, and the Google Gemini API.',
   },
   {
     question: 'How can I contact Ayub Alam for a software development project?',
     answer:
-      'You can reach out directly via email at alamayub85@gmail.com, submit a project brief on https://ayubalam.com.np/contact, or connect on LinkedIn (linkedin.com/in/alamayub) and GitHub (github.com/alamayub). He communicates in English, Hindi, and Nepali.',
+      'You can reach out directly via email at alamayub85@gmail.com, call +91 7483334286, submit a project brief on https://ayubalam.com.np/contact, or connect on LinkedIn (linkedin.com/in/alamayub) and GitHub (github.com/alamayub). He speaks English (Fluent), Hindi (Fluent), and Nepali (Native).',
   },
 ];
 

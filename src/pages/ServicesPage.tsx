@@ -1,27 +1,29 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Section, SectionHeader } from '../components/ui';
-import { FAQSection } from '../components/FAQSection';
 import { SEO } from '../components/SEO';
-import { SERVICE_OFFERINGS, SERVICE_AREAS, GLOBAL_FAQS } from '../constants/services';
+import { SERVICE_OFFERINGS, DELIVERY_LIFECYCLE } from '../constants/services';
 import { PERSONAL_INFO } from '../constants/portfolio';
 
 export function ServicesPage() {
   return (
     <div>
       <SEO
-        title="Software, Web, Mobile & SEO Services"
-        description="Custom software, SaaS, ERP, business websites, Flutter mobile apps, technical SEO, and IT consulting by Ayub Alam for Nepal and India."
+        title="Software, Apps, CRM, Hosting & Support"
+        description="End-to-end full-stack services from requirements to support: custom software, CRM/ERP, on-demand apps, websites, cloud hosting, SEO, and maintenance."
         keywords={[
           'Software Development Services',
           'Custom Software Development Nepal',
+          'On-Demand App Development',
+          'CRM and ERP Development',
           'Website Development Birgunj',
           'Mobile App Developer Nepal',
+          'Cloud Hosting and Deployment',
+          'Website and App Maintenance Support',
           'Full Stack Developer Bengaluru',
           'Technical SEO Services Birgunj',
           'IT Services Madhesh Pradesh',
           'Business Automation Nepal',
-          'Freelance Software Engineer India',
         ]}
         structuredData={{
           '@context': 'https://schema.org',
@@ -32,7 +34,7 @@ export function ServicesPage() {
               name: 'Ayub Alam — Software Engineering & IT Services',
               url: 'https://ayubalam.com.np/services',
               description:
-                'Independent full-stack software development, custom SaaS/ERP, business website development, Flutter mobile apps, technical SEO, and IT consulting serving clients across Nepal and India.',
+                'End-to-end full-stack software development from requirement discovery and UI/UX through development, QA testing, cloud hosting, deployment, and ongoing support — serving clients across Nepal and India.',
               provider: { '@id': 'https://ayubalam.com.np/#person' },
               email: `mailto:${PERSONAL_INFO.email}`,
               availableLanguage: ['English', 'Hindi', 'Nepali'],
@@ -51,7 +53,7 @@ export function ServicesPage() {
               ],
               hasOfferCatalog: {
                 '@type': 'OfferCatalog',
-                name: 'Software & IT Services',
+                name: 'Full-Stack Software & IT Services',
                 itemListElement: SERVICE_OFFERINGS.map((s) => ({
                   '@type': 'Offer',
                   itemOffered: {
@@ -64,30 +66,41 @@ export function ServicesPage() {
                 })),
               },
             },
-            {
-              '@type': 'FAQPage',
-              mainEntity: GLOBAL_FAQS.map((faq) => ({
-                '@type': 'Question',
-                name: faq.question,
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: faq.answer,
-                },
-              })),
-            },
           ],
         }}
       />
 
       <Section id="services">
         <SectionHeader
-          kicker="Services & Capabilities"
+          kicker={`Full-Stack Lifecycle · ${SERVICE_OFFERINGS.length} services`}
           title="Software engineering & IT solutions"
-          subtitle="End-to-end custom software, fast business websites, cross-platform mobile apps, technical SEO, and practical IT consulting — built directly by a senior engineer."
+          subtitle="From requirements and UI/UX through full-stack development, QA testing, cloud hosting, app store deployment, and ongoing maintenance and support."
           align="left"
           as="h1"
           className="mb-12"
         />
+
+        {/* End-to-End Delivery Lifecycle */}
+        <div className="mb-14 border-t border-b border-zinc-200 dark:border-zinc-800 py-8 sm:py-10">
+          <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-6">
+            How every project ships — Requirement to Support
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7">
+            {DELIVERY_LIFECYCLE.map((stage) => (
+              <div key={stage.step} className="space-y-1.5">
+                <p className="font-mono text-xs text-indigo-600 dark:text-indigo-400">
+                  {stage.step}
+                </p>
+                <h2 className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-50 tracking-tight">
+                  {stage.title}
+                </h2>
+                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  {stage.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
 
         <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-t border-b border-zinc-200 dark:border-zinc-800">
           {SERVICE_OFFERINGS.map((service, idx) => (
@@ -97,7 +110,7 @@ export function ServicesPage() {
             >
               <div className="lg:col-span-4">
                 <p className="font-mono text-xs text-zinc-600 dark:text-zinc-400 mb-1.5">
-                  0{idx + 1} · {service.kicker}
+                  {String(idx + 1).padStart(2, '0')} · {service.kicker}
                 </p>
                 <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
                   <Link
@@ -139,61 +152,6 @@ export function ServicesPage() {
             </article>
           ))}
         </div>
-      </Section>
-
-      {/* Honest Service Areas */}
-      <Section id="service-areas" className="border-t border-zinc-200 dark:border-zinc-800">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-          <div className="lg:col-span-5">
-            <SectionHeader
-              kicker="Where I Work"
-              title="Service areas across Nepal & India"
-              subtitle={SERVICE_AREAS.summary}
-              align="left"
-              className="mb-0"
-            />
-          </div>
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 border-t lg:border-t-0 pt-6 lg:pt-0 border-zinc-200 dark:border-zinc-800">
-            <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-900 dark:text-zinc-100 mb-3">
-                <MapPin size={14} aria-hidden="true" className="text-indigo-600 dark:text-indigo-400" />
-                <span>Nepal (Roots &amp; Remote Delivery)</span>
-              </p>
-              <ul className="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
-                {SERVICE_AREAS.nepal.map((place) => (
-                  <li key={place}>{place}</li>
-                ))}
-              </ul>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-3 leading-relaxed">
-                Academic roots in Birgunj &amp; Bhisawa, Parsa. Supports English/Nepali bilingual UX, NPR (रु) invoicing, and eSewa, Khalti, and Fonepay integrations.
-              </p>
-            </div>
-            <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-900 dark:text-zinc-100 mb-3">
-                <MapPin size={14} aria-hidden="true" className="text-indigo-600 dark:text-indigo-400" />
-                <span>India (Current Base &amp; Remote)</span>
-              </p>
-              <ul className="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
-                {SERVICE_AREAS.india.map((place) => (
-                  <li key={place}>{place}</li>
-                ))}
-              </ul>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-3 leading-relaxed">
-                Based in Bengaluru, Karnataka. Collaborating directly with startups, agencies, and product teams across India and global time zones.
-              </p>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* Complete AEO FAQ */}
-      <Section id="faq-section" className="border-t border-zinc-200 dark:border-zinc-800">
-        <FAQSection
-          faqs={GLOBAL_FAQS}
-          kicker="Questions & Answers"
-          title="Frequently asked questions"
-          subtitle="Clear, factual answers about services, availability, tech stack, and working together across Nepal and India."
-        />
       </Section>
 
       {/* Closing CTA */}

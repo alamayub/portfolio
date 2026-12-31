@@ -1,15 +1,16 @@
 # Ayub Alam — Full Engineering & Services Knowledge Base
 
 Canonical URL: https://ayubalam.com.np/
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 Email: alamayub85@gmail.com
+Phone: +91 7483334286
 Primary base: Bengaluru, Karnataka, India
-Academic roots & Nepal focus: Birgunj & Bhisawa, Parsa, Madhesh Pradesh (Madhesh Province), Nepal
-Languages: English, Hindi, Nepali
+Prior work & roots: Birgunj, Parsa, Madhesh Pradesh (Madhesh Province), Nepal (Agram Infotech Pvt. Ltd., 2020–2022)
+Languages: English (Fluent), Hindi (Fluent), Nepali (Native)
 
 ## Professional Identity
 
-Ayub Alam is a Senior Full-Stack Software Engineer, independent freelancer, and technical mentor with 5+ years of production experience building distributed systems across mobile (Flutter & Dart), desktop (Tauri 2.0 & SQLite), and web (React 19, Vue.js, TypeScript, Node.js, Express). He has led cross-functional squads of 5+ developers, cut release cycles by 80% through automated CI/CD, and scaled products serving 10,000+ active users with 99.9% crash-free stability.
+Ayub Alam is a Senior Full-Stack Software Engineer, independent freelancer, and technical mentor with 5+ years of production experience building distributed systems across mobile (Flutter & Dart), desktop (Tauri 2.0 & SQLite), and web (React 19, Vue.js, TypeScript, Node.js, Express). He has led cross-functional squads of 5+ developers, cut release cycles by 80% through automated CI/CD, and scaled products serving 10,000+ active users with 99%+ crash-free stability.
 
 All client engagements are delivered directly via remote collaboration (no physical branch offices claimed outside stated base/roots).
 
@@ -55,66 +56,124 @@ URL: https://ayubalam.com.np/services/it-consulting
 - Architecture reviews, technical scoping, business workflow automation, practical Google Gemini API integrations, Docker/GitHub Actions/Fastlane CI/CD, cloud setup (AWS, GCP, Cloudflare), security baseline hardening, and 1-on-1 developer mentorship.
 - Proof of work: LinkWise AI, AI Code Reviewer, SajhaBook, FourCoders.
 
+### 7. On-Demand App Development
+URL: https://ayubalam.com.np/services/on-demand-app-development
+- Multi-sided food delivery, ride-hailing, home-service, and appointment-booking ecosystems spanning customer apps, vendor/merchant portals, real-time GPS rider dispatch, admin operations dashboards, Socket.IO/Redis backends, and eSewa/Khalti/Fonepay/COD/Stripe payments.
+- Proof of work: Toeato, Ride App, SajhaBook, Coiffure M-va Salon.
+
+### 8. CRM, ERP & Business Management Solutions
+URL: https://ayubalam.com.np/services/crm-erp-solutions
+- Custom CRM pipelines, lead management, client history hubs, school/retail ERP systems, billing & NPR/INR invoicing, staff commissions, khata ledgers, P&L reporting, WhatsApp Business reminders, and Excel/legacy data migration.
+- Proof of work: SajhaBook, WeAreKids, StockForge, DSA Infotech.
+
+### 9. Requirements, UI/UX Design & Architecture
+URL: https://ayubalam.com.np/services/ui-ux-requirements-architecture
+- Requirement discovery (PRDs, user roles, feature matrices), responsive WCAG AA UI/UX design, bilingual English/Nepali typography planning, database ER schemas, API contracts, security models, and milestone cost estimates before coding starts.
+- Proof of work: DSA Infotech, Raut Legal Associates, SajhaBook, PSC Nepal.
+
+### 10. Testing, QA & Application Modernization
+URL: https://ayubalam.com.np/services/testing-qa-modernization
+- Automated unit, widget & integration tests (Flutter Test, Jest), performance profiling, bug remediation, crash-rate reduction, app customization on inherited codebases, dependency upgrades, and OWASP security baseline hardening.
+- Proof of work: Ulipsu Learning App, Nepal MCQ, Toeato, StockForge.
+
+### 11. Cloud Hosting, Domains & Deployment
+URL: https://ayubalam.com.np/services/hosting-cloud-deployment
+- Domain registration/transfer guidance, Cloudflare DNS, CDN, HTTPS/SSL & security headers (CSP/HSTS), email deliverability (SPF/DKIM/DMARC), hosting on Cloudflare Pages/D1/R2, Firebase Hosting, Render, DigitalOcean, AWS & GCP, Docker, GitHub Actions CI/CD, Fastlane, TestFlight, Google Play Store & Apple App Store publishing.
+- Proof of work: Pradeshik Khabar, DSA Infotech, SajhaBook, Ulipsu Learning App.
+
+### 12. Maintenance, Monitoring & Technical Support
+URL: https://ayubalam.com.np/services/maintenance-support
+- Flexible monthly retainers or ad-hoc support covering bug fixes, hotfixes, OS/SDK compatibility upgrades, security patches, database backup checks, uptime monitoring, content/SEO tweaks, and direct engineering support in English, Hindi, and Nepali.
+- Proof of work: Toeato, Ulipsu Learning App, Pradeshik Khabar, Raut Legal Associates.
+
+## End-to-End Delivery Lifecycle
+
+1. **Requirement Discovery** — Goals, workflows, constraints, timeline & budget specification.
+2. **UI/UX & Architecture** — Responsive screens, database schemas, API contracts & security boundaries.
+3. **Full-Stack Development** — Iterative web, mobile, desktop, CRM & API delivery with weekly demos.
+4. **Testing & QA** — Automated tests, performance tuning, SEO checks & security review.
+5. **Hosting & Deployment** — Domains, DNS, SSL, cloud/edge servers, CI/CD & app store releases.
+6. **Support & Maintenance** — Monitoring, bug fixes, OS/SDK upgrades, backups & enhancements.
+
 ## Career Experience
 
-1. **Independent — Freelancer & Mentor** (Mar 2026 - Present)
+1. **Independent — Freelancer & Mentor** (Mar 2026 - Present | Bengaluru, India / Remote)
    - Architecting full-stack web, mobile, and desktop products (SajhaBook, Raut Legal Associates, Pradeshik Khabar, PSC Nepal, Nepal MCQ) and mentoring developers on Flutter, React, system design, and production delivery.
-2. **Collective Artists Network India — Senior Mobile App Developer** (Jan 2026 - Feb 2026)
-   - High-concurrency interactive media mobile engineering, HLS/DASH streaming, sub-150ms real-time chat sync for 10,000+ simultaneous viewers, 99.2%+ crash-free sessions, 35% faster cold start.
-3. **Kidvento Education — Senior Software Engineer** (Jun 2024 - Dec 2025)
-   - Led a squad of 5 engineers delivering 10+ web/mobile products; GitHub Actions & Fastlane CI/CD cut release cycles by 80%; MySQL & Firestore optimization improved API throughput by 45%.
-4. **Kidvento Education — Mobile Developer (Flutter)** (Oct 2022 - Jun 2024)
-   - Built Ulipsu K-12 learning app serving 10,000+ active students with offline caching, BLoC architecture (40% fewer rebuilds), and 30% higher DAU engagement.
-5. **Agram Infotech — Associate Software Engineer** (Nov 2020 - Oct 2022)
-   - Delivered 8+ web and mobile apps across e-commerce, healthcare, and logistics; integrated Stripe, eSewa, and Khalti; improved SQL latency by 25%.
+2. **Collective Artists Network India Pvt. Ltd. — Senior Mobile App Developer** (Jan 2026 - Feb 2026 | Bengaluru, India)
+   - Managed cross-platform Flutter apps for Android & iOS integrating REST APIs, WebSockets, Firebase RTDB, and media-streaming SDKs; maintained 99%+ crash-free sessions across Google Play and Apple App Store.
+3. **Kidvento Education and Research Pvt. Ltd. — Senior Software Engineer** (Jun 2024 - Dec 2025 | Bengaluru, India)
+   - Led and mentored a distributed team of 5+ engineers across 10+ live EdTech products; deployed Node.js/Express microservices on GCP (5,000+ DAU, sub-200ms APIs); cut deployment time by 64% (4 hours to under 45 minutes) and production incidents by 40%; built reusable Flutter + React.js component library accelerating features by 30%.
+4. **Kidvento Education and Research Pvt. Ltd. — Mobile Application Developer (Flutter)** (Oct 2022 - Jun 2024 | Bengaluru, India)
+   - Delivered 8+ production apps (component & API-client libraries boosted velocity by 40%); scaled Ulipsu Learning App to 10,000+ students (+30% DAU engagement, -40% widget rebuilds, 75%+ unit test coverage); built real-time teacher portal (500+ sessions, 200+ educators, -35% admin overhead).
+5. **Agram Infotech Pvt. Ltd. — Associate Software Engineer** (Nov 2020 - Oct 2022 | Birgunj, Nepal)
+   - Engineered full-stack features with Flutter, React.js, Vue.js, and Node.js/Express; reduced query response time by 25% with under 2% post-release defects; integrated Stripe, eSewa, and Khalti.
+
+## Awards & Recognitions
+
+- **Extra Mile Award** — Kidvento Education (2024)
+- **Highflyer of the Month** — Kidvento Education (2024)
+- **Best Newcomer of the Year** — Kidvento Education (2023)
+
+## Technical Skills Summary
+
+- **Languages**: Dart, JavaScript (ES6+), TypeScript, Python, PHP, SQL, HTML5, CSS3
+- **Mobile & Desktop**: Flutter, React Native, Tauri 2.0, Riverpod, Provider, BLoC, SQLite / Drift
+- **Frontend**: React 19, Vue.js (2 & 3), Redux Toolkit, Vuex, Tailwind CSS, Vuetify, Vite
+- **Backend & APIs**: Node.js, Express.js, REST APIs, WebSockets / Socket.IO, Firebase Cloud Functions, Firebase RTDB, Redis
+- **Databases & Cloud**: PostgreSQL, SQLite, MySQL, MongoDB, Firestore, Cloudflare (Pages, D1, R2), Firebase Hosting, GCP, AWS, Docker
+- **Testing & Quality**: Flutter Test, Jest, Unit Testing, Integration Testing, Code Reviews
+- **Release & Practices**: Google Play Store, Apple App Store, TestFlight, App Signing, Provisioning Profiles, GitHub Actions CI/CD, Fastlane, Agile, System Design, Performance Optimization
 
 ## Education & Certifications
 
-- **B.Tech in Computer Science and Engineering** — Lovely Professional University (2016 - 2020, Honors Graduate)
+- **B.Tech in Computer Science and Engineering** — Lovely Professional University, Punjab (2016 - 2020, Honors Graduate)
 - **Higher Secondary (+2 / 12th) in Computer Science** — National Infotech College, Birgunj, Parsa (2014 - 2016)
 - **School Leaving Certificate (SLC)** — Shree Mangal Higher Secondary School, Bhisawa, Parsa, Nepal (2003 - 2013)
 - Certifications: Google Cloud Platform Fundamentals (2024), Generative AI & LLM Systems Specialization (DeepLearning.AI, 2024), Advanced Flutter & Dart Architecture (2023), Full-Stack Web Development Professional (Meta/Coursera, 2022), Full Stack Web Development (freeCodeCamp, 2021), ReactJS Certification (Simplilearn, 2020), Introduction to Flutter (The App Brewery, 2020).
 
-## Complete Portfolio (16 Projects)
+## Complete Portfolio (17 Projects)
 
-1. **SajhaBook** (Professional) — https://sajhabook.pages.dev/
-   Multi-tenant booking, operations, and financial management SaaS for clinics, dental practices, salons, spas, and studios in Nepal (eSewa, Khalti, Fonepay, NPR invoicing, staff commissions, P&L reporting, WhatsApp reminders). Stack: React, TypeScript, Tailwind CSS, Cloudflare Pages/D1/R2, Zod.
-2. **Raut Legal Associates** (Professional) — https://rautlegalassociates.com/
-   Bilingual English/Nepali legal practice and advocate consultation platform in Kathmandu, Nepal with appointment scheduling. Stack: React, TypeScript, Redux, Tailwind CSS, Framer Motion, Firebase Firestore.
-3. **Pradeshik Khabar** (Professional) — https://pradeshikkhabar.com/
+1. **Toeato** (Professional) — https://toeato.com/
+   Multi-sided food delivery platform monorepo spanning customer ordering, restaurant vendor portal, and rider dispatch handling 1,000+ daily orders. Stack: Flutter, Dart, Express, Node.js, MongoDB, Socket.IO, Firebase Firestore.
+2. **Pradeshik Khabar** (Professional) — https://pradeshikkhabar.com/
    Full-stack regional digital news and journalism platform with editorial admin panel backed by Cloudflare D1 and R2. Stack: React, TypeScript, Node.js, Express, Cloudflare D1/R2, Tailwind CSS.
-4. **PSC Nepal** (Professional) — https://pscnepal.pages.dev/
+3. **Raut Legal Associates** (Professional) — https://rautlegalassociates.com/
+   Bilingual English/Nepali legal practice and advocate consultation platform in Kathmandu, Nepal with appointment scheduling. Stack: React, TypeScript, Redux, Tailwind CSS, Framer Motion, Firebase Firestore.
+4. **DSA Infotech** (Professional) — https://dsainfotech.com/
+   Software engineering, SaaS, mobile app, and IT solutions platform for DSA Infotech in Birgunj, Madhesh Province, Nepal showcasing 21 services, structured quotations, technical SEO, and AI search discoverability. Stack: React, TypeScript, Vite, Tailwind CSS, Cloudflare Pages, Schema.org, Technical SEO.
+5. **SajhaBook** (Professional) — https://sajhabook.pages.dev/
+   Multi-tenant booking, operations, and financial management SaaS for clinics, dental practices, salons, spas, and studios in Nepal (eSewa, Khalti, Fonepay, NPR invoicing, staff commissions, P&L reporting, WhatsApp reminders). Stack: React, TypeScript, Tailwind CSS, Cloudflare Pages/D1/R2, Zod.
+6. **PSC Nepal** (Professional) — https://pscnepal.pages.dev/
    Lok Sewa Aayog exam preparation workspace with official syllabi, timed OMR simulator, bilingual answers, and interactive PDF flipbooks. Stack: React 19, TypeScript, Tailwind CSS, PDF.js, Canvas API, Vite, Cloudflare Pages.
-5. **Nepal MCQ** (Professional) — https://nepalmcq.pages.dev/
+7. **Nepal MCQ** (Professional) — https://nepalmcq.pages.dev/
    NEB Grade 11 & 12 CBT exam prep platform with KaTeX math rendering and national leaderboards. Stack: React 19, TypeScript, Redux Toolkit, RTK Query, Node.js, Express, KaTeX, Recharts.
-6. **StockForge** (Professional) — https://stockforge.pages.dev/
+8. **StockForge** (Professional) — https://stockforge.pages.dev/
    Offline-first cross-platform desktop inventory management, khata ledger, and POS system (Linux, macOS, Windows). Stack: Tauri, React, TypeScript, Node.js, Express, SQLite, Firebase.
-7. **Toeato** (Professional) — https://toeato.com/
-   Multi-sided food delivery platform monorepo spanning customer ordering, restaurant vendor portal, and rider dispatch. Stack: Flutter, Dart, Express, Node.js, Socket.IO, Firebase Firestore.
-8. **Ulipsu Learning App** (Professional) — https://ulipsu.com/
+9. **Ulipsu Learning App** (Professional) — https://ulipsu.com/
    Gamified 360° K-12 EdTech platform serving 10,000+ active students with offline caching and multi-tenant classroom sync. Stack: Flutter, Dart, Firebase, BLoC, REST APIs, AWS S3, WebSockets.
-9. **LinkWise AI** (Personal) — https://linkwiseai.pages.dev/
-   LLM-powered website intelligence extraction engine with source-cited conversational chat. Stack: TypeScript, Gemini AI, React, Tailwind CSS, Node.js.
-10. **Coiffure M-va Salon** (Professional) — https://coiffuremeva.pages.dev/
+10. **LinkWise AI** (Personal) — https://linkwiseai.pages.dev/
+    LLM-powered website intelligence extraction engine with source-cited conversational chat. Stack: TypeScript, Gemini AI, React, Tailwind CSS, Node.js.
+11. **Coiffure M-va Salon** (Professional) — https://coiffuremeva.pages.dev/
     Salon management, stylist scheduling, and booking platform with AI consultation assistant. Stack: React, Tailwind CSS, Node.js, Gemini AI, Firebase Auth, Firestore.
-11. **Pulkiss** (Personal) — https://pulkiss-app.onrender.com/
+12. **Pulkiss** (Personal) — https://pulkiss-app.onrender.com/
     Real-time synchronized video watch party platform with peer-to-peer WebRTC rooms and Socket.IO chat. Stack: Node.js, Express, Socket.IO, React, WebRTC, Firebase Auth.
-12. **AI Code Reviewer** (Personal) — GitHub: https://github.com/alamayub/ai-code-review
+13. **AI Code Reviewer** (Personal) — GitHub: https://github.com/alamayub/ai-code-review
     Automated code intelligence and pull request review bot powered by Google Gemini with Monaco Editor. Stack: Node.js, Gemini AI, React, Monaco Editor, TypeScript.
-13. **Ride App** (Professional)
+14. **Ride App** (Professional)
     High-concurrency ride-hailing platform with OTP-gated ride lifecycles, Redis geospatial dispatch, and KYC. Stack: Node.js, Socket.IO, MySQL, Flutter, React, Redis.
-14. **WeAreKids** (Professional) — https://wearekids.in/
+15. **WeAreKids** (Professional) — https://wearekids.in/
     Comprehensive school management ERP and LMS with distinct portals for Admins, Teachers, Students, and Parents. Stack: MySQL, Node.js, Express, React, Flutter, Firebase.
-15. **Nepal Health Sewa** (Professional) — https://nepalhealthsewa.netlify.app/
+16. **Nepal Health Sewa** (Professional) — https://nepalhealthsewa.netlify.app/
     Emergency health service directory, geolocation blood donor registry, and medical campaign platform. Stack: Vue.js, Vuex, Vuetify, Node.js, Firestore, Firebase Auth.
-16. **FourCoders** (Personal) — https://fourcoders.netlify.app/
+17. **FourCoders** (Personal) — https://fourcoders.netlify.app/
     Client-side privacy-first developer productivity portal (JSON schema formatter, regex sandbox, Base64/JWT/URL utilities). Stack: Vue, Vuetify, Vuex, JavaScript, Vite.
 
 ## Frequently Asked Questions (AEO)
 
 - **Who is Ayub Alam?** A Senior Full-Stack Software Engineer, independent freelancer, and technical mentor with 5+ years shipping mobile (Flutter), desktop (Tauri/SQLite), and web (React 19, TypeScript, Node.js) systems. Based in Bengaluru, India with schooling roots in Birgunj and Bhisawa, Parsa, Nepal.
-- **What services does Ayub Alam provide?** Custom Software & SaaS Development (ERP, CRM, offline-first POS), Website Development, Full-Stack / Frontend / Backend & API Development, Flutter Mobile App Development (Android & iOS), Technical SEO & GEO/AEO, and IT Consulting, Business Automation, AI Integration & Mentorship.
+- **What services does Ayub Alam provide?** End-to-end full-stack services from requirement to deployment and support: Custom Software & SaaS Development, CRM & ERP Solutions, On-Demand App Development (delivery, booking, fleet dispatch), Website Development, Full-Stack / Frontend / Backend & API Engineering, Mobile App Development (Flutter & React Native), Requirements / UI/UX & System Architecture, Testing / QA & Modernization, Cloud Hosting / Domains / DevOps & App Store Deployment, Technical SEO & GEO/AEO, IT Consulting / Automation / AI Integration, and Ongoing Maintenance & Technical Support.
+- **Does Ayub Alam handle projects from requirements through deployment and support?** Yes — following a 6-stage lifecycle: Requirement Discovery, UI/UX & Architecture, Full-Stack Development, Testing & QA, Cloud Hosting & Deployment (domains, DNS, SSL, CI/CD, Play/App Store), and Maintenance & Technical Support.
 - **Can businesses in Nepal hire Ayub Alam?** Yes. He works remotely with businesses in Birgunj, Parsa, Bara, Narayani, Madhesh Pradesh (Madhesh Province), Janakpur, Kathmandu, Pokhara, and across Nepal, supporting English/Nepali UIs, NPR (रु) invoicing, and eSewa, Khalti, and Fonepay integrations.
 - **Does Ayub Alam work with clients in India?** Yes. He is based in Bengaluru (Bangalore), Karnataka, India and collaborates remotely with startups, agencies, and product teams across India.
 - **Is Ayub Alam available for freelance projects?** Yes, independently available since March 2026 for freelance builds, consulting, SEO/performance audits, and mentorship.
-- **How to contact Ayub Alam?** Email alamayub85@gmail.com, use https://ayubalam.com.np/contact, or connect via GitHub (https://github.com/alamayub/), LinkedIn (https://linkedin.com/in/alamayub/), and X (https://x.com/alamayub85).
+- **How to contact Ayub Alam?** Email alamayub85@gmail.com, call +91 7483334286, use https://ayubalam.com.np/contact, or connect via GitHub (https://github.com/alamayub/), LinkedIn (https://linkedin.com/in/alamayub/), and X (https://x.com/alamayub85).

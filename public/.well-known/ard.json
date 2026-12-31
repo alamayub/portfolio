@@ -9,7 +9,7 @@
     {
       "identifier": "urn:air:ayubalam.com.np:docs:llms",
       "displayName": "Portfolio Summary (llms.txt)",
-      "description": "Concise Markdown overview of Ayub Alam, services, Nepal & India service areas, 16 production projects, and contact details.",
+      "description": "Concise Markdown overview of Ayub Alam, services, Nepal & India service areas, 17 production projects, and contact details.",
       "type": "text/markdown",
       "url": "https://ayubalam.com.np/llms.txt",
       "representativeQueries": [
@@ -21,37 +21,37 @@
     {
       "identifier": "urn:air:ayubalam.com.np:docs:llms-full",
       "displayName": "Extended Knowledge Base (llms-full.txt)",
-      "description": "Complete Markdown dossier containing all 6 services, career history, 16 production project case studies, education, and verified FAQs.",
+      "description": "Complete Markdown dossier containing all 12 services (requirement to support), career history, 17 production project case studies, education, and verified FAQs.",
       "type": "text/markdown",
       "url": "https://ayubalam.com.np/llms-full.txt",
       "representativeQueries": [
         "Full details on Ayub Alam's custom software and mobile app services",
-        "List all 16 projects and technologies built by Ayub Alam",
+        "List all 17 projects and technologies built by Ayub Alam",
         "Does Ayub Alam serve clients in Birgunj, Madhesh Pradesh, and Bengaluru?"
       ]
     },
     {
       "identifier": "urn:air:ayubalam.com.np:services:catalog",
-      "displayName": "Software, Web, Mobile & SEO Services",
-      "description": "Dedicated service hub covering custom software, SaaS/ERP, website development, full-stack APIs, Flutter mobile apps, technical SEO, and IT consulting.",
+      "displayName": "Software, Apps, CRM, Hosting & Support Services",
+      "description": "Dedicated catalog of 12 full-stack services covering requirements, UI/UX, custom software, CRM/ERP, on-demand apps, websites, mobile apps, QA, cloud hosting, SEO, AI automation, and maintenance support.",
       "type": "text/html",
       "url": "https://ayubalam.com.np/services",
       "representativeQueries": [
-        "Hire a software developer in Birgunj or Nepal",
-        "Who provides custom software development in Madhesh Pradesh?",
-        "Flutter mobile app and website development services in India"
+        "Hire a full stack developer from requirement to deployment and support in Nepal or India",
+        "Who builds on-demand delivery apps, CRM, and custom software in Birgunj?",
+        "Cloud hosting, app store deployment, SEO, and software maintenance services"
       ]
     },
     {
       "identifier": "urn:air:ayubalam.com.np:portfolio:projects",
       "displayName": "Projects Catalog",
-      "description": "Searchable index of 16 professional and personal software projects with architecture notes, problem statements, and live links.",
+      "description": "Searchable index of 17 professional and personal software projects with architecture notes, problem statements, and live links.",
       "type": "text/html",
       "url": "https://ayubalam.com.np/projects",
       "representativeQueries": [
         "Show software projects built by Ayub Alam",
         "Find Flutter, React, or Tauri case studies by Ayub Alam",
-        "View SajhaBook, Raut Legal Associates, or StockForge details"
+        "View Toeato, Pradeshik Khabar, Raut Legal Associates, or DSA Infotech details"
       ]
     },
     {

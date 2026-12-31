@@ -1,28 +1,28 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Hero } from '../components/Hero';
 import { Testimonials } from '../components/Testimonials';
 import { Section } from '../components/ui';
 import { ProjectPreview } from '../components/ProjectPreview';
+import { TechMarquee } from '../components/TechMarquee';
 import {
   PROJECTS,
-  TECH_STACK,
   ABOUT_ME,
   PERSONAL_INFO,
   EXPERIENCE,
 } from '../constants/portfolio';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SEO } from '../components/SEO';
-import { FAQSection } from '../components/FAQSection';
 import {
   SERVICE_OFFERINGS,
-  SERVICE_AREAS,
-  GLOBAL_FAQS,
+  DELIVERY_LIFECYCLE,
 } from '../constants/services';
 
 export function HomePage() {
   const featuredProjects = PROJECTS.slice(0, 4);
+  const [activeProjectIndex, setActiveProjectIndex] = useState(0);
+  const activeProject = featuredProjects[activeProjectIndex] || featuredProjects[0];
   const recentRoles = EXPERIENCE.slice(0, 3);
-  const homeFaqs = GLOBAL_FAQS.slice(0, 6);
 
   return (
     <div>
@@ -65,7 +65,13 @@ export function HomePage() {
               jobTitle: 'Senior Full-Stack Software Engineer',
               url: 'https://ayubalam.com.np/',
               email: 'mailto:alamayub85@gmail.com',
+              telephone: '+91-7483334286',
               image: 'https://ayubalam.com.np/og-image.png',
+              award: [
+                'Extra Mile Award — Kidvento Education (2024)',
+                'Highflyer of the Month — Kidvento Education (2024)',
+                'Best Newcomer of the Year — Kidvento Education (2023)',
+              ],
               worksFor: {
                 '@type': 'Organization',
                 name: 'Independent (Freelance & Mentorship)',
@@ -137,17 +143,6 @@ export function HomePage() {
                 { '@type': 'Country', name: 'India' },
               ],
             },
-            {
-              '@type': 'FAQPage',
-              mainEntity: homeFaqs.map((faq) => ({
-                '@type': 'Question',
-                name: faq.question,
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: faq.answer,
-                },
-              })),
-            },
           ],
         }}
       />
@@ -171,23 +166,23 @@ export function HomePage() {
         </div>
       </div>
 
-      {/* Selected Work (Flat 2x2 Grid, Zero Card Chrome) */}
-      <Section id="featured-projects">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      {/* Selected Work (Compact Interactive Index + Live Preview) */}
+      <Section id="featured-projects" className="py-12 sm:py-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-8">
           <div>
-            <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">
+            <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
               Selected Work
             </p>
             <h2
               className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-zinc-900 dark:text-zinc-50"
               style={{ textWrap: 'balance' }}
             >
-              Featured systems & production applications
+              Featured systems &amp; production applications
             </h2>
           </div>
           <Link
             to="/projects"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors shrink-0 self-start sm:self-auto"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors shrink-0 self-start sm:self-auto whitespace-nowrap"
           >
             <span>All {PROJECTS.length} projects</span>
             <ArrowRight
@@ -198,55 +193,151 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-          {featuredProjects.map((project) => (
-            <article key={project.id} className="group flex flex-col">
-              <Link
-                to={`/projects?project=${project.id}`}
-                aria-label={`View ${project.title} case study`}
-                className="block relative aspect-[16/10] rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 mb-4"
-              >
-                <ProjectPreview
-                  project={project}
-                  imgClassName="group-hover:scale-[1.025] transition-transform duration-300"
-                />
-              </Link>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start lg:items-center">
+          {/* Left: Ultra-Compact 4-Row Project Index */}
+          <div className="lg:col-span-7 border-t border-b border-zinc-200 dark:border-zinc-800 divide-y divide-zinc-200 dark:divide-zinc-800">
+            {featuredProjects.map((project, idx) => {
+              const isActive = idx === activeProjectIndex;
+              const hasLive = Boolean(project.live && project.live !== '#');
+              return (
+                <article
+                  key={project.id}
+                  onMouseEnter={() => setActiveProjectIndex(idx)}
+                  onFocus={() => setActiveProjectIndex(idx)}
+                  className={`group relative transition-colors duration-150 ${
+                    isActive
+                      ? 'lg:bg-zinc-50/90 lg:dark:bg-zinc-900/50'
+                      : 'hover:bg-zinc-50/60 dark:hover:bg-zinc-900/30'
+                  }`}
+                >
+                  <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 py-3.5 sm:py-4 px-2 sm:px-3">
+                    {/* Mobile/Tablet Compact Thumbnail */}
+                    <Link
+                      to={`/projects?project=${project.id}`}
+                      aria-label={`View ${project.title} case study`}
+                      className="lg:hidden relative w-20 sm:w-28 shrink-0 aspect-[16/10] rounded-md overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 mt-0.5 sm:mt-0"
+                    >
+                      <ProjectPreview
+                        project={project}
+                        imgClassName="group-hover:scale-[1.03] transition-transform duration-200"
+                      />
+                    </Link>
 
-              <div className="flex items-center justify-between gap-2 text-xs text-zinc-600 dark:text-zinc-400 mb-1.5">
-                <span>
-                  {project.category}
-                  {project.live && project.live !== '#' ? ' · Live Production' : ''}
-                </span>
-                {project.live && project.live !== '#' && (
+                    {/* Editorial Index Number */}
+                    <span
+                      className={`hidden sm:inline-block font-mono text-xs tabular-nums w-6 shrink-0 transition-colors ${
+                        isActive
+                          ? 'text-indigo-600 dark:text-indigo-400 font-medium'
+                          : 'text-zinc-500 dark:text-zinc-400'
+                      }`}
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+
+                    {/* Project Meta */}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <Link
+                          to={`/projects?project=${project.id}`}
+                          className={`font-display text-base sm:text-[17px] font-semibold tracking-tight transition-colors truncate focus-visible:outline-none focus-visible:underline ${
+                            isActive
+                              ? 'lg:text-indigo-600 lg:dark:text-indigo-400 text-zinc-900 dark:text-zinc-50'
+                              : 'text-zinc-900 dark:text-zinc-50 group-hover:text-indigo-600 dark:group-hover:text-indigo-400'
+                          }`}
+                        >
+                          {project.title}
+                        </Link>
+                        <div className="flex items-center gap-2.5 shrink-0">
+                          {hasLive && (
+                            <a
+                              href={project.live}
+                              target="_blank"
+                              rel="noreferrer"
+                              aria-label={`Visit ${project.title} live website`}
+                              className="inline-flex items-center gap-0.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors whitespace-nowrap"
+                            >
+                              <span className="hidden sm:inline">Live</span>
+                              <ArrowUpRight size={13} aria-hidden="true" />
+                            </a>
+                          )}
+                          <Link
+                            to={`/projects?project=${project.id}`}
+                            aria-label={`Open ${project.title} case study`}
+                            className={`inline-flex items-center transition-all duration-150 ${
+                              isActive
+                                ? 'text-indigo-600 dark:text-indigo-400 translate-x-0.5'
+                                : 'text-zinc-500 dark:text-zinc-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:translate-x-0.5'
+                            }`}
+                          >
+                            <ArrowRight size={14} aria-hidden="true" />
+                          </Link>
+                        </div>
+                      </div>
+
+                      <p className="text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-400 line-clamp-1 mt-0.5 leading-snug">
+                        {project.description}
+                      </p>
+
+                      <p className="text-[11px] font-mono text-zinc-600 dark:text-zinc-400 mt-1 truncate">
+                        {project.category}
+                        <span aria-hidden="true" className="mx-1.5 text-zinc-300 dark:text-zinc-700">
+                          ·
+                        </span>
+                        {project.tech.slice(0, 3).join(' · ')}
+                        {project.tech.length > 3 ? ` +${project.tech.length - 3}` : ''}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Right: Desktop Single Live Preview Panel */}
+          <div className="hidden lg:block lg:col-span-5">
+            <Link
+              to={`/projects?project=${activeProject.id}`}
+              aria-label={`View ${activeProject.title} case study`}
+              className="group block relative aspect-[16/10] rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900"
+            >
+              <ProjectPreview
+                key={activeProject.id}
+                project={activeProject}
+                imgClassName="group-hover:scale-[1.02] transition-transform duration-200"
+              />
+            </Link>
+
+            <div className="mt-3 flex items-baseline justify-between gap-4 text-xs">
+              <div className="min-w-0">
+                <p className="font-display text-sm font-semibold text-zinc-900 dark:text-zinc-50 truncate">
+                  {activeProject.title}
+                </p>
+                <p className="text-zinc-600 dark:text-zinc-400 truncate mt-0.5">
+                  {activeProject.category} · {activeProject.tech.slice(0, 4).join(', ')}
+                </p>
+              </div>
+              <div className="flex items-center gap-3 shrink-0">
+                {activeProject.live && activeProject.live !== '#' && (
                   <a
-                    href={project.live}
+                    href={activeProject.live}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`Visit ${project.title} live website`}
-                    className="inline-flex items-center gap-0.5 text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
+                    className="inline-flex items-center gap-0.5 font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors whitespace-nowrap"
                   >
-                    <span>Visit {project.title}</span>
+                    <span>Visit site</span>
                     <ArrowUpRight size={12} aria-hidden="true" />
                   </a>
                 )}
+                <Link
+                  to={`/projects?project=${activeProject.id}`}
+                  className="inline-flex items-center gap-1 font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors whitespace-nowrap"
+                >
+                  <span>Details</span>
+                  <ArrowRight size={12} aria-hidden="true" />
+                </Link>
               </div>
-
-              <Link to={`/projects?project=${project.id}`}>
-                <h3 className="font-display text-xl font-semibold text-zinc-900 dark:text-zinc-50 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors tracking-tight mb-1.5">
-                  {project.title}
-                </h3>
-              </Link>
-
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2 leading-relaxed mb-3">
-                {project.description}
-              </p>
-
-              <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400 mt-auto">
-                {project.tech.slice(0, 4).join(' · ')}
-                {project.tech.length > 4 ? ` · +${project.tech.length - 4}` : ''}
-              </p>
-            </article>
-          ))}
+            </div>
+          </div>
         </div>
       </Section>
 
@@ -355,71 +446,28 @@ export function HomePage() {
         </div>
       </Section>
 
-      {/* Technical Arsenal (Minimal Hairline Spec Table) */}
-      <Section id="tech-preview" className="border-t border-zinc-200 dark:border-zinc-800">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">
-              Capabilities
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-zinc-900 dark:text-zinc-50">
-              Technical stack
-            </h2>
-          </div>
-          <Link
-            to="/skills"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors shrink-0"
-          >
-            <span>Explore full toolkit</span>
-            <ArrowRight
-              size={14}
-              aria-hidden="true"
-              className="group-hover:translate-x-0.5 transition-transform"
-            />
-          </Link>
-        </div>
+      {/* Technical Stack (Dual-Row Marquee) */}
+      <TechMarquee />
 
-        <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-t border-b border-zinc-200 dark:border-zinc-800">
-          {TECH_STACK.map((cat) => (
-            <div
-              key={cat.category}
-              className="py-4 sm:py-5 grid grid-cols-1 md:grid-cols-12 gap-1.5 md:gap-8 items-baseline"
-            >
-              <div className="md:col-span-4 flex items-baseline gap-2">
-                <h3 className="font-display text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  {cat.category}
-                </h3>
-                <span className="font-mono text-[11px] tabular-nums text-zinc-600 dark:text-zinc-400">
-                  {cat.skills.length}
-                </span>
-              </div>
-              <p className="md:col-span-8 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                {cat.skills.map((s) => s.name).join(' · ')}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Services & Service Areas (Minimal Hairline Band) */}
-      <Section id="services-preview" className="border-t border-zinc-200 dark:border-zinc-800">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      {/* Services & Service Areas (Compact Hairline Grid + Lifecycle Strip) */}
+      <Section id="services-preview" className="border-t border-zinc-200 dark:border-zinc-800 py-14 sm:py-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
-            <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">
-              Services
+            <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
+              Services · Requirement to Support
             </p>
             <h2
               className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-zinc-900 dark:text-zinc-50"
               style={{ textWrap: 'balance' }}
             >
-              Custom software, websites, mobile apps &amp; SEO
+              Software, apps on demand, CRM, hosting &amp; support
             </h2>
           </div>
           <Link
             to="/services"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors shrink-0 self-start sm:self-auto"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors shrink-0 self-start sm:self-auto whitespace-nowrap"
           >
-            <span>All services &amp; FAQs</span>
+            <span>All {SERVICE_OFFERINGS.length} services &amp; lifecycle</span>
             <ArrowRight
               size={14}
               aria-hidden="true"
@@ -428,64 +476,50 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7 border-t border-zinc-200 dark:border-zinc-800 pt-8 mb-8">
+        {/* Inline 6-Stage Delivery Lifecycle Strip */}
+        <ol className="flex flex-wrap items-center gap-x-5 gap-y-2 py-3.5 mb-7 border-y border-zinc-200 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400">
+          {DELIVERY_LIFECYCLE.map((stage, idx) => (
+            <li key={stage.step} className="inline-flex items-center gap-1.5">
+              <span className="font-mono text-indigo-600 dark:text-indigo-400 tabular-nums">
+                {stage.step}
+              </span>
+              <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                {stage.title}
+              </span>
+              {idx < DELIVERY_LIFECYCLE.length - 1 && (
+                <span aria-hidden="true" className="text-zinc-300 dark:text-zinc-700 ml-3 hidden sm:inline">
+                  &rarr;
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5 mb-7">
           {SERVICE_OFFERINGS.map((service, idx) => (
             <Link
               key={service.slug}
               to={`/services/${service.slug}`}
-              className="group block space-y-1.5"
+              className="group block py-1 space-y-1 transition-colors"
             >
-              <p className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
-                0{idx + 1} · {service.kicker}
-              </p>
-              <h3 className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-50 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors tracking-tight">
-                {service.shortTitle}
-              </h3>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="font-display text-[15px] font-semibold text-zinc-900 dark:text-zinc-50 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors tracking-tight truncate">
+                  {service.shortTitle}
+                </h3>
+                <span className="font-mono text-[11px] tabular-nums text-zinc-500 dark:text-zinc-400 shrink-0">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+              </div>
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">
                 {service.summary}
               </p>
             </Link>
           ))}
         </div>
-
-        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 pt-5 border-t border-zinc-100 dark:border-zinc-900 max-w-4xl leading-relaxed">
-          {SERVICE_AREAS.summary} Serving businesses in{' '}
-          <span className="text-zinc-800 dark:text-zinc-200 font-medium">
-            Birgunj, Parsa, Madhesh Pradesh (Madhesh Province), Narayani, Bara, Janakpur, Kathmandu, Pokhara
-          </span>{' '}
-          and{' '}
-          <span className="text-zinc-800 dark:text-zinc-200 font-medium">
-            Bengaluru (Bangalore), Karnataka, and across India
-          </span>
-          .
-        </p>
       </Section>
 
       {/* Testimonials */}
       <Testimonials />
-
-      {/* AEO FAQ Preview */}
-      <Section id="home-faq" className="border-t border-zinc-200 dark:border-zinc-800">
-        <FAQSection
-          faqs={homeFaqs}
-          kicker="Questions & Answers"
-          title="Frequently asked questions"
-          subtitle="Quick facts about services, technologies, pricing approach, and working together across Nepal and India."
-        />
-        <div className="mt-6">
-          <Link
-            to="/services#faq"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
-          >
-            <span>Read all {GLOBAL_FAQS.length} FAQs</span>
-            <ArrowRight
-              size={14}
-              aria-hidden="true"
-              className="group-hover:translate-x-0.5 transition-transform"
-            />
-          </Link>
-        </div>
-      </Section>
 
       {/* Minimal Closing Band */}
       <Section id="cta" className="border-t border-zinc-200 dark:border-zinc-800">

@@ -8,23 +8,29 @@ Canonical domain: https://ayubalam.com.np/ (alternate mirror: https://ayub.pages
 
 ## Core Pages
 
-- [Home](https://ayubalam.com.np/): Overview, featured production work, services, experience summary, Nepal & India service coverage, and FAQs.
-- [Services](https://ayubalam.com.np/services): Complete catalog of software engineering, website, mobile app, SEO, and IT consulting services with full FAQ.
-- [Projects](https://ayubalam.com.np/projects): 16 production web, mobile, desktop, and AI systems with problem statements, architectures, and live URLs.
+- [Home](https://ayubalam.com.np/): Overview, featured production work, services, tech stack, and experience summary.
+- [Services](https://ayubalam.com.np/services): Complete catalog of software engineering, website, mobile app, SEO, and IT consulting services.
+- [Projects](https://ayubalam.com.np/projects): 17 production web, mobile, desktop, and AI systems with problem statements, architectures, and live URLs.
 - [Experience](https://ayubalam.com.np/experience): Career timeline across Independent Freelance/Mentorship, Collective Artists Network India, Kidvento Education, and Agram Infotech.
 - [About](https://ayubalam.com.np/about): Biography, focus areas, engineering principles, and open-source GitHub work.
 - [Skills](https://ayubalam.com.np/skills): Full technical stack across languages, mobile/desktop, frontend, backend, databases, cloud, DevOps, and AI workflows.
 - [Education](https://ayubalam.com.np/education): B.Tech CSE (LPU), +2 Computer Science (National Infotech College, Birgunj, Parsa), SLC (Bhisawa, Parsa, Nepal), and certifications.
 - [Contact](https://ayubalam.com.np/contact): Direct project inquiry form, email, service areas, and technical roadmap.
 
-## Services
+## Services (Requirement to Deployment to Support)
 
-- [Custom Software & SaaS Development](https://ayubalam.com.np/services/custom-software-development): Multi-tenant SaaS, ERP, CRM, booking platforms, and offline-first Tauri/SQLite desktop POS systems.
+- [Custom Software Development](https://ayubalam.com.np/services/custom-software-development): Multi-tenant SaaS, business software, booking platforms, and offline-first Tauri/SQLite desktop POS systems.
 - [Website Development](https://ayubalam.com.np/services/website-development): Fast, responsive business, corporate, newsroom, bilingual (English/Nepali), and booking websites on Cloudflare Pages.
-- [Full-Stack, Frontend & Backend Development](https://ayubalam.com.np/services/full-stack-development): React 19, TypeScript, Node.js, Express, REST APIs, Socket.IO/WebSockets, WebRTC, and database optimization.
-- [Mobile App Development (Flutter)](https://ayubalam.com.np/services/mobile-app-development): Cross-platform Android & iOS apps using Flutter & Dart, BLoC/Riverpod, offline sync, and Fastlane store releases.
-- [SEO Services & AI Search Visibility](https://ayubalam.com.np/services/seo-services): Technical SEO, HTML prerendering, Core Web Vitals, JSON-LD structured data, Local SEO, and GEO/AEO.
+- [Full-Stack, Frontend & Backend Development](https://ayubalam.com.np/services/full-stack-development): React 19, Vue.js, TypeScript, Node.js, Express, REST APIs, Socket.IO/WebSockets, WebRTC, and database optimization.
+- [Mobile App Development (Flutter & RN)](https://ayubalam.com.np/services/mobile-app-development): Cross-platform Android & iOS apps using Flutter & Dart (plus React Native experience), offline sync, and Fastlane store releases.
+- [Technical SEO & AI Search Visibility](https://ayubalam.com.np/services/seo-services): Technical SEO, HTML prerendering, Core Web Vitals, JSON-LD structured data, Local SEO, and GEO/AEO.
 - [IT Consulting, Automation & AI](https://ayubalam.com.np/services/it-consulting): Architecture reviews, business workflow automation, Gemini API integration, CI/CD, and developer mentorship.
+- [On-Demand App Development](https://ayubalam.com.np/services/on-demand-app-development): Multi-sided food delivery, ride-hailing, service booking, vendor portals, and live GPS rider dispatch platforms.
+- [CRM, ERP & Business Management Solutions](https://ayubalam.com.np/services/crm-erp-solutions): Custom CRM pipelines, school/retail ERP, billing, staff commissions, khata ledgers, and WhatsApp automation.
+- [Requirements, UI/UX Design & Architecture](https://ayubalam.com.np/services/ui-ux-requirements-architecture): Discovery, PRDs, responsive UI/UX design, database schemas, API contracts, and milestone scoping.
+- [Testing, QA & Application Modernization](https://ayubalam.com.np/services/testing-qa-modernization): Automated unit/integration testing (Flutter Test, Jest), performance tuning, bug fixes, customization, and refactoring.
+- [Cloud Hosting, Domains & Deployment](https://ayubalam.com.np/services/hosting-cloud-deployment): Domain/DNS/SSL, email deliverability (SPF/DKIM/DMARC), Cloudflare/AWS/GCP/Firebase hosting, Docker, CI/CD, and app store publishing.
+- [Maintenance, Monitoring & Technical Support](https://ayubalam.com.np/services/maintenance-support): Post-launch bug fixes, OS/SDK compatibility upgrades, security patches, backups, monitoring, and retainer support.
 
 ## Service Areas (Remote Delivery — No Unverified Branch Offices)
 
@@ -33,13 +39,14 @@ Canonical domain: https://ayubalam.com.np/ (alternate mirror: https://ayub.pages
 
 ## Selected Production Projects (Factual Summaries)
 
-- [SajhaBook](https://sajhabook.pages.dev/): Multi-tenant booking, operations, and financial management SaaS for clinics, dental practices, salons, spas, and studios in Nepal (eSewa, Khalti, Fonepay, NPR invoicing, WhatsApp reminders).
-- [Raut Legal Associates](https://rautlegalassociates.com/): Bilingual English/Nepali legal practice and advocate consultation platform in Kathmandu, Nepal with appointment scheduling.
+- [Toeato](https://toeato.com/): Multi-sided food delivery monorepo (customer, vendor, rider dispatch) handling 1,000+ daily orders, built with Flutter, Node.js, MongoDB, Socket.IO, and Firestore.
 - [Pradeshik Khabar](https://pradeshikkhabar.com/): Full-stack regional digital news and journalism platform with editorial admin panel backed by Cloudflare D1 and R2.
+- [Raut Legal Associates](https://rautlegalassociates.com/): Bilingual English/Nepali legal practice and advocate consultation platform in Kathmandu, Nepal with appointment scheduling.
+- [DSA Infotech](https://dsainfotech.com/): Software engineering, SaaS, mobile app, and IT solutions platform for DSA Infotech in Birgunj, Madhesh Province, Nepal showcasing 21 services, structured quotations, technical SEO, and AI search discoverability.
+- [SajhaBook](https://sajhabook.pages.dev/): Multi-tenant booking, operations, and financial management SaaS for clinics, dental practices, salons, spas, and studios in Nepal (eSewa, Khalti, Fonepay, NPR invoicing, WhatsApp reminders).
 - [PSC Nepal](https://pscnepal.pages.dev/): Lok Sewa Aayog (Public Service Commission) exam preparation workspace with OMR simulator, bilingual answers, and interactive PDF flipbooks.
 - [Nepal MCQ](https://nepalmcq.pages.dev/): NEB Grade 11 & 12 CBT exam prep platform with KaTeX math rendering and national leaderboards.
 - [StockForge](https://stockforge.pages.dev/): Offline-first cross-platform desktop inventory management, khata ledger, and POS system built with Tauri, React, TypeScript, and SQLite.
-- [Toeato](https://toeato.com/): Multi-sided food delivery monorepo (customer, vendor, rider dispatch) built with Flutter, Node.js, Socket.IO, and Firestore.
 - [Ulipsu Learning App](https://ulipsu.com/): Gamified K-12 EdTech Flutter app serving 10,000+ active students with offline caching and multi-tenant classroom sync.
 - [WeAreKids](https://wearekids.in/): School management ERP and LMS with role-based web portals and parent companion mobile app (MySQL, Node.js, React, Flutter).
 - [Nepal Health Sewa](https://nepalhealthsewa.netlify.app/): Emergency health service directory, geolocation blood donor registry, and medical campaign platform.
@@ -51,12 +58,13 @@ Canonical domain: https://ayubalam.com.np/ (alternate mirror: https://ayub.pages
 ## Profiles & Contact
 
 - [Email](mailto:alamayub85@gmail.com): Direct project, consulting, and mentorship inquiries.
+- Phone: +91 7483334286 (English Fluent, Hindi Fluent, Nepali Native).
 - [GitHub](https://github.com/alamayub/): Open-source repositories and engineering work.
 - [LinkedIn](https://linkedin.com/in/alamayub/): Professional profile and experience history.
 - [X (Twitter)](https://x.com/alamayub85): Engineering updates.
 
 ## Extended Machine-Readable Resources
 
-- [Full Knowledge Base (llms-full.txt)](https://ayubalam.com.np/llms-full.txt): Detailed Markdown dossier with full experience, all 16 projects, all 6 services, and complete FAQ.
+- [Full Knowledge Base (llms-full.txt)](https://ayubalam.com.np/llms-full.txt): Detailed Markdown dossier with full experience, all 17 projects, all 12 services (requirement to support), and complete FAQ.
 - [XML Sitemap](https://ayubalam.com.np/sitemap.xml): Complete list of publicly indexable URLs.
 - [ARD Manifest](https://ayubalam.com.np/.well-known/ard.json): Agentic Resource Discovery manifest.

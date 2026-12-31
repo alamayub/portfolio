@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { Section, SectionHeader } from './ui';
-import { EDUCATION_DATA } from '../constants/portfolio';
+import { EDUCATION_DATA, PERSONAL_INFO } from '../constants/portfolio';
 
 export function Education() {
   const { degree, previousEducation = [], certifications, learningTracks } = EDUCATION_DATA;
@@ -116,6 +116,31 @@ export function Education() {
                   {cert.desc}
                 </p>
               </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Spoken Languages */}
+      <div className="mb-14 sm:mb-16">
+        <div className="mb-6">
+          <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
+            Communication
+          </p>
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50">
+            Languages
+          </h2>
+        </div>
+
+        <div className="border-t border-b border-zinc-200 dark:border-zinc-800 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 dark:divide-zinc-800">
+          {PERSONAL_INFO.languages.map((lang) => (
+            <div key={lang.name} className="py-5 sm:px-6 first:sm:pl-0 last:sm:pr-0">
+              <p className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                {lang.name}
+              </p>
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+                {lang.proficiency}
+              </p>
             </div>
           ))}
         </div>

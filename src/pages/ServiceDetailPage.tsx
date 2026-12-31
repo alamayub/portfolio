@@ -1,7 +1,6 @@
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Section } from '../components/ui';
-import { FAQSection } from '../components/FAQSection';
 import { SEO } from '../components/SEO';
 import { getServiceBySlug, SERVICE_OFFERINGS } from '../constants/services';
 import { PROJECTS, PERSONAL_INFO } from '../constants/portfolio';
@@ -49,17 +48,6 @@ export function ServiceDetailPage() {
                 { '@type': 'City', name: 'Bengaluru' },
                 { '@type': 'Country', name: 'India' },
               ],
-            },
-            {
-              '@type': 'FAQPage',
-              mainEntity: service.faqs.map((faq) => ({
-                '@type': 'Question',
-                name: faq.question,
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: faq.answer,
-                },
-              })),
             },
           ],
         }}
@@ -130,9 +118,6 @@ export function ServiceDetailPage() {
             {service.overview.map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
-            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 pt-3 border-t border-zinc-100 dark:border-zinc-900">
-              {service.locationContext}
-            </p>
           </div>
 
           <div className="lg:col-span-5 space-y-6">
@@ -259,14 +244,6 @@ export function ServiceDetailPage() {
             </div>
           </div>
         )}
-
-        {/* Service FAQs */}
-        <FAQSection
-          faqs={service.faqs}
-          kicker="Service FAQ"
-          title={`Common questions about ${service.shortTitle}`}
-          className="pt-10 border-t border-zinc-200 dark:border-zinc-800 mb-14"
-        />
 
         {/* Other Services */}
         <div className="border-t border-zinc-200 dark:border-zinc-800 pt-10">

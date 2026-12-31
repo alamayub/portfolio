@@ -5,7 +5,7 @@ import { build } from 'esbuild';
 const DIST_DIR = path.resolve('dist');
 const BASE_URL = 'https://ayubalam.com.np';
 const OG_IMAGE = `${BASE_URL}/og-image.png`;
-const DATE_MODIFIED = '2026-12-30';
+const DATE_MODIFIED = '2026-12-31';
 
 // Load single-source-of-truth service data straight from TypeScript via esbuild
 const bundledServices = await build({
@@ -18,7 +18,7 @@ const bundledServices = await build({
 const servicesModule = await import(
   `data:text/javascript;base64,${Buffer.from(bundledServices.outputFiles[0].text).toString('base64')}`
 );
-const { SERVICE_OFFERINGS, SERVICE_AREAS, GLOBAL_FAQS } = servicesModule;
+const { SERVICE_OFFERINGS, DELIVERY_LIFECYCLE } = servicesModule;
 
 const esc = (s) =>
   String(s)
@@ -48,7 +48,7 @@ const SHARED_FOOTER = `
   <footer class="py-10 px-5 sm:px-8 border-t border-zinc-200 dark:border-zinc-800">
     <div class="max-w-6xl mx-auto flex flex-col gap-3 text-xs text-zinc-600 dark:text-zinc-400">
       <div class="flex flex-col sm:flex-row justify-between gap-4">
-        <p>&copy; 2026 Ayub Alam &middot; Senior Full-Stack Software Engineer &middot; Bengaluru, India &middot; Serving Nepal &amp; India</p>
+        <p>&copy; 2026 Ayub Alam &middot; Senior Full-Stack Software Engineer &middot; Bengaluru, India</p>
         <p>
           <a href="/">Home</a> &middot;
           <a href="/services">Services</a> &middot;
@@ -88,7 +88,13 @@ const personEntity = {
   jobTitle: 'Senior Full-Stack Software Engineer',
   url: `${BASE_URL}/`,
   email: 'mailto:alamayub85@gmail.com',
+  telephone: '+91-7483334286',
   image: OG_IMAGE,
+  award: [
+    'Extra Mile Award — Kidvento Education (2024)',
+    'Highflyer of the Month — Kidvento Education (2024)',
+    'Best Newcomer of the Year — Kidvento Education (2023)',
+  ],
   worksFor: {
     '@type': 'Organization',
     name: 'Independent (Freelance & Mentorship)',
@@ -101,7 +107,7 @@ const personEntity = {
   },
   knowsLanguage: ['English', 'Hindi', 'Nepali'],
   alumniOf: [
-    { '@type': 'EducationalOrganization', name: 'Lovely Professional University' },
+    { '@type': 'EducationalOrganization', name: 'Lovely Professional University, Punjab' },
     { '@type': 'EducationalOrganization', name: 'National Infotech College, Birgunj, Parsa' },
     {
       '@type': 'EducationalOrganization',
@@ -164,38 +170,18 @@ const professionalServiceEntity = {
   areaServed: AREA_SERVED,
 };
 
-const renderFaqHtml = (faqs, heading = 'Frequently asked questions') => `
-  <section class="mt-10 pt-8 border-t border-zinc-200 dark:border-zinc-800">
-    <h2 class="font-display text-2xl font-semibold mb-4">${esc(heading)}</h2>
-    <div class="divide-y divide-zinc-200 dark:divide-zinc-800">
-      ${faqs
-        .map(
-          (faq) =>
-            `<details class="py-3"><summary class="font-display text-sm font-semibold text-zinc-900 dark:text-zinc-50">${esc(faq.question)}</summary><p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">${esc(faq.answer)}</p></details>`
-        )
-        .join('')}
-    </div>
-  </section>
-`;
-
-const faqSchema = (faqs) => ({
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.answer,
-    },
-  })),
-});
-
 const projects = [
   {
-    title: 'SajhaBook',
+    title: 'Toeato',
     category: 'Professional',
-    live: 'https://sajhabook.pages.dev/',
-    desc: 'Multi-tenant booking, operations, and financial management SaaS for clinics, dental practices, salons, spas, and service studios in Nepal.',
+    live: 'https://toeato.com/',
+    desc: 'Multi-sided food delivery platform monorepo spanning customer ordering, restaurant vendor portal, and rider dispatch apps handling 1,000+ daily orders.',
+  },
+  {
+    title: 'Pradeshik Khabar',
+    category: 'Professional',
+    live: 'https://pradeshikkhabar.com/',
+    desc: 'Full-stack regional digital news and journalism platform featuring a dedicated editorial admin panel backed by Cloudflare D1 and R2.',
   },
   {
     title: 'Raut Legal Associates',
@@ -204,10 +190,16 @@ const projects = [
     desc: 'Full-stack legal practice and advocate consultation platform in Kathmandu, Nepal with bilingual service discovery and appointment scheduling.',
   },
   {
-    title: 'Pradeshik Khabar',
+    title: 'DSA Infotech',
     category: 'Professional',
-    live: 'https://pradeshikkhabar.com/',
-    desc: 'Full-stack regional digital news and journalism platform featuring a dedicated editorial admin panel backed by Cloudflare D1 and R2.',
+    live: 'https://dsainfotech.com/',
+    desc: 'Software engineering, SaaS, mobile app, and IT solutions platform for DSA Infotech in Birgunj, Madhesh Province, Nepal with 21 services, structured quotations, technical SEO, and AI search discoverability.',
+  },
+  {
+    title: 'SajhaBook',
+    category: 'Professional',
+    live: 'https://sajhabook.pages.dev/',
+    desc: 'Multi-tenant booking, operations, and financial management SaaS for clinics, dental practices, salons, spas, and service studios in Nepal.',
   },
   {
     title: 'PSC Nepal',
@@ -226,12 +218,6 @@ const projects = [
     category: 'Professional',
     live: 'https://stockforge.pages.dev/',
     desc: 'Offline-first cross-platform desktop inventory management and POS system built with Tauri, React, TypeScript, and SQLite.',
-  },
-  {
-    title: 'Toeato',
-    category: 'Professional',
-    live: 'https://toeato.com/',
-    desc: 'Multi-sided food delivery platform monorepo spanning customer ordering, restaurant vendor portal, and rider dispatch apps.',
   },
   {
     title: 'Ulipsu Learning App',
@@ -325,7 +311,6 @@ const routes = [
           isPartOf: { '@id': `${BASE_URL}/#website` },
           mainEntity: PERSON_REF,
         },
-        faqSchema(GLOBAL_FAQS.slice(0, 6)),
       ],
     },
     bodyHtml: wrapPage(`
@@ -333,7 +318,7 @@ const routes = [
         <p class="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-3">Ayub Alam &middot; Senior Full-Stack Software Engineer &middot; Bengaluru, India</p>
         <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight mb-4">Engineering resilient software across mobile, desktop, and web.</h1>
         <p class="text-base text-zinc-600 dark:text-zinc-300 max-w-2xl leading-relaxed mb-6">Senior Full-Stack Engineer with 5+ years architecting custom software, business websites, Flutter mobile apps, Tauri desktop systems, and Node.js APIs. Currently working as an independent freelancer and mentor serving Nepal and India.</p>
-        <p class="text-sm"><a href="/services">Explore Services</a> &middot; <a href="/projects">View Selected Work (16)</a> &middot; <a href="/experience">Experience</a> &middot; <a href="/contact">Contact</a></p>
+        <p class="text-sm"><a href="/services">Explore Services</a> &middot; <a href="/projects">View Selected Work (17)</a> &middot; <a href="/experience">Experience</a> &middot; <a href="/contact">Contact</a></p>
       </section>
       <section class="mb-10">
         <h2 class="font-display text-2xl font-semibold mb-4">Featured Systems &amp; Production Applications</h2>
@@ -350,37 +335,35 @@ const routes = [
         </ul>
       </section>
       <section class="pt-8 border-t border-zinc-200 dark:border-zinc-800">
-        <h2 class="font-display text-2xl font-semibold mb-4">Custom software, websites, mobile apps &amp; SEO</h2>
+        <h2 class="font-display text-2xl font-semibold mb-4">Software, apps on demand, CRM, hosting &amp; support</h2>
         <ul class="space-y-3 text-sm text-zinc-600 dark:text-zinc-400 mb-5">
           ${SERVICE_OFFERINGS.map(
             (s) =>
               `<li><a href="/services/${esc(s.slug)}" class="font-semibold text-zinc-900 dark:text-zinc-100">${esc(s.name)}</a> &mdash; ${esc(s.summary)}</li>`
           ).join('')}
         </ul>
-        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">${esc(SERVICE_AREAS.summary)} Serving Birgunj, Parsa, Madhesh Pradesh (Madhesh Province), Narayani, Bara, Janakpur, Kathmandu, Pokhara, and Bengaluru (Bangalore), Karnataka, India.</p>
       </section>
-      ${renderFaqHtml(GLOBAL_FAQS.slice(0, 6))}
     `),
   },
   {
     outFile: 'services.html',
     routePath: '/services',
     type: 'website',
-    title: 'Software, Web, Mobile & SEO Services | Ayub Alam',
+    title: 'Software, Apps, CRM, Hosting & Support | Ayub Alam',
     description:
-      'Custom software, SaaS, ERP, business websites, Flutter mobile apps, technical SEO, and IT consulting by Ayub Alam for Nepal and India.',
+      'End-to-end full-stack services from requirements to support: custom software, CRM/ERP, on-demand apps, websites, cloud hosting, SEO, and maintenance.',
     keywords:
-      'Software Development Services, Custom Software Development Nepal, Website Development Birgunj, Mobile App Developer Nepal, Full Stack Developer Bengaluru, Technical SEO Services Birgunj, IT Services Madhesh Pradesh, Business Automation Nepal, Freelance Software Engineer India',
+      'Software Development Services, Custom Software Development Nepal, On-Demand App Development, CRM and ERP Development, Website Development Birgunj, Mobile App Developer Nepal, Cloud Hosting and Deployment, Website and App Maintenance Support, Full Stack Developer Bengaluru, Technical SEO Services Birgunj, IT Services Madhesh Pradesh, Business Automation Nepal',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           ...professionalServiceEntity,
           description:
-            'Independent full-stack software development, custom SaaS/ERP, business website development, Flutter mobile apps, technical SEO, and IT consulting serving clients across Nepal and India.',
+            'End-to-end full-stack software development from requirement discovery and UI/UX through development, QA testing, cloud hosting, deployment, and ongoing support — serving clients across Nepal and India.',
           hasOfferCatalog: {
             '@type': 'OfferCatalog',
-            name: 'Software & IT Services',
+            name: 'Full-Stack Software & IT Services',
             itemListElement: SERVICE_OFFERINGS.map((s) => ({
               '@type': 'Offer',
               itemOffered: {
@@ -393,26 +376,27 @@ const routes = [
             })),
           },
         },
-        faqSchema(GLOBAL_FAQS),
         breadcrumb('Services', '/services'),
       ],
     },
     bodyHtml: wrapPage(`
       <h1 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight mb-3">Software engineering &amp; IT solutions</h1>
-      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mb-8 max-w-2xl">End-to-end custom software, fast business websites, cross-platform mobile apps, technical SEO, and practical IT consulting &mdash; built directly by a senior engineer.</p>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mb-8 max-w-2xl">From requirements and UI/UX through full-stack development, QA testing, cloud hosting, app store deployment, and ongoing maintenance and support.</p>
+      <section class="mb-10 border-y border-zinc-200 dark:border-zinc-800 py-6">
+        <h2 class="font-display text-lg font-semibold mb-4">How every project ships &mdash; Requirement to Support</h2>
+        <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm text-zinc-600 dark:text-zinc-400">
+          ${DELIVERY_LIFECYCLE.map(
+            (st) =>
+              `<li><strong class="text-zinc-900 dark:text-zinc-100">${esc(st.step)} ${esc(st.title)}</strong> &mdash; ${esc(st.desc)}</li>`
+          ).join('')}
+        </ol>
+      </section>
       <div class="space-y-6 mb-10">
         ${SERVICE_OFFERINGS.map(
           (s) =>
             `<article><h2 class="font-display text-xl font-semibold text-zinc-900 dark:text-zinc-50"><a href="/services/${esc(s.slug)}">${esc(s.name)}</a></h2><p class="text-xs text-zinc-600 dark:text-zinc-400 mb-1">${esc(s.kicker)}</p><p class="text-sm text-zinc-600 dark:text-zinc-400">${esc(s.summary)}</p><p class="text-xs font-mono text-zinc-600 dark:text-zinc-400 mt-1">${esc(s.techStack.slice(0, 6).join(' · '))}</p></article>`
         ).join('')}
       </div>
-      <section class="pt-8 border-t border-zinc-200 dark:border-zinc-800">
-        <h2 class="font-display text-2xl font-semibold mb-3">Service areas across Nepal &amp; India</h2>
-        <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3">${esc(SERVICE_AREAS.summary)}</p>
-        <p class="text-sm text-zinc-600 dark:text-zinc-400"><strong>Nepal:</strong> ${esc(SERVICE_AREAS.nepal.join(', '))}.</p>
-        <p class="text-sm text-zinc-600 dark:text-zinc-400"><strong>India:</strong> ${esc(SERVICE_AREAS.india.join(', '))}.</p>
-      </section>
-      ${renderFaqHtml(GLOBAL_FAQS)}
     `),
   },
   ...SERVICE_OFFERINGS.map((service) => ({
@@ -441,7 +425,6 @@ const routes = [
             { '@type': 'Country', name: 'India' },
           ],
         },
-        faqSchema(service.faqs),
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
@@ -465,7 +448,6 @@ const routes = [
       <section class="mb-8 space-y-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
         <h2 class="font-display text-xl font-semibold text-zinc-900 dark:text-zinc-50">Overview &amp; engineering approach</h2>
         ${service.overview.map((p) => `<p>${esc(p)}</p>`).join('')}
-        <p>${esc(service.locationContext)}</p>
       </section>
       <section class="mb-8">
         <h2 class="font-display text-xl font-semibold mb-3">Problems solved</h2>
@@ -483,7 +465,6 @@ const routes = [
         <h2 class="font-display text-xl font-semibold mb-2">Ideal for</h2>
         <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">${service.idealFor.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       </section>
-      ${renderFaqHtml(service.faqs, `Common questions about ${service.shortTitle}`)}
       <p class="mt-8 text-sm"><a href="/contact">Discuss this service</a> &middot; <a href="/projects">View portfolio</a> &middot; <a href="/services">All services</a></p>
     `),
   })),
@@ -493,9 +474,9 @@ const routes = [
     type: 'website',
     title: 'Featured Projects & Software Architecture | Ayub Alam',
     description:
-      'Explore 16 production systems by Ayub Alam, including SajhaBook, Raut Legal Associates, Pradeshik Khabar, PSC Nepal, Nepal MCQ, and StockForge POS.',
+      'Explore 17 production systems by Ayub Alam, including Toeato, Pradeshik Khabar, Raut Legal Associates, DSA Infotech, SajhaBook, and StockForge POS.',
     keywords:
-      'SajhaBook, Raut Legal Associates, Pradeshik Khabar, PSC Nepal, Nepal MCQ, StockForge, Toeato, Ulipsu, LinkWise AI, Ayub Alam Projects',
+      'Toeato, Pradeshik Khabar, Raut Legal Associates, DSA Infotech, SajhaBook, PSC Nepal, Nepal MCQ, StockForge, Ulipsu, LinkWise AI, Ayub Alam Projects',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -606,13 +587,21 @@ const routes = [
     bodyHtml: wrapPage(`
       <h1 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight mb-3">Experience</h1>
       <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mb-8 max-w-2xl">Track record of architecting scalable systems, leading engineering teams, freelancing, mentoring developers, and shipping production software.</p>
-      <div class="space-y-6 text-sm text-zinc-600 dark:text-zinc-400">
-        <article><h2 class="font-display text-xl font-semibold text-zinc-900 dark:text-zinc-50">Freelancer &amp; Mentor &mdash; Independent</h2><p>Mar 2026 - Present</p><p>Architecting end-to-end web, mobile, and desktop products including SajhaBook, Raut Legal Associates, Pradeshik Khabar, PSC Nepal, and Nepal MCQ while mentoring developers on clean architecture and production delivery.</p></article>
-        <article><h2 class="font-display text-xl font-semibold text-zinc-900 dark:text-zinc-50">Senior Mobile App Developer &mdash; Collective Artists Network India</h2><p>Jan 2026 - Feb 2026</p><p>Spearheaded mobile engineering for high-concurrency interactive media platforms, adaptive HLS/DASH streaming, and real-time WebSocket chat sync.</p></article>
-        <article><h2 class="font-display text-xl font-semibold text-zinc-900 dark:text-zinc-50">Senior Software Engineer &mdash; Kidvento Education</h2><p>Jun 2024 - Dec 2025</p><p>Led a squad of 5 engineers delivering 10+ web and mobile products, automated CI/CD pipelines cutting release cycles by 80%, and boosted API throughput by 45%.</p></article>
-        <article><h2 class="font-display text-xl font-semibold text-zinc-900 dark:text-zinc-50">Mobile Developer (Flutter) &mdash; Kidvento Education</h2><p>Oct 2022 - Jun 2024</p><p>Engineered the flagship Ulipsu K-12 learning app serving 10,000+ active students and teachers with BLoC architecture and offline-first sync.</p></article>
-        <article><h2 class="font-display text-xl font-semibold text-zinc-900 dark:text-zinc-50">Associate Software Engineer &mdash; Agram Infotech</h2><p>Nov 2020 - Oct 2022</p><p>Delivered 8+ client-facing web and mobile applications across e-commerce, healthcare, and logistics with Stripe, eSewa, and Khalti integrations.</p></article>
+      <div class="space-y-6 text-sm text-zinc-600 dark:text-zinc-400 mb-10">
+        <article><h2 class="font-display text-xl font-semibold text-zinc-900 dark:text-zinc-50">Freelancer &amp; Mentor &mdash; Independent</h2><p>Mar 2026 - Present &middot; Bengaluru, India / Remote (Nepal &amp; India)</p><p>Architecting end-to-end web, mobile, and desktop products including SajhaBook, Raut Legal Associates, Pradeshik Khabar, PSC Nepal, and Nepal MCQ while mentoring developers on clean architecture and production delivery.</p></article>
+        <article><h2 class="font-display text-xl font-semibold text-zinc-900 dark:text-zinc-50">Senior Mobile App Developer &mdash; Collective Artists Network India Pvt. Ltd.</h2><p>Jan 2026 - Feb 2026 &middot; Bengaluru, India</p><p>Managed cross-platform Flutter apps integrating REST APIs, WebSockets, Firebase RTDB, and media-streaming SDKs, maintaining a 99%+ crash-free rate on Google Play and Apple App Store.</p></article>
+        <article><h2 class="font-display text-xl font-semibold text-zinc-900 dark:text-zinc-50">Senior Software Engineer &mdash; Kidvento Education and Research Pvt. Ltd.</h2><p>Jun 2024 - Dec 2025 &middot; Bengaluru, India</p><p>Led a distributed team of 5+ engineers across 10+ products; built Node.js/Express microservices on GCP supporting 5,000+ DAU with sub-200ms APIs; cut deployment time by 64% (4h to under 45m) and production incidents by 40%; built reusable Flutter + React.js component library accelerating features by 30%.</p></article>
+        <article><h2 class="font-display text-xl font-semibold text-zinc-900 dark:text-zinc-50">Mobile Application Developer (Flutter) &mdash; Kidvento Education and Research Pvt. Ltd.</h2><p>Oct 2022 - Jun 2024 &middot; Bengaluru, India</p><p>Delivered 8+ production apps; scaled Ulipsu Learning App to 10,000+ students (+30% DAU engagement, -40% widget rebuilds, 75%+ unit test coverage); built real-time teacher portal supporting 500+ sessions and 200+ educators (-35% admin overhead).</p></article>
+        <article><h2 class="font-display text-xl font-semibold text-zinc-900 dark:text-zinc-50">Associate Software Engineer &mdash; Agram Infotech Pvt. Ltd.</h2><p>Nov 2020 - Oct 2022 &middot; Birgunj, Nepal</p><p>Engineered full-stack web and mobile features with Flutter, React.js, Vue.js, and Node.js/Express; reduced query response time by 25% with under 2% post-release defects; integrated Stripe, eSewa, and Khalti.</p></article>
       </div>
+      <section class="pt-8 border-t border-zinc-200 dark:border-zinc-800">
+        <h2 class="font-display text-2xl font-semibold mb-3">Awards &amp; Recognitions</h2>
+        <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <li><strong class="text-zinc-900 dark:text-zinc-100">Extra Mile Award</strong> &mdash; Kidvento Education (2024)</li>
+          <li><strong class="text-zinc-900 dark:text-zinc-100">Highflyer of the Month</strong> &mdash; Kidvento Education (2024)</li>
+          <li><strong class="text-zinc-900 dark:text-zinc-100">Best Newcomer of the Year</strong> &mdash; Kidvento Education (2023)</li>
+        </ul>
+      </section>
     `),
   },
   {
@@ -664,13 +653,14 @@ const routes = [
           '@type': 'ItemList',
           name: 'Ayub Alam - Technical Stack & Engineering Competencies',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'AI Developer Tools (Cursor AI, Claude, Google AI Studio, GitHub Copilot)' },
-            { '@type': 'ListItem', position: 2, name: 'Languages (Dart, TypeScript, JavaScript, Python, SQL)' },
-            { '@type': 'ListItem', position: 3, name: 'Mobile & Desktop (Flutter, Tauri 2.0, Riverpod, BLoC, SQLite / Drift)' },
-            { '@type': 'ListItem', position: 4, name: 'Frontend (React 19, Vue.js, Tailwind CSS, Vite, Redux Toolkit)' },
-            { '@type': 'ListItem', position: 5, name: 'Backend & Real-Time (Node.js, Express, WebSockets, Redis)' },
-            { '@type': 'ListItem', position: 6, name: 'Databases & Cloud (PostgreSQL, SQLite, Firestore, Docker, AWS, GCP)' },
-            { '@type': 'ListItem', position: 7, name: 'DevOps & CI/CD (GitHub Actions, Fastlane, Cloudflare Pages, Docker)' },
+            { '@type': 'ListItem', position: 1, name: 'AI Developer Tools (Cursor AI, Claude, Google AI Studio, GitHub Copilot, Antigravity, Bolt.new, Gemini API)' },
+            { '@type': 'ListItem', position: 2, name: 'Languages (Dart, TypeScript, JavaScript ES6+, Python, PHP, SQL, HTML5, CSS3)' },
+            { '@type': 'ListItem', position: 3, name: 'Mobile & Desktop (Flutter, React Native, Tauri 2.0, Riverpod, Provider, BLoC, SQLite / Drift)' },
+            { '@type': 'ListItem', position: 4, name: 'Frontend (React 19, Vue.js 2 & 3, Tailwind CSS, Vuetify, Redux Toolkit, Vuex, Vite)' },
+            { '@type': 'ListItem', position: 5, name: 'Backend & Real-Time (Node.js, Express.js, REST APIs, WebSockets / Socket.IO, Firebase Cloud Functions, Firebase RTDB, Redis)' },
+            { '@type': 'ListItem', position: 6, name: 'Databases & Cloud (PostgreSQL, SQLite, MongoDB, Firestore, Docker, AWS, GCP)' },
+            { '@type': 'ListItem', position: 7, name: 'Testing & Quality (Flutter Test, Jest, Unit Testing, Integration Testing, Code Reviews)' },
+            { '@type': 'ListItem', position: 8, name: 'DevOps, Releases & Practices (GitHub Actions, Fastlane, Cloudflare Pages, Firebase Hosting, Play Store, App Store, TestFlight, App Signing, Agile, System Design)' },
           ],
         },
         breadcrumb('Skills & Stack', '/skills'),
@@ -678,15 +668,16 @@ const routes = [
     },
     bodyHtml: wrapPage(`
       <h1 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight mb-3">Skills &amp; Stack</h1>
-      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mb-6 max-w-2xl">Core computer science foundations, production frameworks, and AI-augmented developer workflows.</p>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mb-6 max-w-2xl">Core computer science foundations, production frameworks, testing, store release workflows, and AI-augmented developer tooling.</p>
       <ul class="space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
-        <li><strong class="text-zinc-900 dark:text-zinc-100">AI Developer Tools &amp; Agents:</strong> Cursor, Claude, Google AI Studio, GitHub Copilot</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">Languages:</strong> Dart, TypeScript, JavaScript, Python, SQL</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">Mobile &amp; Desktop:</strong> Flutter, Tauri, Riverpod, BLoC, SQLite / Drift</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">Frontend Engineering:</strong> React 19, Vue.js, Tailwind CSS, Vite, Redux Toolkit</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">Backend &amp; Real-Time:</strong> Node.js, Express, Socket.IO, WebSockets, Redis</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">Cloud &amp; Databases:</strong> PostgreSQL, MySQL, SQLite, Cloudflare D1/R2, Firebase, Firestore, AWS, GCP</li>
-        <li><strong class="text-zinc-900 dark:text-zinc-100">DevOps &amp; Tooling:</strong> GitHub Actions, Fastlane, Docker, Cloudflare Pages</li>
+        <li><strong class="text-zinc-900 dark:text-zinc-100">AI Developer Tools &amp; Agents:</strong> Cursor, Claude, Google AI Studio, GitHub Copilot, Gemini API</li>
+        <li><strong class="text-zinc-900 dark:text-zinc-100">Languages:</strong> Dart, TypeScript, JavaScript (ES6+), Python, PHP, SQL, HTML5, CSS3</li>
+        <li><strong class="text-zinc-900 dark:text-zinc-100">Mobile &amp; Desktop:</strong> Flutter, React Native, Tauri 2.0, Riverpod, Provider, BLoC, SQLite / Drift</li>
+        <li><strong class="text-zinc-900 dark:text-zinc-100">Frontend Engineering:</strong> React 19, Vue.js (2 &amp; 3), Tailwind CSS, Vuetify, Redux Toolkit, Vuex, Vite</li>
+        <li><strong class="text-zinc-900 dark:text-zinc-100">Backend &amp; Real-Time:</strong> Node.js, Express.js, REST APIs, Socket.IO, WebSockets, Firebase Cloud Functions, Firebase RTDB, Redis</li>
+        <li><strong class="text-zinc-900 dark:text-zinc-100">Cloud &amp; Databases:</strong> PostgreSQL, MySQL, SQLite, MongoDB, Cloudflare D1/R2, Firebase, Firestore, AWS, GCP, Docker</li>
+        <li><strong class="text-zinc-900 dark:text-zinc-100">Testing &amp; Quality:</strong> Flutter Test, Jest, Unit Testing, Integration Testing, Code Reviews</li>
+        <li><strong class="text-zinc-900 dark:text-zinc-100">DevOps, Releases &amp; Practices:</strong> GitHub Actions, Fastlane, Cloudflare Pages, Firebase Hosting, Play Store, App Store, TestFlight, App Signing, Provisioning Profiles, Agile, System Design</li>
       </ul>
     `),
   },
@@ -721,12 +712,12 @@ const routes = [
       <h1 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight mb-3">Education</h1>
       <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mb-6 max-w-2xl">Formal computer science foundations paired with verified certifications and ongoing research in distributed systems.</p>
       <div class="space-y-4 text-sm text-zinc-600 dark:text-zinc-400 mb-8">
-        <article><h2 class="font-display text-xl font-semibold text-zinc-900 dark:text-zinc-50">Bachelor of Technology (B.Tech) &mdash; Computer Science and Engineering</h2><p>Lovely Professional University</p></article>
+        <article><h2 class="font-display text-xl font-semibold text-zinc-900 dark:text-zinc-50">Bachelor of Technology (B.Tech) &mdash; Computer Science and Engineering</h2><p>Lovely Professional University, Punjab (2016 - 2020)</p></article>
         <article><h2 class="font-display text-lg font-semibold text-zinc-900 dark:text-zinc-50">Higher Secondary (+2 / 12th) &mdash; Computer Science</h2><p>National Infotech College, Birgunj, Parsa (2014 - 2016)</p></article>
         <article><h2 class="font-display text-lg font-semibold text-zinc-900 dark:text-zinc-50">School Leaving Certificate (SLC)</h2><p>Shree Mangal Higher Secondary School, Bhisawa, Parsa, Nepal (2003 - 2013)</p></article>
       </div>
       <h2 class="font-display text-2xl font-semibold mb-3">Certifications</h2>
-      <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+      <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400 mb-8">
         <li>Google Cloud Platform Fundamentals</li>
         <li>Advanced Flutter &amp; Dart Architecture</li>
         <li>Generative AI &amp; LLM Systems Specialization</li>
@@ -734,6 +725,12 @@ const routes = [
         <li>Full Stack Web Development &mdash; freeCodeCamp (2021)</li>
         <li>ReactJS Certification &mdash; Simplilearn (2020)</li>
         <li>Introduction to Flutter &mdash; The App Brewery (2020)</li>
+      </ul>
+      <h2 class="font-display text-2xl font-semibold mb-3">Languages</h2>
+      <ul class="space-y-1 text-sm text-zinc-600 dark:text-zinc-400">
+        <li>English (Fluent)</li>
+        <li>Hindi (Fluent)</li>
+        <li>Nepali (Native)</li>
       </ul>
     `),
   },
@@ -758,10 +755,12 @@ const routes = [
             '@id': `${BASE_URL}/#person`,
             name: 'Ayub Alam',
             email: 'mailto:alamayub85@gmail.com',
+            telephone: '+91-7483334286',
             contactPoint: {
               '@type': 'ContactPoint',
               contactType: 'engineering consulting',
               email: 'alamayub85@gmail.com',
+              telephone: '+91-7483334286',
               availableLanguage: ['English', 'Hindi', 'Nepali'],
             },
           },
@@ -774,6 +773,8 @@ const routes = [
       <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mb-6 max-w-2xl">Available for freelance engineering, architecture reviews, technical mentorship, and full-stack product builds across mobile, desktop, and web.</p>
       <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
         <li>Email: <a href="mailto:alamayub85@gmail.com">alamayub85@gmail.com</a></li>
+        <li>Phone: <a href="tel:+917483334286">+91 7483334286</a></li>
+        <li>Languages: English (Fluent), Hindi (Fluent), Nepali (Native)</li>
         <li>GitHub: <a href="https://github.com/alamayub/">github.com/alamayub</a></li>
         <li>LinkedIn: <a href="https://linkedin.com/in/alamayub/">linkedin.com/in/alamayub</a></li>
         <li>X (Twitter): <a href="https://x.com/alamayub85">x.com/alamayub85</a></li>

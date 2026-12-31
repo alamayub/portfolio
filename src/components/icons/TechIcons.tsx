@@ -457,8 +457,8 @@ export function SqliteIcon({ size = 18, className = '' }: IconProps) {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
-      <path d="M4 6C4 4 8 2.5 12 2.5C16 2.5 20 4 20 6V18C20 20 16 21.5 12 21.5C8 21.5 4 20 4 18V6Z" stroke="#003B57" strokeWidth="1.6" fill="#003B57" fillOpacity="0.15" />
-      <path d="M4 11C7 12.5 17 12.5 20 11M4 16C7 17.5 17 17.5 20 16" stroke="#003B57" strokeWidth="1.5" />
+      <path d="M4 6C4 4 8 2.5 12 2.5C16 2.5 20 4 20 6V18C20 20 16 21.5 12 21.5C8 21.5 4 20 4 18V6Z" stroke="#0284C7" strokeWidth="1.6" fill="#0284C7" fillOpacity="0.14" />
+      <path d="M4 11C7 12.5 17 12.5 20 11M4 16C7 17.5 17 17.5 20 16" stroke="#0284C7" strokeWidth="1.5" />
     </svg>
   );
 }

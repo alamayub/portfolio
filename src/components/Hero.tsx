@@ -1,11 +1,7 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, FileText } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PERSONAL_INFO, SocialLink, PROJECTS } from '../constants/portfolio';
-
-const ResumeModal = lazy(() =>
-  import('./ResumeModal').then((m) => ({ default: m.ResumeModal }))
-);
 
 const FOCUS_AREAS = [
   'Flutter & BLoC Mobile Architecture',
@@ -16,7 +12,6 @@ const FOCUS_AREAS = [
 ];
 
 export function Hero() {
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [focusIndex, setFocusIndex] = useState(0);
 
   useEffect(() => {
@@ -86,17 +81,12 @@ export function Hero() {
                 />
               </Link>
 
-              <button
-                onClick={() => setIsResumeOpen(true)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-transparent border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 rounded-md font-medium text-sm hover:border-zinc-500 dark:hover:border-zinc-500 transition-colors cursor-pointer"
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-transparent border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 rounded-md font-medium text-sm hover:border-zinc-500 dark:hover:border-zinc-500 transition-colors"
               >
-                <FileText
-                  size={15}
-                  aria-hidden="true"
-                  className="text-zinc-600 dark:text-zinc-400"
-                />
-                <span>Resume / CV</span>
-              </button>
+                <span>Get in Touch</span>
+              </Link>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-600 dark:text-zinc-400">
@@ -140,12 +130,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-
-      {isResumeOpen && (
-        <Suspense fallback={null}>
-          <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
-        </Suspense>
-      )}
     </section>
   );
 }

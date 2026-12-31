@@ -193,13 +193,34 @@ export function Contact() {
 
             <div className="py-4">
               <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-0.5">
-                Base &amp; Service Areas
+                Phone
+              </p>
+              <a
+                href={`tel:${PERSONAL_INFO.phone.replace(/\s+/g, '')}`}
+                className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              >
+                {PERSONAL_INFO.phone}
+              </a>
+            </div>
+
+            <div className="py-4">
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-0.5">
+                Location
               </p>
               <p className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100">
                 {PERSONAL_INFO.location}
               </p>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
-                Roots in Birgunj, Parsa, Madhesh Pradesh, Nepal. Remote delivery across Nepal, India, and worldwide in English, Hindi, and Nepali.
+                Available for remote collaboration worldwide.
+              </p>
+            </div>
+
+            <div className="py-4">
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-0.5">
+                Languages
+              </p>
+              <p className="text-sm text-zinc-800 dark:text-zinc-200">
+                {PERSONAL_INFO.languages.map((l) => `${l.name} (${l.proficiency})`).join(' · ')}
               </p>
             </div>
 
@@ -305,21 +326,39 @@ export function Contact() {
                     className="w-full bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:border-zinc-500 dark:focus:border-zinc-500 rounded-md px-3.5 py-2 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none transition-colors appearance-none cursor-pointer"
                   >
                     <option value="Custom Software / SaaS">
-                      Custom Software / SaaS / ERP
+                      Custom Software Solutions / SaaS
+                    </option>
+                    <option value="CRM / ERP / Business Management">
+                      CRM, ERP &amp; Business Automation
+                    </option>
+                    <option value="On-Demand App / Delivery Platform">
+                      On-Demand App / Delivery / Booking
                     </option>
                     <option value="Website Development">
-                      Website Development
+                      Website Development &amp; Portals
                     </option>
                     <option value="Mobile App Development">
-                      Mobile App Development (Flutter)
+                      Mobile App Development (Flutter / RN)
                     </option>
                     <option value="Full-Stack Web App">
                       Full-Stack Web App / APIs
+                    </option>
+                    <option value="Requirements / UI/UX / Architecture">
+                      Requirements, UI/UX &amp; Architecture
+                    </option>
+                    <option value="Testing / QA / Modernization">
+                      Testing, QA &amp; App Customization
+                    </option>
+                    <option value="Hosting / Domains / Deployment">
+                      Cloud Hosting, Domains &amp; Deployment
                     </option>
                     <option value="SEO Services">
                       Technical SEO &amp; AI Search
                     </option>
                     <option value="AI Integration">AI Integration &amp; Automation</option>
+                    <option value="Maintenance & Support">
+                      Maintenance, Monitoring &amp; Support
+                    </option>
                     <option value="Consultation">
                       IT Consulting &amp; Mentorship
                     </option>

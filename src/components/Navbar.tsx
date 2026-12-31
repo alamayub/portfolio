@@ -1,17 +1,12 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../constants/portfolio';
 import { cn } from '../lib/utils';
 
-const ResumeModal = lazy(() =>
-  import('./ResumeModal').then((m) => ({ default: m.ResumeModal }))
-);
-
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isDark, setIsDark] = useState(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('theme');
@@ -103,12 +98,6 @@ export function Navbar() {
               </NavLink>
             ))}
 
-            <button
-              onClick={() => setIsResumeOpen(true)}
-              className="text-[13px] font-medium whitespace-nowrap shrink-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors py-1 cursor-pointer"
-            >
-              Resume
-            </button>
           </nav>
 
           {/* Action Cluster */}
@@ -170,15 +159,6 @@ export function Navbar() {
                   {link.label}
                 </NavLink>
               ))}
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setIsResumeOpen(true);
-                }}
-                className="text-left py-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-300 border-b border-zinc-100 dark:border-zinc-900"
-              >
-                Resume
-              </button>
               <div className="pt-3 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   {PERSONAL_INFO.socials.map((social, idx) => (
@@ -206,12 +186,6 @@ export function Navbar() {
           </div>
         )}
       </header>
-
-      {isResumeOpen && (
-        <Suspense fallback={null}>
-          <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
-        </Suspense>
-      )}
     </>
   );
 }

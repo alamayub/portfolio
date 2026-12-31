@@ -26,10 +26,12 @@ export function ContactPage() {
             "@id": "https://ayubalam.com.np/#person",
             "name": "Ayub Alam",
             "email": "mailto:alamayub85@gmail.com",
+            "telephone": "+91-7483334286",
             "contactPoint": {
               "@type": "ContactPoint",
               "contactType": "engineering consulting",
               "email": "alamayub85@gmail.com",
+              "telephone": "+91-7483334286",
               "availableLanguage": ["English", "Hindi", "Nepali"],
               "areaServed": ["NP", "IN"]
             }
