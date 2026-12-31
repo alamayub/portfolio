@@ -1,7 +1,8 @@
 import { Link, useParams, Navigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from 'lucide-react';
 import { Section } from '../components/ui';
 import { SEO } from '../components/SEO';
+import { ServiceIcon } from '../components/ServiceIcon';
 import { getServiceBySlug, SERVICE_OFFERINGS } from '../constants/services';
 import { PROJECTS, PERSONAL_INFO } from '../constants/portfolio';
 
@@ -95,8 +96,9 @@ export function ServiceDetailPage() {
         </nav>
 
         <div className="max-w-3xl mb-12">
-          <p className="font-mono text-xs text-indigo-600 dark:text-indigo-400 mb-3">
-            {service.kicker}
+          <p className="inline-flex items-center gap-2 font-mono text-xs text-indigo-600 dark:text-indigo-400 mb-3">
+            <ServiceIcon slug={service.slug} size={15} className="shrink-0" />
+            <span>{service.kicker}</span>
           </p>
           <h1
             className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-zinc-900 dark:text-zinc-50 leading-[1.1] mb-5"
@@ -121,9 +123,10 @@ export function ServiceDetailPage() {
             </Link>
             <a
               href={`mailto:${PERSONAL_INFO.email}`}
-              className="px-5 py-2.5 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-600 rounded-md font-medium text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-600 rounded-md font-medium text-sm transition-colors"
             >
-              {PERSONAL_INFO.email}
+              <Mail size={14} aria-hidden="true" className="text-zinc-500 dark:text-zinc-400 shrink-0" />
+              <span>{PERSONAL_INFO.email}</span>
             </a>
           </div>
         </div>

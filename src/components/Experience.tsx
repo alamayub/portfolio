@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { Award, MapPin } from 'lucide-react';
 import { Section, SectionHeader } from './ui';
 import { EXPERIENCE, AWARDS } from '../constants/portfolio';
 
@@ -31,8 +32,9 @@ export function Experience() {
                 {exp.company}
               </p>
               {exp.location && (
-                <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                  {exp.location}
+                <p className="inline-flex items-center gap-1 text-xs text-zinc-600 dark:text-zinc-400">
+                  <MapPin size={12} aria-hidden="true" className="text-zinc-500 dark:text-zinc-400 shrink-0" />
+                  <span>{exp.location}</span>
                 </p>
               )}
             </div>
@@ -80,8 +82,9 @@ export function Experience() {
           <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
             Honors
           </p>
-          <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50">
-            Awards &amp; recognitions
+          <h2 className="inline-flex items-center gap-2 font-display text-2xl font-semibold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50">
+            <Award size={20} strokeWidth={1.75} aria-hidden="true" className="text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <span>Awards &amp; recognitions</span>
           </h2>
         </div>
 

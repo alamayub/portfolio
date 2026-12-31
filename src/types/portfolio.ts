@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 
 export interface SocialLink {
-  icon: LucideIcon;
+  icon: LucideIcon | React.ComponentType<{ size?: number; strokeWidth?: number; className?: string }>;
   href: string;
   label: string;
 }

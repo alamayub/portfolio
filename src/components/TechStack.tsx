@@ -135,9 +135,9 @@ export function TechStack() {
                     className="inline-flex items-center gap-1.5 text-sm text-zinc-800 dark:text-zinc-200"
                   >
                     <IconComponent
-                      size={14}
+                      size={16}
                       aria-hidden="true"
-                      className="text-zinc-500 dark:text-zinc-400 shrink-0"
+                      className="text-zinc-800 dark:text-zinc-200 shrink-0"
                     />
                     <span>{skill.name}</span>
                     {skill.badge && (

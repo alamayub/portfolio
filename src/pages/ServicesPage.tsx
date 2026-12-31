@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Section, SectionHeader } from '../components/ui';
 import { SEO } from '../components/SEO';
+import { ServiceIcon } from '../components/ServiceIcon';
 import { SERVICE_OFFERINGS, DELIVERY_LIFECYCLE } from '../constants/services';
 import { PERSONAL_INFO } from '../constants/portfolio';
 
@@ -119,8 +120,13 @@ export function ServicesPage() {
               className="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start"
             >
               <div className="lg:col-span-4">
-                <p className="font-mono text-xs text-zinc-600 dark:text-zinc-400 mb-1.5">
-                  {String(idx + 1).padStart(2, '0')} · {service.kicker}
+                <p className="inline-flex items-center gap-2 font-mono text-xs text-zinc-600 dark:text-zinc-400 mb-1.5">
+                  <ServiceIcon
+                    slug={service.slug}
+                    size={15}
+                    className="text-indigo-600 dark:text-indigo-400 shrink-0"
+                  />
+                  <span>{String(idx + 1).padStart(2, '0')} · {service.kicker}</span>
                 </p>
                 <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
                   <Link

@@ -15,6 +15,11 @@ import {
   CheckCircle,
   ChevronDown,
   ArrowUpRight,
+  Mail,
+  Phone,
+  MapPin,
+  Globe,
+  Share2,
 } from 'lucide-react';
 
 export function RoadmapSocial() {
@@ -180,32 +185,35 @@ export function Contact() {
 
           <div className="border-t border-zinc-200 dark:border-zinc-800 divide-y divide-zinc-200 dark:divide-zinc-800">
             <div className="py-4">
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-0.5">
-                Email
+              <p className="inline-flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400 mb-0.5">
+                <Mail size={13} aria-hidden="true" className="text-zinc-500 dark:text-zinc-400 shrink-0" />
+                <span>Email</span>
               </p>
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
-                className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors break-all sm:break-normal"
+                className="block font-display text-base font-semibold text-zinc-900 dark:text-zinc-100 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors break-all sm:break-normal"
               >
                 {PERSONAL_INFO.email}
               </a>
             </div>
 
             <div className="py-4">
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-0.5">
-                Phone
+              <p className="inline-flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400 mb-0.5">
+                <Phone size={13} aria-hidden="true" className="text-zinc-500 dark:text-zinc-400 shrink-0" />
+                <span>Phone</span>
               </p>
               <a
                 href={`tel:${PERSONAL_INFO.phone.replace(/\s+/g, '')}`}
-                className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                className="block font-display text-base font-semibold text-zinc-900 dark:text-zinc-100 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
               >
                 {PERSONAL_INFO.phone}
               </a>
             </div>
 
             <div className="py-4">
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-0.5">
-                Location
+              <p className="inline-flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400 mb-0.5">
+                <MapPin size={13} aria-hidden="true" className="text-zinc-500 dark:text-zinc-400 shrink-0" />
+                <span>Location</span>
               </p>
               <p className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100">
                 {PERSONAL_INFO.location}
@@ -216,8 +224,9 @@ export function Contact() {
             </div>
 
             <div className="py-4">
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-0.5">
-                Languages
+              <p className="inline-flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400 mb-0.5">
+                <Globe size={13} aria-hidden="true" className="text-zinc-500 dark:text-zinc-400 shrink-0" />
+                <span>Languages</span>
               </p>
               <p className="text-sm text-zinc-800 dark:text-zinc-200">
                 {PERSONAL_INFO.languages.map((l) => `${l.name} (${l.proficiency})`).join(' · ')}
@@ -225,20 +234,22 @@ export function Contact() {
             </div>
 
             <div className="py-4">
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-0.5">
-                Profiles
+              <p className="inline-flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400 mb-0.5">
+                <Share2 size={13} aria-hidden="true" className="text-zinc-500 dark:text-zinc-400 shrink-0" />
+                <span>Profiles</span>
               </p>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-1 text-sm text-zinc-700 dark:text-zinc-300">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-1.5 text-sm text-zinc-700 dark:text-zinc-300">
                 {PERSONAL_INFO.socials.map((social: SocialLink, idx: number) => (
                   <a
                     key={idx}
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                    className="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                   >
+                    <social.icon size={13} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
                     <span>{social.label}</span>
-                    <ArrowUpRight size={12} />
+                    <ArrowUpRight size={11} aria-hidden="true" className="text-zinc-400 dark:text-zinc-500" />
                   </a>
                 ))}
               </div>

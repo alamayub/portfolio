@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { Award, Languages } from 'lucide-react';
 import { Section, SectionHeader } from './ui';
 import { EDUCATION_DATA, PERSONAL_INFO } from '../constants/portfolio';
 
@@ -89,8 +90,9 @@ export function Education() {
           <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
             Verified credentials
           </p>
-          <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50">
-            Certifications
+          <h2 className="inline-flex items-center gap-2 font-display text-2xl font-semibold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50">
+            <Award size={20} strokeWidth={1.75} aria-hidden="true" className="text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <span>Certifications</span>
           </h2>
         </div>
 
@@ -127,8 +129,9 @@ export function Education() {
           <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">
             Communication
           </p>
-          <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50">
-            Languages
+          <h2 className="inline-flex items-center gap-2 font-display text-2xl font-semibold tracking-[-0.02em] text-zinc-900 dark:text-zinc-50">
+            <Languages size={20} strokeWidth={1.75} aria-hidden="true" className="text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <span>Languages</span>
           </h2>
         </div>
 

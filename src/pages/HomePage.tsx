@@ -11,8 +11,9 @@ import {
   PERSONAL_INFO,
   EXPERIENCE,
 } from '../constants/portfolio';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react';
 import { SEO } from '../components/SEO';
+import { ServiceIcon } from '../components/ServiceIcon';
 import {
   SERVICE_OFFERINGS,
   DELIVERY_LIFECYCLE,
@@ -520,9 +521,14 @@ export function HomePage() {
               to={`/services/${service.slug}`}
               className="group block py-1 space-y-1 transition-colors"
             >
-              <div className="flex items-baseline justify-between gap-2">
-                <h3 className="font-display text-[15px] font-semibold text-zinc-900 dark:text-zinc-50 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors tracking-tight truncate">
-                  {service.shortTitle}
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="inline-flex items-center gap-2 font-display text-[15px] font-semibold text-zinc-900 dark:text-zinc-50 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors tracking-tight min-w-0">
+                  <ServiceIcon
+                    slug={service.slug}
+                    size={15}
+                    className="text-indigo-600 dark:text-indigo-400 shrink-0"
+                  />
+                  <span className="truncate">{service.shortTitle}</span>
                 </h3>
                 <span className="font-mono text-[11px] tabular-nums text-zinc-500 dark:text-zinc-400 shrink-0">
                   {String(idx + 1).padStart(2, '0')}
@@ -566,9 +572,10 @@ export function HomePage() {
             </Link>
             <a
               href={`mailto:${PERSONAL_INFO.email}`}
-              className="px-5 py-2.5 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-600 rounded-md font-medium text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-600 rounded-md font-medium text-sm transition-colors"
             >
-              {PERSONAL_INFO.email}
+              <Mail size={14} aria-hidden="true" className="text-zinc-500 dark:text-zinc-400 shrink-0" />
+              <span>{PERSONAL_INFO.email}</span>
             </a>
           </div>
         </div>
